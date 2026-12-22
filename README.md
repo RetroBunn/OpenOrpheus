@@ -18,7 +18,7 @@ OpenOrpheus starts from an exact copy of Orpheus 3.06 and improves on it. These 
 
 - It needs no activation, and none of Orpheus's own files.
 - There is a 64-bit engine as well as a 32-bit one. Orpheus 3.06 is 32-bit only.
-- An add-on makes it one of NVDA's synthesizers (`docs/nvda.md`), and puts its configuration program, where you make
+- An add-on for NVDA 2019.3 and later makes it one of NVDA's synthesizers (`docs/nvda.md`), and puts its configuration program, where you make
   and change voices, in NVDA's Tools menu. The rate and pitch sliders reach the engine's whole ranges, from a tenth of
   the normal speed to ten times it and from 50 Hz to 500 Hz. The inflection slider has its whole range too, and moves
   to each voice's own setting when you choose the voice. You can go through the languages in the settings ring without
@@ -303,7 +303,7 @@ DLL. It also makes `OpenOrpheus.dll`, the engine on its own (`docs/standalone.md
 language data beside it. The engine code in `src/` is portable C. It reproduces the original's x87
 arithmetic in software, so a 64-bit or non-x86 build computes the same results.
 
-The 64-bit engine, and the NVDA add-on made with it (`docs/nvda.md`):
+The 64-bit engine, and the NVDA add-on, which carries both engines, after both builds (`docs/nvda.md`):
 
 ```
 cmake --preset x64

@@ -1,7 +1,8 @@
 # OpenOrpheus for NVDA: its configuration program, OpenOConfig.exe, in NVDA's
 # Tools menu, to make voices and change them.
 #
-# The program is the 64-bit build, beside the driver's OpenOrpheus.dll, and it
+# The program is the 32-bit build, which every Windows runs whichever NVDA is, beside
+# the driver's 32-bit OpenOrpheus.dll and the voices, and it
 # keeps its voices and settings where the engine reads them: the voice lists in
 # the user's settings folder and the settings in HKEY_CURRENT_USER. The engine
 # reads both when it starts, so when the program is closed and OpenOrpheus is

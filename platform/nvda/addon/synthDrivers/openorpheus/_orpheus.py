@@ -1,7 +1,10 @@
-# OpenOrpheus for NVDA: the engine's API, through ctypes, from the 64-bit
-# OpenOrpheus.dll beside this file. The functions and records are the
+# OpenOrpheus for NVDA: the engine's API, through ctypes, from
+# OpenOrpheus.dll: the 32-bit one beside this file, or in 64-bit NVDA (2026.1 and
+# later) the one in x64, which reads the same voices. The functions and records are the
 # original Orpheus 3.06's (docs/api.md in the OpenOrpheus repository); on x64
 # the records are naturally aligned.
+
+from __future__ import annotations  # for NVDA's Python 3.7, until 2024.1
 
 import ctypes
 import os
@@ -94,7 +97,7 @@ def is64BitProcess() -> bool:
 
 
 def dllPath() -> str:
-	return os.path.join(FOLDER, DLL_NAME)
+	return os.path.join(FOLDER, "x64", DLL_NAME) if is64BitProcess() else os.path.join(FOLDER, DLL_NAME)
 
 
 class Engine:

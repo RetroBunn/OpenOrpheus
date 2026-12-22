@@ -257,7 +257,7 @@ default's or no active device has it, as `OrpABF.dll` does.
 
 `OpenOConfig.exe` (`platform/windows/openoconfig`) is a port of Orpheus 3.06's `Oconfig.exe`, the
 program `TTSConfig` and `TTSDialog` run, beside the engine. It is built at both widths: the SAPI 5
-installer carries the 32-bit one, the NVDA add-on the 64-bit one, which NVDA's Tools menu runs
+installer and the NVDA add-on carry the 32-bit one, which NVDA's Tools menu runs
 (`docs/nvda.md`). Its dialogs are the original's, byte for
 byte (`tools/extract_dialogs.py` writes them and checks the built program), but for the Audio and
 Advanced pages, which are OpenOrpheus's own (`platform/windows/openoconfig/pages.rc`, the user's choice:

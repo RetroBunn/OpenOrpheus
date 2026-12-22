@@ -1,13 +1,14 @@
 """Packages OpenOrpheus as an NVDA add-on (.nvda-addon): the driver in
-platform/nvda/addon, the 64-bit OpenOrpheus.dll beside it, and the engine's
-data beside that (data/, with its compact voices, each language's rule file
+platform/nvda/addon, the 32-bit OpenOrpheus.dll beside it with the configuration
+program, the 64-bit one in x64 below them, and the engine's data beside the first (data/, with its compact voices, each language's rule file
 built from languages/).
 
+    cmake --preset x86 && cmake --build --preset x86-release
     cmake --preset x64 && cmake --build --preset x64-release
     python platform/nvda/build_addon.py [--out build/nvda]
 
-NVDA 2026.1 and later is a 64-bit program, so the add-on carries the 64-bit
-engine (docs/nvda.md).
+NVDA is a 64-bit program from 2026.1 and was a 32-bit one before, so the add-on
+carries both engines, as the SAPI voices' installer does (docs/nvda.md).
 """
 import argparse
 import os
@@ -36,26 +37,27 @@ def manifest_version():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('--dll', default=os.path.join(ROOT, 'build', 'x64', 'Release', 'OpenOrpheus.dll'))
+    ap.add_argument('--x86', default=os.path.join(ROOT, 'build', 'x86', 'Release'), help="the 32-bit build's folder")
+    ap.add_argument('--x64', default=os.path.join(ROOT, 'build', 'x64', 'Release'), help="the 64-bit build's folder")
     ap.add_argument('--out', default=os.path.join(ROOT, 'build', 'nvda'))
     args = ap.parse_args()
-    if not os.path.isfile(args.dll):
-        raise SystemExit(f'{args.dll} is missing: build the x64 preset first')
+    # the 32-bit configuration program and its exceptions editor serve every Windows
+    # (the Tools menu's item, globalPlugins/openorpheus.py)
+    built = [(os.path.join(args.x86, f), f) for f in ('OpenOrpheus.dll', 'OpenOConfig.exe', 'OpenOExn.dll')]
+    built.append((os.path.join(args.x64, 'OpenOrpheus.dll'), os.path.join('x64', 'OpenOrpheus.dll')))
+    for path, _ in built:
+        if not os.path.isfile(path):
+            raise SystemExit(f'{path} is missing: build the x86 and x64 presets first')
     name, version = manifest_version()
     stage = os.path.join(args.out, 'stage')
     if os.path.isdir(stage):
         shutil.rmtree(stage)
     shutil.copytree(ADDON, stage, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     driver = os.path.join(stage, DRIVER)
-    shutil.copy2(args.dll, os.path.join(driver, 'OpenOrpheus.dll'))
+    os.mkdir(os.path.join(driver, 'x64'))
+    for path, name_in_driver in built:
+        shutil.copy2(path, os.path.join(driver, name_in_driver))
     langsrc.install(os.path.join(ROOT, 'data'), os.path.join(ROOT, 'languages'), driver)
-    # the configuration program and its exceptions editor, 64-bit as the engine
-    # (the Tools menu's item, globalPlugins/openorpheus.py)
-    for f in ('OpenOConfig.exe', 'OpenOExn.dll'):
-        built_file = os.path.join(os.path.dirname(args.dll), f)
-        if not os.path.isfile(built_file):
-            raise SystemExit(f'{built_file} is missing: build the x64 preset first')
-        shutil.copy2(built_file, os.path.join(driver, f))
     # OpenOrpheus's licence and notice, beside the data's (NOTICE, from data/)
     shutil.copy2(os.path.join(ROOT, 'LICENSE'), os.path.join(driver, 'LICENSE.txt'))
     shutil.copy2(os.path.join(ROOT, 'NOTICE'), os.path.join(driver, 'NOTICE-OpenOrpheus.txt'))

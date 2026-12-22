@@ -112,7 +112,8 @@ is in `docs/functions.md`.
 
 - Build: `cmake --preset x64` then `cmake --build --preset x64-release` makes the native 64-bit engine
   (`OpenOrpheus.dll` with its data, `OpenOConfig.exe` and `OpenOExn.dll`, the harness, `oo_extract`, `x87_vectors`),
-  which the NVDA add-on carries (`platform/nvda`, `python platform/nvda/build_addon.py`, `docs/nvda.md`), with the
+  whose DLL the NVDA add-on carries beside the 32-bit one, for NVDA 2019.3 and later (the user's wish; Python 3.7 until
+  2024.1; `platform/nvda`, `python platform/nvda/build_addon.py` after both builds, `docs/nvda.md`), with the 32-bit
   configuration program in NVDA's Tools menu (`globalPlugins/openorpheus.py`).
   `cmake --preset x86` then `cmake --build --preset x86-release` (MSVC x86) makes everything. Its targets are
   `oo_core` (portable engine library), `oo_hybrid.dll`, `OpenOrpheus.dll` (the standalone engine:

@@ -1,5 +1,6 @@
 # OpenOrpheus for NVDA: the speech synthesizer of Orpheus 3.06, decompiled
-# (OpenOrpheus.dll, 64-bit, beside this file, with its languages and voices).
+# (OpenOrpheus.dll, 32-bit beside this file and 64-bit in x64, with its languages
+# and voices). It runs in NVDA 2019.3 and later.
 #
 # The engine runs on a thread of its own and hands its audio, a block at a
 # time, to a callback (audio method 1). The callback only queues each block;
@@ -23,6 +24,9 @@
 # first syllable. So at the start of speech the feeder holds the audio back
 # until there is enough of it past the silence to cover that tick.
 
+# NVDA ran on Python 3.7 until 2024.1, which cannot evaluate "int | None"
+from __future__ import annotations
+
 import ctypes
 import math
 import queue
@@ -30,6 +34,7 @@ import threading
 from collections import OrderedDict
 from locale import strxfrm
 
+import buildVersion
 import characterProcessing
 import config
 import languageHandler
@@ -156,6 +161,24 @@ SYMBOLS_AHEAD = 3
 # What NVDA's player counts as silence when it trims (nvdaHelper's
 # silenceDetect.h: the largest sample value over 2^10)
 SILENCE = 32767 >> 10
+
+
+def _makePlayer(rate: int):
+	"""NVDA's player, on the output device NVDA speaks through. NVDA 2025.1 moved the
+	device from the speech settings to the audio ones. Until then a player could play
+	through waveOut, a chunk at a time, and had to be told to gather small chunks, as
+	NVDA's own eSpeak driver told it, or there were gaps between them."""
+	if (buildVersion.version_year, buildVersion.version_major) >= (2025, 1):
+		options = {"outputDevice": config.conf["audio"]["outputDevice"]}
+	else:
+		options = {"outputDevice": config.conf["speech"]["outputDevice"], "buffered": True}
+	return nvwave.WavePlayer(channels=1, samplesPerSec=rate, bitsPerSample=16, **options)
+
+
+def _lowestSymbolLevel():
+	"""The symbol level "none", a constant of the module's until NVDA 2022.1."""
+	levels = getattr(characterProcessing, "SymbolLevel", None)
+	return levels.NONE if levels else characterProcessing.SYMLVL_NONE
 
 
 def _trimsSilence() -> bool:
@@ -287,7 +310,7 @@ class _SymbolLoader:
 		try:
 			# as speech does: with the voice's language only where NVDA goes by it
 			if config.conf["speech"]["trustVoiceLanguage"]:
-				characterProcessing.processSpeechSymbols(code, " ", characterProcessing.SymbolLevel.NONE)
+				characterProcessing.processSpeechSymbols(code, " ", _lowestSymbolLevel())
 		except Exception:
 			log.debugWarning(f"OpenOrpheus: no symbols loaded ahead for {code}", exc_info=True)
 
@@ -320,7 +343,7 @@ class SynthDriver(BaseSynthDriver):
 	def check(cls):
 		import os
 
-		return _orpheus.is64BitProcess() and os.path.isfile(_orpheus.dllPath())
+		return os.path.isfile(_orpheus.dllPath())
 
 	def __init__(self):
 		super().__init__()
@@ -336,12 +359,7 @@ class SynthDriver(BaseSynthDriver):
 		self._channelVoice: _Voice | None = None  # the voice the channel was last given
 		self._engine = _orpheus.Engine(self._onAudio)
 		fmt = self._engine.waveFormat()
-		self._player = nvwave.WavePlayer(
-			channels=1,
-			samplesPerSec=fmt.rate,
-			bitsPerSample=16,
-			outputDevice=config.conf["audio"]["outputDevice"],
-		)
+		self._player = _makePlayer(fmt.rate)
 		self._bytesPerMs = fmt.rate * 2 / 1000
 		self._queued = 0  # bytes in the queue, of the current generation
 		self._maxQueued = int(MAX_QUEUED_MS * self._bytesPerMs)
@@ -526,6 +544,17 @@ class SynthDriver(BaseSynthDriver):
 			self._inflection = round(own * i / 50 if i <= 50 else own + (100 - own) * (i - 50) / 50)
 			conf["inflection"] = self._inflection
 		conf[CONFIG_INFLECTION_SCALE] = "full"
+
+	def loadSettings(self, onlyChanged: bool = False):
+		if buildVersion.version_year < 2023:
+			# Until 2023.1 NVDA loaded every setting, those it does not save too: an error
+			# with no language there, and its settings ring leaves the last one chosen in it,
+			# which may not be the voice's. So it is given the saved voice's.
+			conf = config.conf["speech"][self.name]
+			voice = self._voices.get((conf.get("voice") or "").lower(), self._voice)
+			if conf.get(LANGUAGE_SETTING) != str(voice.languageId):
+				conf[LANGUAGE_SETTING] = str(voice.languageId)
+		super().loadSettings(onlyChanged)
 
 	def _get_rate(self) -> int:
 		return self._rate

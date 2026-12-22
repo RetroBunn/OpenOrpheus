@@ -1,21 +1,42 @@
 # OpenOrpheus for NVDA
 
-`platform/nvda` is an NVDA add-on that makes OpenOrpheus one of NVDA's synthesizers. NVDA 2026.1 and
-later is a 64-bit program, so the add-on carries the native 64-bit `OpenOrpheus.dll`, which runs in
-NVDA's own process; 32-bit programs keep the 32-bit one. The add-on's API is NVDA's as its source
-gives it (2026.1 to 2027.1).
+`platform/nvda` is an NVDA add-on that makes OpenOrpheus one of NVDA's synthesizers. It runs in
+NVDA 2019.3 and later (its manifest names 2027.1 as the last tested). The engine runs in NVDA's own process, and NVDA is
+a 64-bit program from 2026.1 and was a 32-bit one before, so the add-on carries both `OpenOrpheus.dll`s and
+the driver loads the one of NVDA's width. The add-on's API is NVDA's as its source gives it.
 
 ## Building it
 
+    cmake --preset x86
+    cmake --build --preset x86-release
     cmake --preset x64
     cmake --build --preset x64-release
     python platform/nvda/build_addon.py
 
 This writes `build/nvda/openOrpheus-<version>.nvda-addon`: the manifest, the driver
-(`synthDrivers/openorpheus`), and beside it the 64-bit `OpenOrpheus.dll` and the engine's data (`data/`,
-with the five compact voices, and each language's rule file built from `languages/`, as for the 32-bit build), the 64-bit configuration program and exceptions editor (`OpenOConfig.exe`, `OpenOExn.dll`), with
+(`synthDrivers/openorpheus`), and beside it the 32-bit `OpenOrpheus.dll` and the engine's data (`data/`,
+with the five compact voices, and each language's rule file built from `languages/`, as beside the built engine), the 32-bit configuration program and exceptions editor (`OpenOConfig.exe`, `OpenOExn.dll`), with
 OpenOrpheus's licence and notice (`LICENSE.txt`, `NOTICE-OpenOrpheus.txt`) beside the data's `NOTICE`, and the
 Tools menu's item (`globalPlugins/openorpheus.py`). It is about 67 MB, the voices most of it.
+The 64-bit `OpenOrpheus.dll` is alone in `x64` below them, and reads the voices in the folder above, as the SAPI 5
+voices' installer lays them out (`docs/sapi.md`): one copy of the voices, and a configuration program that every Windows
+runs.
+
+## Older NVDAs
+
+What differs in them, from NVDA's source at each release, and what the driver does:
+
+- Until 2024.1 NVDA ran on Python 3.7, so the annotations are left unevaluated (`from __future__ import annotations`).
+- Until 2025.1 the output device was in the speech settings, as a name, and a player could play through waveOut, a
+  chunk at a time: it is asked to gather small chunks (`buffered`), as NVDA's own eSpeak driver asked it (`_makePlayer`).
+- Until 2022.1 the symbol levels were constants of `characterProcessing` (`_lowestSymbolLevel`).
+- Until 2023.1 `loadSettings` read every setting from the configuration, also one that is not saved, as the language box
+  is not. The first start worked and every later one failed with a `KeyError`; and once the settings ring had been
+  used on the box, the language it left there could replace the saved voice. The driver puts the saved voice's language
+  there first (`loadSettings`).
+
+This was checked outside NVDA, on 32-bit Python 3.7 with 2019.3's own player, speech commands, synthesizer class,
+settings ring and voice panel, not in a running 2019.3.
 
 ## The 64-bit engine
 
@@ -44,7 +65,7 @@ The add-on puts "Configure OpenOrpheus..." in NVDA's Tools menu (`globalPlugins/
 Access adds its menu there: an item of `gui.mainFrame.sysTrayIcon.toolsMenu`, bound on the tray icon, taken away when the
 plugin ends; none on NVDA's secure screens). It runs `OpenOConfig.exe` beside the driver, on its Voices page, to make
 voices and change them (`docs/standalone.md`); a second choice while it is open brings it forward. The program is the
-64-bit build of the same code as the 32-bit one, with its dialogs checked byte for byte against the original's in both
+32-bit build, whichever NVDA is; there is a 64-bit build of the same code too, with its dialogs checked byte for byte against the original's in both
 widths; the exceptions editor reads the engine's parameter descriptions by their size, 16 bytes in the 32-bit engine and
 24 in the 64-bit one (the original reads them 16 apart).
 
