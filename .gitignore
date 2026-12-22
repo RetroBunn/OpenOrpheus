@@ -1,0 +1,40 @@
+# Original Orpheus files (A3s.dll, Language/), for the hybrid and the tests. Never commit.
+/orig/
+# Orpheus 2's files, for its second set of formant voices later; never commit either.
+/orig_v2/
+# Safety net: original binaries and data dropped anywhere else
+*.dll
+*.vcx
+*.tts
+*.chm
+# ...and audio: captures of the original, and recordings extracted from voice files
+*.wav
+# ...except OpenOrpheus's own language data and voices, which came from Orpheus 3.06's
+# and Orpheus 2's and which it changes in place, so that it needs no install (data/NOTICE)
+!/data/**
+
+# IDA databases embed the original binary
+*.idb
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# Build output
+/build/
+/out/
+
+# Reference audio generated from the original DLL, and test output
+/tests/golden/
+/tests/output/
+
+# Editors and tools
+.vs/
+.vscode/
+*.user
+__pycache__/
+
+# Orpheus 1 (from an installation of Hal): never committed
+/orpheus 1/

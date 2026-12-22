@@ -1,0 +1,141 @@
+OpenOrpheus: notice
+===================
+
+The code and documents in this repository are OpenOrpheus's own work and are
+MIT licensed; see LICENSE.
+
+What follows is not: the numbers and texts the engine and its programs take
+from the original, the C runtime's tables, the language data and voices, and
+the work of others that OpenOrpheus builds on. The MIT licence does not cover
+them, and OpenOrpheus is in no position to license what is Orpheus's to anyone.
+This notice also says whose they are and what the repository leaves out. It is
+not legal advice. Three folders have notices of their own, which say more:
+data/NOTICE (the voices and language data), languages/NOTICE (the languages'
+rules) and platform/sapi/NOTICE (the SAPI 5 server).
+
+What OpenOrpheus is
+-------------------
+
+OpenOrpheus rebuilds the Orpheus 3.06 text-to-speech engine, `A3s.dll`, as
+portable C, from analysis of its machine code. The C is written by this
+project. Its aim is the original's audio, sample for sample, so it follows the
+original's logic and arithmetic step for step: it is a reimplementation of
+that engine, not an engine of our own design.
+
+Numbers from A3s.dll
+--------------------
+
+The engine's arithmetic depends on the exact values it computes with. The
+decompilation is verified by producing audio identical to the original's,
+which is only meaningful against the original's own numbers. So the constants
+in the code are the original's, copied as they are, and the code says where
+each one comes from. Most are single values. The tables among them are:
+
+* the resampler's ten prototype filters, in `src/audio/resample.c`;
+* the parameters' defaults and masks, in `src/engine/params.c`, and the
+  character sets' masks, in `src/engine/api.c`;
+* the template every position starts from, in `src/synth/synth.c`;
+* the formant synthesiser's rules, in `src/synth/fsynth.c`, and the times of
+  the formant voices' tracks, in `src/synth/formant.c`;
+* the default rule result, in `src/synth/lunt.c`, the text classes' limits,
+  in `src/text/classes.c`, and the stages' orders, in `src/text/symbols.c`;
+* the original's constant data, in `src/engine/data.c`: the default glottal
+  source and tracks, the unit search's block with the product's defaults, and
+  the English texts of the engine's prompts, which `tools/extract_data.py`
+  writes out of `A3s.dll`;
+* for the tests, the original's blank segment and default track record, in
+  `tests/unit/x87_vectors.c`.
+
+The configuration program and the exceptions editor, `OpenOConfig.exe` and
+`OpenOExn.dll`, are ports of the original's `Oconfig.exe` and `OrpExn.dll`:
+their dialogs, menus and keys (`platform/windows/openoconfig/dialogs.rc`,
+`platform/windows/openoexn/dialogs.rc`) and the exceptions editor's English
+texts (`platform/windows/openoexn/prompts.c`) are the original's, written out
+of those files by `tools/extract_dialogs.py`.
+
+No machine code is copied, with one exception: `hybrid/hybrid.c` patches a
+running copy of the original to test each decompiled function inside it, and
+holds the first one to five bytes of each of the functions it patches, so
+that it can check it is patching the right one.
+
+The G.722 decoder's quantiser and adaptation tables, in `src/audio/g722.c`,
+are the values ITU-T Recommendation G.722 specifies, as the original carries
+them.
+
+Microsoft's runtime
+-------------------
+
+`A3s.dll` is built with Microsoft Visual C++ 2005 and carries its C runtime,
+the "Microsoft Visual C++ Runtime Library". The engine's `exp`, `cos` and
+`pow` are that runtime's, and they decide the last bits of the output, so
+`src/fp/crtmath.c` ports them exactly. Their tables, in
+`src/fp/crtmath_tables.inc` and `src/fp/crtmath_pow_tables.inc`, are read out
+of `A3s.dll` and are the runtime's, not ours.
+
+Whose work Orpheus is
+---------------------
+
+`A3s.dll` 3.06 names Meridian One Consulting Ltd. as its publisher, in its
+strings and in the certificate its code is signed with, which gives Malvern,
+Worcestershire. Orpheus 1 and 2 were sold by Dolphin Computer Access, which
+then sold Orpheus to Meridian-One.
+
+Where the rights sit now has not been established by this project. Meridian
+One Consulting Ltd. was dissolved in October 2022, and Orpheus can no longer be
+bought. Licences already sold can still be activated, as Softworkz keeps its
+activation server running, but no new ones can be had.
+
+If you hold these rights and would rather the numbers above were not
+distributed here, please open an issue on the repository.
+
+What is not here
+----------------
+
+Orpheus's program files are not in this repository: not `A3s.dll`, not
+`DNA.dll` (its activation library), not `Oconfig.exe` or the SDK help
+(`OrpheusSDK.chm`). Nor is any audio the original made: the tests keep only
+hashes of it (`tests/reference.tsv`). `.gitignore` keeps all of them out.
+
+Nor are Orpheus 2's or Orpheus 1's files, which some of OpenOrpheus's voices
+were made from: `orig_v2/` and `orpheus 1/` are kept out the same way.
+
+Orpheus 3.06's language data and voices are here, in `data/`, and its
+languages' rules, as text, in `languages/`, so that OpenOrpheus works without
+an Orpheus installation. OpenOrpheus changes them in place, and adds voices
+made from Orpheus 2's, and Orpheus 1's voices' settings and names, but they
+remain Meridian One's and Dolphin's, not ours: `data/NOTICE` and
+`languages/NOTICE` say which are changed and how.
+
+Others' work
+------------
+
+* Mandarin's rule file, `languages/00086/sttp.rules` and the `00086.tts` the
+  build makes from it, holds words and readings from CC-CEDICT and is licensed
+  CC BY-SA 4.0, as CC-CEDICT is. Its readings of single characters are from
+  Unicode's Unihan database, and how Mandarin's and Hindi's rules write out
+  numbers, dates and signs follows Unicode's CLDR, both under the Unicode
+  License v3. `languages/NOTICE` gives the details and the licence's text.
+* The SAPI 5 server, `platform/sapi`, is built on the SAPI 5 adapter of
+  Panthera Speech by Tamas Geczy, which is MIT licensed:
+  `platform/sapi/NOTICE`.
+* The sentences the compact voices learn their timing from,
+  `tools/hmm/sentences.txt` and `tools/hmm/sentences_sv.txt`, are from books
+  in the public domain, as Project Gutenberg has them: Pride and Prejudice,
+  Alice's Adventures in Wonderland, The Adventures of Sherlock Holmes, The
+  Adventures of Tom Sawyer and A Tale of Two Cities; Hemsöborna and Röda
+  rummet (Strindberg), Förvillelser (Söderberg) and Bannlyst (Lagerlöf).
+  `tools/hmm` analyses the voices with WORLD (pyworld) and SPTK (pysptk),
+  which it asks for and which nothing here includes.
+
+You need your own copy of Orpheus 3.06 only for the tests, which compare
+OpenOrpheus with the original `A3s.dll`: that is the evidence that the
+decompilation is correct.
+
+Names
+-----
+
+Orpheus is Meridian One Consulting Ltd.'s product, and SuperNova and Hal are
+Dolphin Computer Access's. Microsoft, Windows and Visual C++ are trademarks of
+Microsoft Corporation. Other names are their owners'. OpenOrpheus is an
+independent project, not affiliated with, endorsed by or supported by
+Meridian One Consulting Ltd., Dolphin Computer Access or Microsoft.

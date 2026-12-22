@@ -1,0 +1,206 @@
+﻿_+,+,Stressed syllable
+_*,*,Syllable
+_-,-,Unstressed syllable
+_AI,A,SAY
+_AE,æ,BAG
+_A0,h,A No Tone
+_A,x,THE
+_B,B,BOB
+_CH,c,CHIP
+_DH,d,THIS
+_D,D,DID
+_EE,E,HE
+_ER,r,BIRD
+_EI,l,CARE
+_EY,b,MONEY
+_E,5,GET
+_E0,r,E No Tone
+_F,F,FAR
+_G,G,GO
+_H,H,HAVE
+_IE,I,PIE
+_IA,J,DEER
+_IY,8,BECAUSE
+_I0,i,BIG I No Tone
+_J,j,JUDGE
+_KE,C,KEY
+_KK,k,SKIP
+_KU,6,CORN
+_K,K,KERB
+_LL,À,TABLE
+_LX,1,FILL
+_L,L,LOAD
+_MM,m,RHYTHM
+_M,M,MEET
+_NG,n,THING
+_NN,7,RISEN
+_N,N,NOT
+_OO,v,PUT
+_OW,w,NOW
+_OA0,O,CODE O No Tone
+_OR,q,POOR
+_OY,y,BOY
+_O,Q,HOT
+_O0,o,LAWN O No Tone
+_PP,p,SPELL
+_P,P,PEN
+_QQ,X,'AVE
+_Q,6W,QUICK
+_RA,|,Inclusive R
+_RR,3,DRUM
+_R,R,RED
+_SH,s,SHINE
+_S,S,SOON
+_TH,t,THIN
+_TT,f,STILL
+_T,T,TOP
+_UU,Ø,POOL
+_U,µ,SUN
+_V,V,VAN
+_W,W,WAS
+_X,kS,AXE
+_Y,Y,YES
+_ZH,z,MEASURE
+_Z,Z,ZIP
+_XB,ɰ,ba
+_XP,ɱ,pa
+_XM,ɲ,ma
+_XF,ɳ,fa
+_XD,ɴ,da
+_XT,ɵ,ta
+_XN,ɶ,na
+_XL,ɷ,la
+_XG,ɸ,ge
+_XK,ɹ,ke
+_XH,ɺ,he
+_XJ,ɻ,ji
+_XQ,ɼ,qi
+_XX,ɽ,xi
+_XZH,ɾ,zhi
+_XCH,ɿ,chi
+_XSH,ʀ,shi
+_XR,ʁ,ri
+_XZ,ʂ,zi
+_XC,ʃ,ci
+_XS,ʄ,si
+_XY,ʅ,ya
+_XW,ʆ,wa
+_XV,ʇ,yuan
+_XNN,ʈ,an
+_XNG,ʉ,ang
+_XRR,ʊ,war (the r ending)
+_XA,ą,a light
+_XA1,ā,a tone 1
+_XA2,Ă,a tone 2
+_XA3,ă,a tone 3
+_XA4,Ą,a tone 4
+_XAI,ĕ,ai light
+_XAI1,đ,ai tone 1
+_XAI2,Ē,ai tone 2
+_XAI3,ē,ai tone 3
+_XAI4,Ĕ,ai tone 4
+_XAO,ĥ,ao light
+_XAO1,ġ,ao tone 1
+_XAO2,Ģ,ao tone 2
+_XAO3,ģ,ao tone 3
+_XAO4,Ĥ,ao tone 4
+_XAN,ĵ,an light
+_XAN1,ı,an tone 1
+_XAN2,Ĳ,an tone 2
+_XAN3,ĳ,an tone 3
+_XAN4,Ĵ,an tone 4
+_XANG,Ņ,ang light
+_XANG1,Ł,ang tone 1
+_XANG2,ł,ang tone 2
+_XANG3,Ń,ang tone 3
+_XANG4,ń,ang tone 4
+_XE,ŕ,e light
+_XE1,ő,e tone 1
+_XE2,Œ,e tone 2
+_XE3,œ,e tone 3
+_XE4,Ŕ,e tone 4
+_XEI,ť,ei light
+_XEI1,š,ei tone 1
+_XEI2,Ţ,ei tone 2
+_XEI3,ţ,ei tone 3
+_XEI4,Ť,ei tone 4
+_XEN,ŵ,en light
+_XEN1,ű,en tone 1
+_XEN2,Ų,en tone 2
+_XEN3,ų,en tone 3
+_XEN4,Ŵ,en tone 4
+_XENG,ƅ,eng light
+_XENG1,Ɓ,eng tone 1
+_XENG2,Ƃ,eng tone 2
+_XENG3,ƃ,eng tone 3
+_XENG4,Ƅ,eng tone 4
+_XER,ƕ,er light
+_XER1,Ƒ,er tone 1
+_XER2,ƒ,er tone 2
+_XER3,Ɠ,er tone 3
+_XER4,Ɣ,er tone 4
+_XUO,ƥ,duo light
+_XUO1,ơ,duo tone 1
+_XUO2,Ƣ,duo tone 2
+_XUO3,ƣ,duo tone 3
+_XUO4,Ƥ,duo tone 4
+_XOU,Ƶ,ou light
+_XOU1,Ʊ,ou tone 1
+_XOU2,Ʋ,ou tone 2
+_XOU3,Ƴ,ou tone 3
+_XOU4,ƴ,ou tone 4
+_XONG,ǅ,dong light
+_XONG1,ǁ,dong tone 1
+_XONG2,ǂ,dong tone 2
+_XONG3,ǃ,dong tone 3
+_XONG4,Ǆ,dong tone 4
+_XI,Ǖ,yi light
+_XI1,Ǒ,yi tone 1
+_XI2,ǒ,yi tone 2
+_XI3,Ǔ,yi tone 3
+_XI4,ǔ,yi tone 4
+_XIN,ǥ,yin light
+_XIN1,ǡ,yin tone 1
+_XIN2,Ǣ,yin tone 2
+_XIN3,ǣ,yin tone 3
+_XIN4,Ǥ,yin tone 4
+_XIE,ǵ,ye light
+_XIE1,Ǳ,ye tone 1
+_XIE2,ǲ,ye tone 2
+_XIE3,ǳ,ye tone 3
+_XIE4,Ǵ,ye tone 4
+_XIAN,ȅ,yan light
+_XIAN1,ȁ,yan tone 1
+_XIAN2,Ȃ,yan tone 2
+_XIAN3,ȃ,yan tone 3
+_XIAN4,Ȅ,yan tone 4
+_XZI,ȕ,zi light
+_XZI1,ȑ,zi tone 1
+_XZI2,Ȓ,zi tone 2
+_XZI3,ȓ,zi tone 3
+_XZI4,Ȕ,zi tone 4
+_XZHI,ȥ,zhi light
+_XZHI1,ȡ,zhi tone 1
+_XZHI2,Ȣ,zhi tone 2
+_XZHI3,ȣ,zhi tone 3
+_XZHI4,Ȥ,zhi tone 4
+_XU,ȵ,wu light
+_XU1,ȱ,wu tone 1
+_XU2,Ȳ,wu tone 2
+_XU3,ȳ,wu tone 3
+_XU4,ȴ,wu tone 4
+_XYU,Ʌ,yu light
+_XYU1,Ɂ,yu tone 1
+_XYU2,ɂ,yu tone 2
+_XYU3,Ƀ,yu tone 3
+_XYU4,Ʉ,yu tone 4
+_XYUE,ɕ,yue light
+_XYUE1,ɑ,yue tone 1
+_XYUE2,ɒ,yue tone 2
+_XYUE3,ɓ,yue tone 3
+_XYUE4,ɔ,yue tone 4
+_XYUAN,ɥ,yuan light
+_XYUAN1,ɡ,yuan tone 1
+_XYUAN2,ɢ,yuan tone 2
+_XYUAN3,ɣ,yuan tone 3
+_XYUAN4,ɤ,yuan tone 4

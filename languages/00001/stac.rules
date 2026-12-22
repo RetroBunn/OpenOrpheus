@@ -1,0 +1,46 @@
+# U S English: grammar: the word classes the text stages take back, rule table STAC. The notation is in docs/languages.md.
+table STAC
+value 00030003
+classes OPAC
+
+[-]
+[-]{:}o{:}| = "N"
+[-]{:}| = "N"
+[-]{:}o{:}{ } = "N"
+[-]{:}{ } = "N"
+
+[a]
+[a]{:}o{:}| = "A"
+[a]{:}| = "A"
+[a]{:}o{:}{ } = "A"
+[a]{:}{ } = "A"
+
+[b]
+[b]{:}o{:}| = "B"
+[b]{:}| = "B"
+[b]{:}o{:}{ } = "B"
+[b]{:}{ } = "B"
+
+[n]
+[n]{:}o{:}| = "N"
+[n]{:}| = "N"
+[n]{:}o{:}{ } = "N"
+[n]{:}{ } = "N"
+
+[p]
+[p]{:}o{:}| = "P"
+[p]{:}| = "P"
+[p]{:}o{:}{ } = "P"
+[p]{:}{ } = "P"
+
+[s]
+[s]{:}o{:}| = "S"
+[s]{:}| = "S"
+[s]{:}o{:}{ } = "S"
+[s]{:}{ } = "S"
+
+[v]
+[v]{:}o{:}| = "V"
+[v]{:}| = "V"
+[v]{:}o{:}{ } = "V"
+[v]{:}{ } = "V"

@@ -1,0 +1,11 @@
+# Croatian: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[E]
+{ }[EL]{ } = "tn"
+
+[U]
+{ }[UN]{ } = "tn"

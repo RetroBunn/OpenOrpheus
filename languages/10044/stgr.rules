@@ -1,0 +1,113 @@
+# Welsh: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[A]
+{ }[A]{ } = "f"
+{ }[A'R]{ } = "tn"
+{ }[AC]{ } = "f"
+{ }[AM]{ } = "fn"
+{ }[AML]{ } = "b"
+{ }[AR]{ } = "fn"
+{ }[At]{ } = "fn"
+
+[B]
+{ }[BACH]{ } = "a"
+{ }[BETH]{ } = "q"
+{ }[BLE]{ } = "q"
+
+[C]
+{ }[CHI]{ } = "ov"
+{ }[CWBL]{ } = "an"
+{ }[CYFLYM]{ } = "a"
+{ }[CYN]{ } = "cn"
+
+[D]
+{ }[DA]{ } = "a"
+{ }[Dan]{ } = "cn"
+{ }[DIM]{ } = "f"
+
+[E]
+{ }[EI]{ } = "an"
+{ }[EICH]{ } = "an"
+{ }[EIN]{ } = "an"
+{ }[ER]{ } = "cn"
+{ }[ETO]{ } = "b"
+
+[F]
+{ }[FI]{ } = "ov"
+{ }[FY]{ } = "an"
+
+[G]
+{ }[GAN]{ } = "fn"
+{ }[GYDA]{ } = "fn"
+
+[H]
+{ }[HEB]{ } = "b"
+{ }[HEFYD]{ } = "cn"
+{ }[HEN]{ } = "an"
+{ }[HI]{ } = "ov"
+{ }[HIR]{ } = "a"
+{ }[HON]{ } = "an"
+{ }[HWN]{ } = "an"
+
+[I]
+{ }[I]{ } = "f"
+
+[L]
+{ }[LLAI]{ } = "a"
+{ }[LLAWER]{ } = "a"
+
+[M]
+{ }[MAWR]{ } = "a"
+{ }[MEWN]{ } = "b"
+{ }[MWY]{ } = "a"
+
+[N]
+{ }[NA]{ } = "b"
+{ }[NAWR]{ } = "b"
+{ }[NEU]{ } = "f"
+{ }[NEWYDD]{ } = "a"
+{ }[NHW]{ } = "o"
+{ }[NI]{ } = "ov"
+{ }[NID]{ } = "b"
+
+[O]
+{ }[O]{ } = "f"
+{ }[O'R]{ } = "tn"
+{ }[OND]{ } = "cn"
+{ }[ONI]{ } = "fn"
+{ }[Os]{ } = "fn"
+
+[P]
+{ }[PA]{ } = "q"
+{ }[PAM]{ } = "q"
+{ }[PAN]{ } = "q"
+{ }[PAWB]{ } = "a"
+{ }[POB]{ } = "a"
+{ }[PWY]{ } = "q"
+
+[R]
+{ }[RHYW]{ } = "a"
+
+[T]
+{ }[TRA]{ } = "b"
+{ }[TROSODD]{ } = "b"
+
+[U]
+[UNRHYW]{ } = "b"
+{ }[UWCH]{ } = "b"
+
+[W]
+{ }[WEDYN]{ } = "b"
+{ }[WRTH]{ } = "b"
+
+[Y]
+{ }[Y]{ } = "tn"
+{ }[YM]{ } = "f"
+{ }[YMA]{ } = "o"
+{ }[YN]{ } = "f"
+{ }[YNA]{ } = "o"
+{ }[YR]{ } = "tn"

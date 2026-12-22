@@ -1,0 +1,322 @@
+# French: anomalies: numbers, abbreviations and symbols written out, while parameter 16 (Anomalies) is on, rule table STAN. The notation is in docs/languages.md.
+table STAN
+value 00000000
+classes OPAN
+
+[AP]
+{?}\s[APR.]{ } = "APRÈS"
+
+[AV]
+{?}\s[AV.]{ } = "AVANT"
+{ }[AV.]{ } = "AVENUE"
+{?}\s[AVR.]{ } = "AVRIL"
+
+[BD]
+{ }[BD.]{ } = "BOULEVARD"
+{ }[BD]{ } = "BOULEVARD"
+
+[CL]
+{?}\s[CL]{ } = "CENTILITRES"
+{?}[CL]{ } = " CENTILITRES"
+
+[CM]
+{?}\s[CM²]{ } = "CENTIMÈTRES CARRÉS"
+{?}[CM²]{ } = " CENTIMÈTRES CARRÉS"
+{?}\s[CM]{ } = "CENTIMÈTRES"
+{?}[CM]{ } = " CENTIMÈTRES"
+
+[DR]
+{ }[DR.]{ } = "DOCTEUR"
+
+[DÉ]
+{?}\s[DÉC.]{ } = "DÉCEMBRE"
+
+[EN]
+{ }[ENV.]{ } = "ENVIRON"
+
+[ET]
+{ }[ETC.]{ } = "ETC"
+
+[FÉ]
+{?}\s[FÉVR.]{ } = "FÉVRIER"
+{?}\s[FÉV.]{ } = "FÉVRIER"
+
+[GH]
+{?}\s[GHZ]{ } = "GIGAHERTZ"
+{?}[GHZ]{ } = " GIGAHERTZ"
+
+[GO]
+{?}\s[GO]{ } = "GIGA-OCTETS"
+{?}[GO]{ } = " GIGA-OCTETS"
+
+[HZ]
+{?}\s[HZ]{ } = "HERTZ"
+{?}[HZ]{ } = " HERTZ"
+
+[JA]
+{?}\s[JANV.]{ } = "JANVIER"
+
+[JU]
+{?}\s[JUIL.]{ } = "JUILLET"
+
+[KG]
+{?}\s[KG]{ } = "KILOS"
+{?}[KG]{ } = " KILOS"
+
+[KH]
+{?}\s[KHZ]{ } = "KILOHERTZ"
+{?}[KHZ]{ } = " KILOHERTZ"
+
+[KM]
+{?}\s[KM/H]{ } = "KILOMÈTRES HEURE"
+{?}[KM/H]{ } = " KILOMÈTRES HEURE"
+{?}\s[KM²]{ } = "KILOMÈTRES CARRÉS"
+{?}[KM²]{ } = " KILOMÈTRES CARRÉS"
+{?}\s[KM]{ } = "KILOMÈTRES"
+{?}[KM]{ } = " KILOMÈTRES"
+
+[KO]
+{?}\s[KO]{ } = "KILO-OCTETS"
+{?}[KO]{ } = " KILO-OCTETS"
+
+[MA]
+{ }[MAX.]{ } = "MAXIMUM"
+
+[MD]
+{?}\s[MD€]{ } = "MILLIARDS D'EUROS"
+{?}[MD€]{ } = " MILLIARDS D'EUROS"
+
+[MG]
+{?}\s[MG]{ } = "MILLIGRAMMES"
+{?}[MG]{ } = " MILLIGRAMMES"
+
+[MH]
+{?}\s[MHZ]{ } = "MÉGAHERTZ"
+{?}[MHZ]{ } = " MÉGAHERTZ"
+
+[MI]
+{ }[MIN.]{ } = "MINIMUM"
+{?}\s[MIN]{ } = "MINUTES"
+{?}[MIN]{ } = " MINUTES"
+
+[ML]
+{?}\s[ML]{ } = "MILLILITRES"
+{?}[ML]{ } = " MILLILITRES"
+
+[MM]
+{ }[MM.]{ } = "MESSIEURS"
+{?}\s[MM]{ } = "MILLIMÈTRES"
+{?}[MM]{ } = " MILLIMÈTRES"
+
+[MO]
+{?}\s[MO]{ } = "MÉGA-OCTETS"
+{?}[MO]{ } = " MÉGA-OCTETS"
+
+[NO]
+{?}\s[NOV.]{ } = "NOVEMBRE"
+
+[OC]
+{?}\s[OCT.]{ } = "OCTOBRE"
+
+[PR]
+{ }[PR.]{ } = "PROFESSEUR"
+
+[SE]
+{?}\s[SEPT.]{ } = "SEPTEMBRE"
+{?}\s[SEC]{ } = "SECONDES"
+{?}[SEC]{ } = " SECONDES"
+
+[ST]
+{ }[ST]{ } = "SAINT"
+{ }[STE]{ } = "SAINTE"
+{ }[STS]{ } = "SAINTS"
+
+[TO]
+{?}\s[TO]{ } = "TÉRA-OCTETS"
+{?}[TO]{ } = " TÉRA-OCTETS"
+
+[TÉ]
+{ }[TÉL.]{ } = "TÉLÉPHONE"
+
+[$]
+{?},00[$]{ } = " DOLLARS"
+{?},00\s[$]{ } = "DOLLARS"
+{?},{?}{?}\s[$]{ } = ""
+{?},{?}{?}[$]{ } = ""
+{ }1\s[$]{ } = "DOLLAR"
+{?}\s[$]{ } = "DOLLARS"
+{ }1[$]{ } = " DOLLAR"
+{?}[$]{ } = " DOLLARS"
+
+[%]
+{?}\s[%]{ } = "POUR CENT"
+{?}[%]{ } = " POUR CENT"
+
+[,]
+{?}[,00]\s€{ } = ""
+{ }1[,]{?}{?}\s€{ } = " EURO "
+{?}[,]{?}{?}\s€{ } = " EUROS "
+{?}[,00]€{ } = ""
+{ }1[,]{?}{?}€{ } = " EURO "
+{?}[,]{?}{?}€{ } = " EUROS "
+{?}[,00]\s${ } = ""
+{ }1[,]{?}{?}\s${ } = " DOLLAR "
+{?}[,]{?}{?}\s${ } = " DOLLARS "
+{?}[,00]${ } = ""
+{ }1[,]{?}{?}${ } = " DOLLAR "
+{?}[,]{?}{?}${ } = " DOLLARS "
+{?}[,00]\s£{ } = ""
+{ }1[,]{?}{?}\s£{ } = " LIVRE "
+{?}[,]{?}{?}\s£{ } = " LIVRES "
+{?}[,00]£{ } = ""
+{ }1[,]{?}{?}£{ } = " LIVRE "
+{?}[,]{?}{?}£{ } = " LIVRES "
+
+[/]
+{?}[/12/]{?}{?}{ } = " DÉCEMBRE "
+{?}[/11/]{?}{?}{ } = " NOVEMBRE "
+{?}[/10/]{?}{?}{ } = " OCTOBRE "
+{?}[/09/]{?}{?}{ } = " SEPTEMBRE "
+{?}[/9/]{?}{?}{ } = " SEPTEMBRE "
+{?}[/8/]{?}{?}{ } = " AOÛT "
+{?}[/08/]{?}{?}{ } = " AOÛT "
+{?}[/7/]{?}{?}{ } = " JUILLET "
+{?}[/07/]{?}{?}{ } = " JUILLET "
+{?}[/6/]{?}{?}{ } = " JUIN "
+{?}[/06/]{?}{?}{ } = " JUIN "
+{?}[/5/]{?}{?}{ } = " MAI "
+{?}[/05/]{?}{?}{ } = " MAI "
+{?}[/4/]{?}{?}{ } = " AVRIL "
+{?}[/04/]{?}{?}{ } = " AVRIL "
+{?}[/03/]{?}{?}{ } = " MARS "
+{?}[/3/]{?}{?}{ } = " MARS "
+{?}[/02/]{?}{?}{ } = " FÉVRIER "
+{?}[/2/]{?}{?}{ } = " FÉVRIER "
+{?}[/01/]{?}{?}{ } = " JANVIER "
+{?}[/1/]{?}{?}{ } = " JANVIER "
+{?}[/12/]{?}{?}{?}{?}{ } = " DÉCEMBRE "
+{?}[/11/]{?}{?}{?}{?}{ } = " NOVEMBRE "
+{?}[/10/]{?}{?}{?}{?}{ } = " OCTOBRE "
+{?}[/09/]{?}{?}{?}{?}{ } = " SEPTEMBRE "
+{?}[/9/]{?}{?}{?}{?}{ } = " SEPTEMBRE "
+{?}[/8/]{?}{?}{?}{?}{ } = " AOÛT "
+{?}[/08/]{?}{?}{?}{?}{ } = " AOÛT "
+{?}[/7/]{?}{?}{?}{?}{ } = " JUILLET "
+{?}[/07/]{?}{?}{?}{?}{ } = " JUILLET "
+{?}[/6/]{?}{?}{?}{?}{ } = " JUIN "
+{?}[/06/]{?}{?}{?}{?}{ } = " JUIN "
+{?}[/5/]{?}{?}{?}{?}{ } = " MAI "
+{?}[/05/]{?}{?}{?}{?}{ } = " MAI "
+{?}[/4/]{?}{?}{?}{?}{ } = " AVRIL "
+{?}[/04/]{?}{?}{?}{?}{ } = " AVRIL "
+{?}[/03/]{?}{?}{?}{?}{ } = " MARS "
+{?}[/3/]{?}{?}{?}{?}{ } = " MARS "
+{?}[/02/]{?}{?}{?}{?}{ } = " FÉVRIER "
+{?}[/2/]{?}{?}{?}{?}{ } = " FÉVRIER "
+{?}[/01/]{?}{?}{?}{?}{ } = " JANVIER "
+{?}[/1/]{?}{?}{?}{?}{ } = " JANVIER "
+
+[0]
+{?}H[00]{ } = ""
+{?}\sH\s[00]{ } = ""
+{?}:[00]{ } = ""
+{ }[01]/{?}{?}/{?}{?}{ } = "1ER"
+{ }[01]/{?}/{?}{?}{ } = "1ER"
+{ }[0]{$}/{?}{?}/{?}{?}{ } = ""
+{ }[0]{$}/{?}/{?}{?}{ } = ""
+{ }[01]/{?}{?}/{?}{?}{?}{?}{ } = "1ER"
+{ }[01]/{?}/{?}{?}{?}{?}{ } = "1ER"
+{ }[0]{$}/{?}{?}/{?}{?}{?}{?}{ } = ""
+{ }[0]{$}/{?}/{?}{?}{?}{?}{ } = ""
+{?},[0]{$}\s€{ } = ""
+{?},[0]{$}€{ } = ""
+{?},[0]{$}\s${ } = ""
+{?},[0]{$}${ } = ""
+{?},[0]{$}\s£{ } = ""
+{?},[0]{$}£{ } = ""
+
+[1]
+{ }[1]/{?}{?}/{?}{?}{ } = "1ER"
+{ }[1]/{?}/{?}{?}{ } = "1ER"
+{ }[1]/{?}{?}/{?}{?}{?}{?}{ } = "1ER"
+{ }[1]/{?}/{?}{?}{?}{?}{ } = "1ER"
+
+[:]
+{?}{?}:{?}{?}[:]{?}{?}{ } = " MINUTES "
+{ }{?}{?}[:]{?}{?}{ } = " HEURES "
+{ }{?}{?}[:]{?}{?}:{?}{?} = " HEURES "
+{ }{?}[:]{?}{?}{ } = " HEURES "
+{ }{?}[:]{?}{?}:{?}{?} = " HEURES "
+
+[C]
+{ }[C.-À-D.]{ } = "C'EST-À-DIRE"
+
+[G]
+{?}\s[G]{ } = "GRAMMES"
+{?}[G]{ } = " GRAMMES"
+
+[H]
+{?}[H]{?}{?}{ } = " HEURES "
+{?}[H]{ } = " HEURES"
+{?}\s[H]{ } = "HEURES"
+{?}\s[H]{?}{?}{ } = "HEURES "
+
+[J]
+{ }[J.-C.]{ } = "JÉSUS-CHRIST"
+
+[K]
+{?}\s[K€]{ } = "KILO-EUROS"
+{?}[K€]{ } = " KILO-EUROS"
+
+[M]
+{?}\s[M€]{ } = "MILLIONS D'EUROS"
+{?}\s[M.]{ } = "MÈTRES."
+{?}[M€]{ } = " MILLIONS D'EUROS"
+{?}[M.]{ } = " MÈTRES."
+{ }[M.]{ } = "MONSIEUR"
+{?}\s[M²]{ } = "MÈTRES CARRÉS"
+{?}[M²]{ } = " MÈTRES CARRÉS"
+{?}\s[M³]{ } = "MÈTRES CUBES"
+{?}[M³]{ } = " MÈTRES CUBES"
+{?}\s[M]{ } = "MÈTRES"
+{?}[M]{ } = " MÈTRES"
+
+[N]
+{ }[N°] = "NUMÉRO "
+
+[P]
+{ }[P.\sEX.]{ } = "PAR EXEMPLE"
+{ }[P.EX.]{ } = "PAR EXEMPLE"
+
+[\s]
+{ }{?}[\s]{?}{?}{?}{ } = ""
+{ }{?}{?}[\s]{?}{?}{?}{ } = ""
+{ }{?}{?}{?}[\s]{?}{?}{?}{ } = ""
+
+[£]
+{?},00[£]{ } = " LIVRES"
+{?},00\s[£]{ } = "LIVRES"
+{?},{?}{?}\s[£]{ } = ""
+{?},{?}{?}[£]{ } = ""
+{ }1\s[£]{ } = "LIVRE"
+{?}\s[£]{ } = "LIVRES"
+{ }1[£]{ } = " LIVRE"
+{?}[£]{ } = " LIVRES"
+
+[°]
+{?}\s[°C]{ } = "DEGRÉS"
+{?}[°C]{ } = " DEGRÉS"
+{?}\s[°F]{ } = "DEGRÉS FAHRENHEIT"
+{?}[°F]{ } = " DEGRÉS FAHRENHEIT"
+{?}\s[°]{ } = "DEGRÉS"
+{?}[°]{ } = " DEGRÉS"
+
+[€]
+{?},00[€]{ } = " EUROS"
+{?},00\s[€]{ } = "EUROS"
+{?},{?}{?}\s[€]{ } = ""
+{?},{?}{?}[€]{ } = ""
+{ }1\s[€]{ } = "EURO"
+{?}\s[€]{ } = "EUROS"
+{ }1[€]{ } = " EURO"
+{?}[€]{ } = " EUROS"

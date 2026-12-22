@@ -1,0 +1,102 @@
+# Czech: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[A]
+{ }[A]{ } = "f"
+{ }[AŤ]{ } = "f"
+{ }[AŽ]{ } = "f"
+
+[B]
+{ }[BEZ]{ } = "b"
+{ }[BY]{ } = "f"
+{ }[BYCH]{ } = "f"
+{ }[BYS]{ } = "f"
+
+[D]
+{ }[DO]{ } = "b"
+
+[H]
+{ }[HO]{ } = "f"
+
+[I]
+{ }[I]{ } = "f"
+
+[J]
+{ }[JE]{ } = "f"
+{ }[JSEM]{ } = "f"
+{ }[JSI]{ } = "f"
+{ }[JSME]{ } = "f"
+{ }[JSTE]{ } = "f"
+{ }[JSOU]{ } = "f"
+{ }[JI]{ } = "f"
+{ }[JÍ]{ } = "f"
+{ }[JIM]{ } = "f"
+{ }[JICH]{ } = "f"
+
+[K]
+{ }[KU]{ } = "b"
+{ }[KE]{ } = "b"
+{ }[K]{ } = "b"
+{ }[KAM]{ } = "q"
+{ }[KDE]{ } = "q"
+{ }[KDO]{ } = "q"
+{ }[KDY]{ } = "q"
+
+[L]
+{ }[LI]{ } = "f"
+
+[M]
+{ }[MI]{ } = "f"
+{ }[MU]{ } = "f"
+{ }[MĚ]{ } = "f"
+
+[N]
+{ }[NAD]{ } = "b"
+{ }[NA]{ } = "b"
+{ }[NÁM]{ } = "f"
+{ }[NÁS]{ } = "f"
+
+[O]
+{ }[OD]{ } = "b"
+{ }[O]{ } = "b"
+
+[P]
+{ }[PŘES]{ } = "b"
+{ }[PŘED]{ } = "b"
+{ }[POD]{ } = "b"
+{ }[PŘI]{ } = "b"
+{ }[PRO]{ } = "b"
+{ }[PO]{ } = "b"
+
+[S]
+{ }[S]{ } = "b"
+{ }[SE]{ } = "f"
+{ }[SI]{ } = "f"
+
+[T]
+{ }[TI]{ } = "f"
+{ }[TĚ]{ } = "f"
+{ }[TO]{ } = "f"
+
+[U]
+{ }[U]{ } = "b"
+
+[V]
+{ }[VE]{ } = "b"
+{ }[V]{ } = "b"
+{ }[VÁM]{ } = "f"
+{ }[VÁS]{ } = "f"
+
+[Z]
+{ }[ZE]{ } = "b"
+{ }[ZA]{ } = "b"
+{ }[Z]{ } = "b"
+
+[Č]
+{ }[ČI]{ } = "f"
+
+[Ž]
+{ }[ŽE]{ } = "f"

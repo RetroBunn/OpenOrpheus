@@ -1,0 +1,15 @@
+* text=auto
+
+*.wav binary
+*.pcm binary
+*.raw binary
+*.vcx binary
+*.tts binary
+*.dll binary
+
+# Shell scripts must keep LF line endings or bash cannot run them
+*.sh text eol=lf
+
+# Orpheus 3.06's language data and voices, byte for byte (data/NOTICE)
+/data/** binary
+/data/NOTICE text

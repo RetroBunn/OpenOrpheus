@@ -1,0 +1,74 @@
+/* Oconfig.exe 3.06's dialogs, menus and keys, unchanged: written by tools/extract_dialogs.py from
+ * the original, which --check compares with the built program. Their texts are placeholders
+ * ("z..." or "x..."): the program sets them from its prompts.
+ * The Audio page and Advanced page are OpenOrpheus's own, in pages.rc. */
+#include <winres.h>
+
+/* the About page */
+3112 DIALOGEX 0, 0, 280, 260
+STYLE 0x90c800c4
+EXSTYLE 0x0
+CAPTION "zAbout"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "", 3201, "Edit", 0x50010804, 12, 15, 248, 221, 0x0, 0x8c280c81
+END
+
+/* the Languages page */
+3113 DIALOGEX 0, 0, 272, 273
+STYLE 0x90c800c4
+EXSTYLE 0x0
+CAPTION "zLanguages"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "", 3352, "ListBox", 0x50a31183, 16, 20, 240, 212, 0x200, 0x8c290d18
+    CONTROL "z&Exceptions Editor", 3355, "Button", 0x50010000, 156, 248, 100, 15, 0x0, 0x8c290d1b
+    CONTROL "zLanguages Installed", 3351, "Button", 0x50000007, 8, 8, 256, 232, 0x0
+END
+
+/* the Voices page */
+3116 DIALOGEX 0, 0, 272, 273
+STYLE 0x90c800c4
+EXSTYLE 0x0
+CAPTION "zVoices"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "", 3701, "ComboBox", 0x50230143, 18, 19, 229, 65, 0x200, 0x8c2c0e75
+    CONTROL "", 3703, "ComboBox", 0x50210103, 17, 55, 229, 55, 0x200, 0x8c2c0e77
+    CONTROL "zNew", 3705, "Button", 0x50010000, 17, 78, 50, 14, 0x0, 0x8c2c0e79
+    CONTROL "zEdit", 3706, "Button", 0x50010000, 109, 78, 50, 14, 0x0, 0x8c2c0e7a
+    CONTROL "zDelete", 3707, "Button", 0x50010000, 196, 76, 50, 14, 0x0, 0x8c2c0e7b
+    CONTROL "zRestore", 3709, "Button", 0x40010000 | NOT WS_VISIBLE, 207, 244, 50, 14, 0x0, 0x8c2c0e7d
+    CONTROL "zLanguage", 3700, "Button", 0x50000007, 7, 9, 253, 103, 0x0
+    CONTROL "zVoice Select", 3702, "Static", 0x50000000, 15, 43, 195, 8, 0x0
+    CONTROL "zVoice Spec", 3711, "Static", 0x50020000, 12, 117, 200, 8, 0x0
+    CONTROL "", 3712, "Edit", 0x50a108c4, 10, 131, 250, 107, 0x0
+END
+
+/* Edit Voice */
+3124 DIALOGEX 0, 0, 308, 228
+STYLE 0x90c802c0
+EXSTYLE 0x0
+CAPTION "zEdit Voice"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "zOK", 1, "Button", 0x50010001, 248, 20, 50, 14, 0x0
+    CONTROL "zCancel", 2, "Button", 0x50010000, 248, 48, 50, 14, 0x0
+    CONTROL "", 3751, "Edit", 0x50830080, 15, 21, 193, 14, 0x200, 0x8c340ea7
+    CONTROL "", 3754, "ComboBox", 0x50210103, 15, 55, 193, 85, 0x200, 0x8c340eaa
+    CONTROL "zUse Speech Units", 3757, "Button", 0x50022009, 16, 92, 98, 25, 0x0, 0x8c340ead
+    CONTROL "zUse Formant Analysis", 3758, "Button", 0x50002009, 16, 124, 98, 25, 0x0, 0x8c340eae
+    CONTROL "zUse Formants by-rule", 3759, "Button", 0x50002009, 16, 160, 98, 25, 0x0, 0x8c340eaf
+    CONTROL "", 3763, "ComboBox", 0x50210103, 208, 90, 76, 60, 0x200, 0x8c340eb3
+    CONTROL "", 3766, "ListBox", 0x50810000, 208, 116, 76, 12, 0x200, 0x8c340eb6
+    CONTROL "Spin2", 3767, "msctls_updown32", 0x500000ba, 272, 116, 11, 12, 0x0
+    CONTROL "zTest", 3769, "Button", 0x50010000, 158, 145, 50, 14, 0x0, 0x8c340eb9
+    CONTROL "", 3770, "Edit", 0x50810084, 158, 165, 126, 43, 0x20200, 0x8c340eba
+    CONTROL "zVoice Name", 3750, "Static", 0x50000000, 15, 10, 97, 8, 0x0
+    CONTROL "zBased On", 3753, "Static", 0x50000000, 15, 41, 97, 8, 0x0
+    CONTROL "zSynthesis Method", 3756, "Button", 0x50000007, 10, 76, 114, 140, 0x0, 0x8c340eac
+    CONTROL "zVoice Controls", 3761, "Button", 0x50000007, 143, 75, 149, 141, 0x0
+    CONTROL "zAttributes: ", 3762, "Static", 0x50020000, 148, 90, 55, 13, 0x0
+    CONTROL "zValue: ", 3765, "Static", 0x50000000, 148, 116, 55, 11, 0x0
+END
+

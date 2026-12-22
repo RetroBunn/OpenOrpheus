@@ -1,0 +1,155 @@
+# Finnish: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[A]
+{ }[AINA]{ } = "b"
+{ }[AINOA]{ } = "a"
+{ }[AINOA]{%}{ } = "a"
+{ }[ALLA]{ } = "f"
+{ }[AUKI]{ } = "b"
+
+[E]
+{ }[EI]{ } = "mv"
+{ }[EIVÄT]{ } = "mv"
+{ }[EMME]{ } = "mv"
+{ }[ENNEN]{ } = "f"
+{ }[ENTÄ]{ } = "q"
+{ }[EN]{ } = "mv"
+{ }[ERÄS]{ } = "a"
+{ }[ERÄS]{%}{ } = "a"
+{ }[ET]{ } = "mv"
+{ }[ETTE]{ } = "mv"
+
+[H]
+{ }[HARVA]{ } = "a"
+{ }[HARVA]{%}{ } = "a"
+{ }[HE]{ } = "o"
+{ }[HEIDÄN]{ } = "o"
+{ }[HEITÄ]{ } = "o"
+{ }[HÄN]{ } = "o"
+{ }[HYVÄ]{ } = "a"
+{ }[HYVÄ]{%}{ } = "a"
+{ }[HYVIN]{ } = "b"
+
+[I]
+{ }[ILMAN]{ } = "f"
+[IMMIM]{ } = "b"
+{ }[ITSE]{ } = "a"
+[I]{@}{ } = "v"
+
+[J]
+{ }[JA]{ } = "f"
+{ }[JO]{ } = "b"
+{ }[JOKA]{ } = "o"
+{ }[JOKIANEN]{ } = "o"
+{ }[JOKIN]{ } = "o"
+{ }[JOKU]{ } = "o"
+{ }[JOMPIKUMPI]{ } = "o"
+{ }[JONKA]{ } = "o"
+{ }[JOS]{ } = "f"
+{ }[JOTEN]{ } = "c"
+{ }[JUURI]{ } = "b"
+{ }[JÄLKEEN]{ } = "f"
+
+[K]
+{ }[KAIKKI]{ } = "a"
+{ }[KAIKKI]{%}{ } = "a"
+{ }[KENELTÄKÄÄN]{ } = "o"
+{ }[KETÄ]{ } = "o"
+{ }[KUIN]{ } = "f"
+{ }[KUKAAN]{ } = "q"
+{ }[KUKA]{ } = "q"
+{ }[KUKIN]{ } = "o"
+{ }[KUMPIKAAN]{ } = "o"
+{ }[KUMPIKIN]{ } = "o"
+{ }[KUMPI]{ } = "o"
+{ }[KYLLÄ]{ } = "f"
+
+[L]
+[LLUT]{ } = "p"
+[LLYT]{ } = "p"
+
+[M]
+{ }[ME]{ } = "o"
+{ }[MEIDÄN]{ } = "o"
+{ }[MEITÄ]{ } = "o"
+{ }[MILÄTKÄÄN]{ } = "o"
+{ }[MIKÄÄN]{ } = "o"
+{ }[MIKÄ]{ } = "q"
+{ }[MINKÄ]{ } = "o"
+{ }[MINÄ]{ } = "o"
+{ }[MINU]{%}{ } = "o"
+{ }[MINUA]{ } = "o"
+[MMIM]{ } = "b"
+{ }[MOLEMMAT]{ } = "a"
+{ }[MONES]{ } = "o"
+{ }[MONESKO]{ } = "o"
+{ }[MONENTENAKO]{ } = "o"
+{ }[MONI]{ } = "a"
+{ }[MUTTA]{ } = "c"
+{ }[MUUTAMA]{ } = "a"
+{ }[MUUTAMA]{%}{ } = "a"
+{ }[MUU]{ } = "a"
+{ }[MUU]{%}{ } = "a"
+
+[N]
+{ }[NOIN]{ } = "f"
+{ }[NUO]{ } = "o"
+{ }[NYT]{ } = "f"
+[NUT]{ } = "p"
+[NYT]{ } = "p"
+{ }[NÄMÄ]{ } = "o"
+
+[O]
+{ }[OHI]{ } = "f"
+[OIDA]{ } = "v"
+[OI]{@}{ } = "v"
+{ }[OLEMNE]{ } = "m"
+{ }[OLEN]{ } = "m"
+{ }[OLETTE]{ } = "m"
+{ }[OLET]{ } = "m"
+{ }[ON]{ } = "m"
+{ }[OVAT]{ } = "m"
+
+[P]
+{ }[PAREMMIN]{ } = "b"
+{ }[PARHAITEN]{ } = "b"
+{ }[PUOLESTA]{ } = "f"
+
+[S]
+{ }[SAM]{%}{ } = " a"
+{ }[SE]{ } = "o"
+{ }[SILLA]{ } = "f"
+{ }[SINÄ]{ } = "o"
+{ }[SINUA]{ } = "o"
+{ }[SINUN]{ } = "o"
+{ }[SIIS]{ } = "c"
+[STI]{ } = "b"
+
+[T]
+{ }[TE]{ } = "o"
+{ }[TEIDÄN]{ } = "o"
+{ }[TEITÄ]{ } = "o"
+{ }[TOINEN]{ } = "a"
+{ }[TOISIAAN]{ } = "o"
+{ }[TOISTAAN]{ } = "o"
+{ }[TUO]{ } = "o"
+{ }[TÄHDEN]{ } = "f"
+{ }[TÄMÄ]{ } = "o"
+
+[U]
+{ }[ULOS]{ } = "f"
+
+[V]
+{ }[VARHAIN]{ } = "a"
+{ }[VARHAIN]{%}{ } = "a"
+{ }[VIELÄ]{ } = "f"
+{ }[VOIDA]{ } = "m"
+{ }[VOI]{@}{ } = "m"
+
+[Y]
+{ }[YLI]{ } = "f"
+{ }[YLÖS]{ } = "f"

@@ -1,0 +1,43 @@
+OpenOrpheus's SAPI 5 server and Panthera Speech
+================================================
+
+OpenOrpheusSAPI5.dll (oosapi.cpp) is built on the SAPI 5 adapter of Panthera
+Speech by Tamas Geczy, which presents Apple's voices of Mac OS X Tiger to Lion
+to SAPI and NVDA:
+
+    https://github.com/tgeczy/panthera-speech  (sapi/panthera_sapi.cpp)
+
+What it takes from it: the fragments SAPI hands an engine regrouped into runs,
+one per state of the application's markup; bookmarks answered where they fall,
+and even when there is nothing to say; JAWS's bookmark between every word, whose
+text is a name and not words to say, with a space put back at the seam; silences;
+sentence skips; a block SAPI takes only part of offered again until it takes the
+rest; the volume markup as a share of the application's volume; a short tail of
+silence for programs that stop the audio device as Speak returns; no exception
+let out of a COM method; one voice speaking at a time in a process; and a voice
+whose engine cannot be found refused when it is chosen, not silent later.
+Panthera's adapter talks to an emulated engine over a pipe; this one calls
+OpenOrpheus.dll beside it.
+
+Panthera Speech is MIT licensed:
+
+    Copyright (c) 2026 Tamas Geczy
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be included
+    in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,83 @@
+# Portuguese: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[A]
+{ }[A]{ } = "tn"
+{ }[AO]{ } = "tn"
+{ }[AOS]{ } = "tn"
+{ }[AS]{ } = "tn"
+{ }[ATÉ]{ } = "fn"
+
+[C]
+{ }[COM]{ } = "fn"
+
+[D]
+{ }[DA]{ } = "tn"
+{ }[DAS]{ } = "tn"
+{ }[DE]{ } = "fn"
+{ }[DO]{ } = "tn"
+{ }[DOS]{ } = "tn"
+{ }[DUM]{ } = "tn"
+{ }[DUMA]{ } = "tn"
+
+[E]
+{ }[E]{ } = "f"
+{ }[EM]{ } = "fn"
+
+[L]
+{ }[LHE]{ } = "f"
+{ }[LHES]{ } = "f"
+
+[M]
+{ }[MAS]{ } = "f"
+{ }[ME]{ } = "f"
+
+[N]
+{ }[NA]{ } = "tn"
+{ }[NAS]{ } = "tn"
+{ }[NEM]{ } = "f"
+{ }[NO]{ } = "tn"
+{ }[NOS]{ } = "tn"
+{ }[NUM]{ } = "tn"
+{ }[NUMA]{ } = "tn"
+
+[O]
+{ }[O]{ } = "tn"
+{ }[OS]{ } = "tn"
+{ }[OU]{ } = "f"
+
+[P]
+{ }[PARA]{ } = "fn"
+{ }[PELA]{ } = "tn"
+{ }[PELAS]{ } = "tn"
+{ }[PELO]{ } = "tn"
+{ }[PELOS]{ } = "tn"
+{ }[POR]{ } = "fn"
+{ }[PRA]{ } = "fn"
+
+[Q]
+{ }[QUE]{ } = "f"
+
+[S]
+{ }[SE]{ } = "f"
+{ }[SEM]{ } = "fn"
+{ }[SOB]{ } = "fn"
+
+[T]
+{ }[TE]{ } = "f"
+
+[U]
+{ }[UM]{ } = "tn"
+{ }[UMA]{ } = "tn"
+{ }[UMAS]{ } = "tn"
+{ }[UNS]{ } = "tn"
+
+[À]
+{ }[À]{ } = "tn"
+{ }[ÀS]{ } = "tn"
+
+[É]
+{ }[É]{ } = "v"

@@ -1,0 +1,15 @@
+# Romanian: anomalies: numbers, abbreviations and symbols written out, while parameter 16 (Anomalies) is on, rule table STAN. The notation is in docs/languages.md.
+table STAN
+value 00000000
+classes OPAN
+class {%} = EM ESC EŞTE EŞTI EŢI E IU IM IU IŢI I
+class {@} = C D I L M V X
+
+[-]
+{?}{ }[-] = "-"
+{?}[-] = "-"
+[-]{ }{?} = "-"
+[-]{?} = "-"
+{ }{r}[-] = "-"
+[-]{ } = "-"
+[-] = ""

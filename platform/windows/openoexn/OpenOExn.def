@@ -1,0 +1,6 @@
+LIBRARY OpenOExn
+EXPORTS
+    DllMain @1
+    TTS_ExnEdit=ox_edit @2
+    TTS_ExnInit=ox_init @3
+    TTS_ExnUninit=ox_init @4

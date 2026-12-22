@@ -1,0 +1,393 @@
+# Chinese Putonghua: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[A]
+{ }[A]{ } = "tn"
+{:}{#}{:}{#}{:}[ABLE]{ } = "an"
+{:}{#}{:}{#}{:}[ABL]{%} = "an"
+{#}{:}[ABLY]{ } = "b"
+{ }[ABOVE]{ } = "b"
+{ }[ABOUT]{ } = "fn"
+{ }[AFTER]{ } = "bn"
+{ }[AGAIN]{ } = "b"
+{ }[AGAINST]{ } = "cn"
+{#}{:}[AL]{ } = "an"
+{ }[ALL]{ } = "an"
+{ }[ALMOST]{ } = "b"
+{ }[ALONG]{ } = "b"
+{ }[ALREADY]{ } = "b"
+{ }[ALSO]{ } = "cn"
+{ }[ALWAYS]{ } = "b"
+{ }[AM]{ } = "v"
+{ }[AN]{ } = "tn"
+{ }[AND]{ } = "f"
+{ }[ANOTHER]{ } = "an"
+{#}{:}[ANT]{ } = "an"
+{ }[ANY]{ } = "an"
+{ }[ANYTHING]{ } = "n"
+{ }[ARE]{ } = "v"
+{ }[AREN'T]{ } = "v"
+{#}{:}[ARILY]{ } = "b"
+{ }[AS]{ } = "fn"
+{ }[AT]{ } = "fn"
+{ }[AWAY]{ } = "bf"
+
+[B]
+{ }[BAD]{ } = "an"
+{ }[BE]{ } = "sp"
+{ }[BECAUSE]{ } = "cn"
+{ }[BEEN]{ } = "sp"
+{ }[BEFORE]{ } = "cn"
+{ }[BEHIND]{ } = "cn"
+{ }[BEING]{ } = "pn"
+{ }[BELOW]{ } = "cn"
+{ }[BENEATH]{ } = "cn"
+{ }[BESIDE]{:}{ } = "cn"
+{ }[BEST]{ } = "an"
+{ }[BETTER]{ } = "an"
+{ }[BETWEEN]{ } = "cn"
+{ }[BEYOND]{ } = "cn"
+{ }[BIG]{ } = "an"
+{ }[BIGG]{%} = "an"
+{ }[BUT]{ } = "cn"
+{ }[BY]{ } = "fn"
+
+[C]
+{ }[CAN]{ } = "vv"
+{ }[CAN'T]{ } = "vv"
+{ }[CANNOT]{ } = "vv"
+{ }[COULD]{ } = "vv"
+{ }[COULDN'T]{ } = "vv"
+
+[D]
+{ }[DARE]{ } = "vv"
+{ }[DID]{ } = "vv"
+{ }[DIDN'T]{ } = "vv"
+{ }[DO]{ } = "vv"
+{ }[DOES]{ } = "vv"
+{ }[DOESN'T]{ } = "vv"
+{ }[DOING]{ } = "pn"
+{ }[DON'T]{ } = "vv"
+{ }[DONE]{ } = "pn"
+
+[E]
+{ }[EACH]{ } = "an"
+{ }[EARLI]{%} = "an"
+{ }[EARLY]{ } = "an"
+{:}{#}{:}[ED]{ } = "pn"
+{ }[ELSE]{ } = "f"
+{ }[ELSEWHERE]{ } = "n"
+{ }[ENOUGH]{ } = "an"
+{:}{#}{:}[ESQUE]{ } = "an"
+{ }[EVEN]{ } = "an"
+{:}{#}{:}[EVER]{ } = "f"
+{ }[EVERY]{ } = "an"
+{ }[EVERYTHING]{ } = "n"
+
+[F]
+{ }[FAR]{ } = "an"
+{ }[FARTH]{%} = "an"
+{ }[FAST]{%} = "an"
+{ }[FIRST]{ } = "an"
+{ }[FOR]{ } = "fn"
+{ }[FROM]{ } = "fn"
+{:}{#}{:}[FUL]{ } = "an"
+{ }[FURTH]{%} = "an"
+
+[G]
+{ }[GO]{ } = "vn"
+{ }[GOES]{ } = "vn"
+{ }[GOING]{ } = "vn"
+{ }[GONE]{ } = "vn"
+{ }[GOOD]{ } = "an"
+[GRAPHIES]{ } = "n"
+[GRAPHY]{ } = "n"
+
+[H]
+{ }[HAD]{ } = "sp"
+{ }[HADN'T]{ } = "sp"
+{ }[HAS]{ } = "sp"
+{ }[HASN'T]{ } = "sp"
+{ }[HAVE]{ } = "sp"
+{ }[HAVEN'T]{ } = "sp"
+{ }[HAVING]{ } = "sp"
+{ }[HE]{ } = "op"
+{ }[HE'D]{ } = "sv"
+{ }[HE'LL]{ } = "vv"
+{ }[HE'S]{ } = "v"
+{ }[HENCE] = "f"
+{ }[HER]{ } = "an"
+{ }[HERE]{ } = "fv"
+{ }[HERS]{ } = "o"
+{ }[HIGH]{%} = "an"
+{ }[HIM]{ } = "o"
+{ }[HIS]{ } = "an"
+{:}{#}{:}[HOOD]{&} = "n"
+{ }[HOW]{ } = "qv"
+
+[I]
+{ }[I]{ } = "ov"
+{ }[I'D]{ } = "vp"
+{ }[I'LL]{ } = "vv"
+{ }[I'M]{ } = "v"
+{ }[I'VE]{ } = "sp"
+{:}{#}{:}[IAN]{&} = "n"
+{ }[IF]{ } = "fn"
+{:}{#}{:}[IFIER]{&} = "n"
+{:}{#}{:}[IFIES]{ } = "v"
+{:}{#}{:}[IFY]{ } = "v"
+{ }[IN]{ } = "fn"
+{:}{#}{:}[ING]{ } = "pn"
+{ }[INTO]{ } = "fn"
+{:}{#}{:}[ION]{&} = "n"
+{ }[IS]{ } = "v"
+{:}{#}{:}[ISE]{ } = "v"
+{:}{#}{:}[ISES]{ } = "v"
+{:}{#}{:}[ISER]{&} = "n"
+{:}{#}{:}[ISM]{&} = "n"
+{ }[ISN'T]{ } = "v"
+{:}{#}{:}[IST]{&} = "n"
+{ }[IT]{ } = "op"
+{ }[IT'D]{ } = "vv"
+{ }[IT'LL]{ } = "vv"
+{ }[IT'S]{ } = "v"
+{:}{#}{:}[ITIC]{ } = "an"
+{:}{#}{:}[ITIES]{ } = "n"
+{:}{#}{:}[ITIS]{&} = "n"
+{ }[ITS]{ } = "an"
+{:}{#}{:}[ITY]{ } = "n"
+{:}{#}{:}[IZE]{ } = "v"
+{:}{#}{:}[IZES]{ } = "v"
+{:}{#}{:}[IZER]{&} = "n"
+
+[J]
+{ }[JUST]{ } = "an"
+
+[K]
+{ }[KILO] = "n"
+
+[L]
+{ }[LATE]{ } = "an"
+{ }[LAT]{%} = "an"
+{ }[LAST]{ } = "an"
+{ }[LEAST]{ } = "an"
+{:}{#}{:}[LESS]{ } = "an"
+{:}{#}{:}[LESSER]{ } = "an"
+{ }[LITTLE]{ } = "an"
+{ }[LITTL]{%} = "an"
+{ }[LOW]{%} = "an"
+{:}{#}{:}[LY]{ } = "b"
+
+[M]
+{ }[MANY]{ } = "an"
+{ }[ME]{ } = "o"
+{ }[MIGHT]{ } = "vv"
+{ }[MINE]{ } = "o"
+{ }[MORE]{ } = "an"
+[MOST]{ } = "an"
+{ }[MUCH]{ } = "an"
+{ }[MUST]{ } = "vv"
+{ }[MY]{ } = "an"
+
+[N]
+{ }[NEAR]{%} = "an"
+{ }[NEED]{ } = "v"
+{:}{#}{:}[NESS]{&} = "n"
+{ }[NEW]{%} = "an"
+{ }[NEWS]{&} = "n"
+{ }[NEXT]{ } = "an"
+{ }[NOT]{ } = "b"
+{ }[NOTHING]{ } = "n"
+
+[O]
+{ }[OF]{ } = "fn"
+{ }[OFF]{ } = "fn"
+{ }[OLD]{%} = "an"
+[OLOGIES]{ } = "n"
+[OLOGY]{ } = "n"
+{ }[ON]{ } = "fn"
+{ }[ONLY]{ } = "an"
+{ }[ONTO]{ } = "fn"
+{ }[OR]{ } = "f"
+{ }[OTHER]{ } = "an"
+{ }[OUGHT]{ } = "v"
+{ }[OUR]{ } = "an"
+{ }[OUT]{ } = "fn"
+{ }[OVER]{ } = "b"
+
+[P]
+{ }[PERHAPS]{ } = "b"
+
+[Q]
+{ }[QUICK]{ } = "an"
+{ }[QUITE]{ } = "b"
+
+[R]
+{ }[RATHER]{ } = "b"
+
+[S]
+{ }[SAME]{ } = "an"
+{ }[SEEM] = "v"
+[SELF]{ } = "o"
+[SELVES]{ } = "o"
+{ }[SHALL]{ } = "vv"
+{ }[SHAN'T]{ } = "vv"
+{ }[SHE]{ } = "op"
+{ }[SHE'D]{ } = "vp"
+{ }[SHE'LL]{ } = "vv"
+{ }[SHE'S]{ } = "v"
+{ }[SHOULD]{ } = "vv"
+{ }[SHOULDN'T]{ } = "vv"
+{ }[SINCE]{ } = "cn"
+{ }[SLOW]{%} = "an"
+{ }[SOME]{ } = "an"
+{:}{#}{:}[SOME]{ } = "an"
+{ }[SOMETHING]{ } = "n"
+{ }[STRAIGHT]{%} = "an"
+{:}{#}{:}'[S]{ } = "n"
+
+[T]
+{ }[THAN]{ } = "fn"
+{ }[THAT]{ } = "fn"
+{ }[THE]{ } = "tn"
+{ }[THEIR]{ } = "an"
+[THELESS]{ } = "cn"
+{ }[THEM]{ } = "o"
+{ }[THEN]{ } = "c"
+{ }[THERE]{ } = "fv"
+{ }[THEREFORE] = "c"
+{ }[THESE]{ } = "an"
+{ }[THEY]{ } = "ov"
+{ }[THEY'D] = "vp"
+{ }[THEY'LL] = "vv"
+{ }[THEY'RE] = "v"
+{ }[THIS]{ } = "an"
+{ }[THOSE]{ } = "an"
+{ }[THOUGH]{ } = "fn"
+{ }[THROUGH]{ } = "b"
+{ }[THUS]{ } = "b"
+{ }AM{ }[TO]{ } = "fv"
+{ }ARE{ }[TO]{ } = "fv"
+{#}{:}ED{ }[TO]{ } = "fv"
+{ }HAD{ }[TO]{ } = "fv"
+{ }HAS{ }[TO]{ } = "fv"
+{ }HAVE{ }[TO]{ } = "fv"
+{ }IS{ }[TO]{ } = "fv"
+{#}{:}LY{ }[TO]{ } = "fv"
+{ }NEED{ }[TO]{ } = "fv"
+{ }OUGHT{ }[TO]{ } = "fv"
+{ }SEEM{ }[TO]{ } = "fv"
+{ }USED{ }[TO]{ } = "fv"
+{ }WANT{ }[TO]{ } = "fv"
+{ }WAS{ }[TO]{ } = "fv"
+{ }WERE{ }[TO]{ } = "fv"
+{ }[TO]{ } = "f"
+{ }[TOO]{ } = "an"
+
+[U]
+{ }[UNDER]{ } = "fn"
+{ }[UNLESS]{ } = "fn"
+{ }[UNTIL]{ } = "fn"
+{ }[UPON]{ } = "b"
+{ }[US]{ } = "o"
+{ }[USED]{ } = "p"
+
+[V]
+{ }[VERY]{ } = "an"
+
+[W]
+{#}{:}[WARD]{ } = "an"
+{#}{:}[WARDS]{ } = "b"
+{ }A[WARE]{ } = "a"
+{ }BE[WARE]{ } = "v"
+{#}{:}[WARE]{&} = "n"
+{ }[WAS]{ } = "sp"
+{ }[WASN'T]{ } = "sp"
+{ }[WE]{ } = "ov"
+{ }[WE'D]{ } = "vp"
+{ }[WE'LL]{ } = "vv"
+{ }[WE'RE]{ } = "v"
+{ }[WE'VE]{ } = "sp"
+{ }[WERE]{ } = "sp"
+{ }[WEREN'T]{ } = "sp"
+{ }[WHAT]{ } = "q"
+{ }[WHERE]{ } = "q"
+{ }[WHETHER]{ } = "fn"
+{ }[WHICH]{ } = "qn"
+{ }[WHILE]{ } = "f"
+{ }[WHILST]{ } = "c"
+{ }[WHO]{ } = "qv"
+{ }[WHOM]{ } = "o"
+{ }[WHY]{ } = "qv"
+{ }[WILL]{ } = "vv"
+{#}{:}[WISE]{ } = "an"
+{ }[WIS]{%} = "an"
+{ }[WITH]{ } = "fn"
+{ }[WON'T]{ } = "vv"
+{#}{:}[WORK]{&} = "n"
+{ }[WORSE]{ } = "an"
+{ }[WORST]{ } = "an"
+{ }[WOULD]{ } = "vv"
+{ }[WOULDN'T]{ } = "vv"
+
+[Y]
+{ }[YOU]{ } = "ov"
+{ }[YOUR]{ } = "an"
+{ }[YOU'D] = "vp"
+{ }[YOU'LL] = "vv"
+{ }[YOU'RE] = "vp"
+{ }[YOU'VE] = "sp"
+
+[为]
+[为何] = "q"
+
+[什]
+[什么] = "q"
+[什麼] = "q"
+
+[几]
+[几] = "q"
+
+[哪]
+[哪] = "q"
+
+[多]
+[多久] = "q"
+[多大] = "q"
+[多少] = "q"
+[多远] = "q"
+[多遠] = "q"
+[多長] = "q"
+[多长] = "q"
+[多高] = "q"
+
+[如]
+[如何] = "q"
+
+[干]
+[干吗] = "q"
+[干嘛] = "q"
+
+[幹]
+[幹嘛] = "q"
+
+[幾]
+[幾] = "q"
+
+[怎]
+[怎] = "q"
+
+[為]
+[為何] = "q"
+
+[甚]
+[甚麼] = "q"
+
+[誰]
+[誰] = "q"
+
+[谁]
+[谁] = "q"

@@ -1,0 +1,29 @@
+# Finnish: prosody: each word's stress, rule table STPR. The notation is in docs/languages.md.
+table STPR
+value 00020002
+classes OPPR
+
+[1]
+{A}[1] = "A"
+{B}[1] = "A"
+{N}[1] = "A"
+{P}[1] = "A"
+{V}[1] = "A"
+
+[S]
+{ }{t}[S]{ } = "u"
+{ }{f}[S]{ } = "u"
+{ }{N}[S]{ } = "A"
+{ }{V}[S]{ } = "A"
+{ }{P}[S]{ } = "A"
+{ }[S]{ } = "1"
+{ }{N}[S] = "A"
+{ }{V}[S] = "A"
+{ }{P}[S] = "A"
+{ }[S] = "1"
+{ }S[Su] = "uu"
+{ }S[S] = "u"
+[SS] = "2u"
+[Su] = "2u"
+[S]{ } = "u"
+[S] = "2"

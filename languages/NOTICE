@@ -1,0 +1,148 @@
+OpenOrpheus: the languages' source in this folder
+=================================================
+
+Each folder here holds one language's rules, the source the build makes its
+rule file (NNNNN.tts) from with tools/langsrc.py (docs/languages.md). They
+were written out as text from Orpheus 3.06's rule files, and where OpenOrpheus
+has not changed them they are Orpheus 3.06's rules in another form, not
+OpenOrpheus's work: what data/NOTICE says of the files they come from holds
+for them too.
+
+OpenOrpheus has changed so far:
+
+* Every language: the curly apostrophe and opening quote (U+2018, U+2019) read
+  as the straight one.
+* Croatian (00038): where its rules gave Croatian English sounds, its o, dž,
+  syllabic r and ije, with a phoneme of its own for the syllabic r
+  (docs/languages.md, "Croatian").
+* Spanish (00034) and Latin American Spanish (00052): each word's stress, the
+  unstressed function words, diphthongs, syllables, and where the two differed
+  but for seseo and yeísmo (docs/languages.md, "Spanish").
+* Italian (00039): its text, syllable, final form and stress rules, made again
+  (docs/languages.md, "Italian").
+* Greek (00030): the rules for Greek letters, numbers and signs, made again,
+  with its function words and abbreviations; the rules for English text in it
+  are as they were (docs/languages.md, "Greek").
+* Dutch (00031): the rules for letters, final forms and stress made again, with
+  its numbers, prices, percentages, ordinals, dates and times; the euro and the
+  pound in its character table (docs/languages.md, "Dutch").
+* Finnish (00358): its syllables (a long vowel or a diphthong one syllable) and
+  its lesser stresses (none on a word's last syllable), prices, percentages, the
+  minus and thousands; the euro in its character table (docs/languages.md,
+  "Finnish").
+* Polish (00048): the soft consonants' glide no syllable, ch and h consonants,
+  its voicing, nasal vowels, au, eu and -ii, the conditional's stress, and
+  numbers, money with the noun agreeing, units and abbreviations, which it read
+  none of; the euro and the pound in its character table (docs/languages.md,
+  "Polish").
+* Hungarian (00036): its letters in context (j after t, d, n and l, voicing,
+  long sounds, egy), its numbers as one word, and its signs, prices, units and
+  abbreviations, which it read none of; the euro and the pound in its character
+  table (docs/languages.md, "Hungarian").
+* Swedish (00046): the stress and the accent of its words, its numbers and
+  signs, and its common words (docs/languages.md, "Swedish").
+* Norwegian (00047): all its rules but the phrases' made again; those for
+  letters learnt from the NST pronunciation lexicon for Norwegian Bokmal, which
+  the National Library of Norway (Sprakbanken) gives as public domain (CC0), and
+  its numbers and signs (docs/languages.md, "Norwegian").
+* Czech (00042): its rules for letters, numbers and signs, its stress, and the
+  sounds of its voices (docs/languages.md, "Czech").
+* Danish (00045): its r after a vowel, e, o, i, u and g, the prefixes, about
+  forty words of their own, its numbers, which it read digit by digit, and its
+  signs, prices, units and abbreviations; the euro and the pound in its
+  character table (docs/languages.md, "Danish").
+* German (00049): the rules for letters, syllables, final forms and stress,
+  made again, with corrections to its numbers and abbreviations
+  (docs/languages.md, "German").
+* French (00033): the rules for letters, syllables, numbers and anomalies, made
+  again, with the letters œ and æ (docs/languages.md, "French").
+* Romanian (00040): the letters ș and ț with a comma below (docs/languages.md,
+  "Romanian and English").
+* US English (00001): where words have their stress, a list of words, nouns and
+  verbs told apart, and titles, units, ordinals and other numbers
+  (docs/languages.md, "US English").
+* UK English (00044): the same, the British way (docs/languages.md, "UK
+  English").
+* US and UK English (00001, 00044): prices that begin the text, and prices with
+  the sign last (docs/languages.md, "Romanian and English").
+* Brazilian Portuguese (00055): all its rules made again, with the letters its
+  character table lacked (docs/languages.md, "Brazilian Portuguese").
+* European Portuguese (00351): its rules for letters, syllables, final forms
+  and prosody made again, with numbers, prices, times, dates and abbreviations
+  (docs/languages.md, "European Portuguese").
+* Hindi (00091), which Orpheus 3.06 does not have: its rules for Devanagari,
+  its syllables, its stress, its function words and its numbers are
+  OpenOrpheus's, written by tools/hindi.py from published research
+  (docs/hindi.md); its rules for English, in Latin letters, are US English's
+  (00001).
+* Chinese Putonghua (00086): each character's reading, from Unicode's Unihan
+  database (kMandarin), with phonemes of Mandarin's own, written by
+  tools/mandarin.py (docs/mandarin.md); its rules for English, in Latin
+  letters, are as they were.
+
+Mandarin's words
+----------------
+
+The words in 00086/sttp.rules, and their readings,
+were made by tools/mandarin_words.py from CC-CEDICT, the community's free
+Chinese-English dictionary published by MDBG
+(https://www.mdbg.net/chinese/dictionary?page=cc-cedict; CEDICT, copyright (C)
+1997, 1998 Paul Andrew Denisowski), which is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License
+(https://creativecommons.org/licenses/by-sa/4.0/). What was changed: the words'
+readings alone were taken, some left out, some corrected, and written as
+phonemes. That file, languages/00086/sttp.rules,
+is under the same licence, CC BY-SA 4.0; nothing else in OpenOrpheus is.
+
+Which words are in it was decided by the counts of jieba
+(https://github.com/fxsj/jieba, MIT), and how a character is read outside them
+by the sentences of g2pM's CPP data (Park and Lee 2020,
+https://github.com/kakaobrain/g2pM, Apache License 2.0).
+
+Unicode's data
+--------------
+
+Each character's reading in 00086/sttp.rules is from Unicode's Unihan database.
+How Mandarin's and Hindi's rules (00086/stan.rules, 00091/stan.rules) write out
+numbers, dates, units, currencies and signs follows its Common Locale Data
+Repository (CLDR), whose names they have. Both are under this licence:
+
+  UNICODE LICENSE V3
+
+  COPYRIGHT AND PERMISSION NOTICE
+
+  Copyright © 1991-2026 Unicode, Inc.
+
+  NOTICE TO USER: Carefully read the following legal agreement. BY
+  DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+  SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+  TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+  DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+  Permission is hereby granted, free of charge, to any person obtaining a
+  copy of data files and any associated documentation (the "Data Files") or
+  software and any associated documentation (the "Software") to deal in the
+  Data Files or Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, and/or sell
+  copies of the Data Files or Software, and to permit persons to whom the
+  Data Files or Software are furnished to do so, provided that either (a)
+  this copyright and permission notice appear with all copies of the Data
+  Files or Software, or (b) this copyright and permission notice appear in
+  associated Documentation.
+
+  THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+  KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+  THIRD PARTY RIGHTS.
+
+  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+  BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+  OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+  WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+  ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+  FILES OR SOFTWARE.
+
+  Except as contained in this notice, the name of a copyright holder shall
+  not be used in advertising or otherwise to promote the sale, use or other
+  dealings in these Data Files or Software without prior written
+  authorization of the copyright holder.

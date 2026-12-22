@@ -1,0 +1,32 @@
+/* OpenOConfig's pages that are OpenOrpheus's own (the user's choice), in the original's style: the Audio page
+ * with the output device and the sample rate, 44100 Hz among them (WASAPI its one output method, so no list of them, nor the original's
+ * groups of muting types for Wave Out and DirectSound), and the Advanced page with what is left, the speech options
+ * (the original had the sample rate there, and a synthesis threshold it never showed). Their texts are placeholders
+ * ("z..."): the program sets them from its prompts. tools/extract_dialogs.py leaves these two out of dialogs.rc and
+ * out of its --check. A label stands just before the box it names, so that a screen reader reads them together. */
+
+/* the Audio page */
+3114 DIALOGEX 0, 0, 272, 273
+STYLE 0x90c800c4
+EXSTYLE 0x0
+CAPTION "zAudio"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "zOutput Device:", 3260, "Static", 0x50000000, 12, 12, 248, 8, 0x0
+    CONTROL "", 3261, "ComboBox", 0x50230003, 12, 23, 248, 120, 0x200, 0x8c2a0cbd
+    CONTROL "zSample Rate", 3262, "Static", 0x50000000, 12, 48, 248, 8, 0x0
+    CONTROL "", 3263, "ComboBox", 0x50230003, 12, 59, 120, 90, 0x200, 0x8c2b0ce5
+END
+
+/* the Advanced page */
+3115 DIALOGEX 0, 0, 272, 273
+STYLE 0x90c800c4
+EXSTYLE 0x0
+CAPTION "zAdvanced"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "zSoundEffects &Volume", 3306, "Button", 0x50000307, 60, 12, 152, 44, 0x0
+    CONTROL "Slider1", 3307, "msctls_trackbar32", 0x50030005, 76, 25, 128, 24, 0x0, 0x8c2b0ceb
+    CONTROL "z&Speech On", 3311, "Button", 0x50030003, 25, 76, 92, 10, 0x0, 0x8c2b0cef
+    CONTROL "z&Restore Settings", 3312, "Button", 0x50030000, 162, 73, 82, 15, 0x0, 0x8c2b0cf0
+END

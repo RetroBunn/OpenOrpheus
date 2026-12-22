@@ -1,0 +1,2 @@
+add_executable(orpheus_harness harness.cpp orpheus_api.h)
+target_link_libraries(orpheus_harness PRIVATE oo_build_settings)

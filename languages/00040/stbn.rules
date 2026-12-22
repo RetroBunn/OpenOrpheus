@@ -1,0 +1,27 @@
+# Romanian: grammar: the phrases' boundaries between the word classes, rule table STBN. The notation is in docs/languages.md.
+table STBN
+value 00030003
+classes OPBN
+
+[c]
+[c] = "|c"
+
+[f]
+[ft] = "ft"
+
+[o]
+[ov] = "|ov"
+[o-] = "|o-"
+
+[q]
+[q] = "|q"
+
+[t]
+c[t] = "t"
+q[t] = "t"
+[tn] = "|tn"
+[t-] = "|tn"
+
+[v]
+[vov] = "|vov"
+[vo-] = "|vo-"

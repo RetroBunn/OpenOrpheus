@@ -1,0 +1,64 @@
+_+,+,Stressed syllable
+_*,*,Syllable
+_-,-,Unstressed syllable
+_AA,A,a (casa)
+_AE,a,a at the end (casa)
+_AI,I,I
+_AN,1,ã (manhã)
+_AR,h,h
+_AS,‘,‘
+_AU,w,w
+_A,x,ê (você)
+_B,B,b (bom)
+_CH,s,ch (chá)
+_DH,d,d
+_DI,j,d in di (dia)
+_D,D,d (dar)
+_EI,‚,‚
+_EN,2,en (tempo)
+_ES,7,e at the end (noite)
+_EU,q,q
+_E,e,é (pé)
+_F,F,f (faca)
+_G,G,g (gato)
+_H,H,r at a syllable's end (porta)
+_IH,i,i
+_II,E,E
+_IN,5,in (sim)
+_IS,x,ê (você)
+_IY,~,i after a vowel (pai)
+_I,y,i (vida)
+_K,K,c (casa)
+_LY,%,lh (filho)
+_L,L,l (lua)
+_MH,6,m before p or b (campo)
+_M,M,m (mar)
+_NG,n,n before c or g (cinco)
+_NH,9,n before t or d (canto)
+_NY,m,nh (vinho)
+_N,N,n (nada)
+_ON,3,on (bom)
+_OO,O,ô (avô)
+_OS,8,o at the end (tudo)
+_OU,“,“
+_O,o,ó (avó)
+_P,P,p (pai)
+_QQ,X,X
+_RH,r,r
+_RR,k,rr (carro)
+_R,R,r (caro)
+_S,S,s (sim)
+_TH,t,t
+_TI,c,t in ti (tia)
+_T,T,t (tudo)
+_UN,4,un (um)
+_US,v,v
+_UU,U,u (tudo)
+_UY,&,u after a vowel (mau)
+_U,u,u
+_V,V,v (vida)
+_W,W,u before a vowel (água)
+_YY,J,J
+_Y,Y,i before a vowel (história)
+_ZH,z,j (já)
+_Z,Z,z (zero)

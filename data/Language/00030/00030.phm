@@ -1,0 +1,72 @@
+_+,+,Stressed syllable
+_*,*,Syllable
+_-,-,Unstressed syllable
+_AA,a,a
+_AH,1,a (mama)
+_AI,A,A
+_AR,h,h
+_AW,o,o
+_A,x,x
+_B,B,B
+_CH,c,c
+_DH,d,d
+_DZ,@,tz (tzaki)
+_D,D,D
+_EE,E,E
+_EH,2,e (pente)
+_EI,l,l
+_ER,r,r
+_E,e,e
+_F,F,F
+_GG,9,g in gala (gala)
+_GH,7,h (hara)
+_GJ,$,g before e or i (agelos)
+_GW,b,g before o or ou (gol)
+_G,G,g (gazi)
+_HJ,8,h before e or i (heri)
+_H,H,H
+_IA,J,J
+_IE,I,I
+_IH,3,i (mia)
+_IJ,~,i after a vowel (tsai)
+_I,i,i
+_J,j,j
+_KJ,C,k before e or i (kai)
+_KK,k,k (kala)
+_KW,0,k before o or ou (kosmos)
+_K,K,K
+_LJ,%,gl (palia)
+_L,L,L
+_M,M,M
+_NG,n,n (agalia)
+_NH,g,g
+_NJ,m,gn (enia)
+_N,N,N
+_OA,O,O
+_OH,4,o (polis)
+_OO,v,v
+_OR,q,q
+_OW,w,w
+_OY,y,y
+_O,Q,Q
+_PP,p,p (pano)
+_P,P,P
+_QQ,X,X
+_Q,KW,KW
+_RH,6,r (mera)
+_R,R,R
+_SH,s,s
+_S,S,S
+_TH,t,t
+_TT,f,t (tora)
+_TZ,&,ts (tsai)
+_T,T,T
+_UH,5,ou (pou)
+_UU,U,U
+_U,u,u
+_V,V,V
+_W,W,W
+_X,kS,kS
+_Y,Y,Y
+_ZH,z,z
+_Z,Z,Z

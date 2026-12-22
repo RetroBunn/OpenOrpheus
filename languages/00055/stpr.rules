@@ -1,0 +1,35 @@
+# Brazilian Portuguese: prosody: each word's stress, rule table STPR. The notation is in docs/languages.md.
+table STPR
+value 00020002
+classes OPPR
+class {&} = uuuuuuu uuuuuu uuuuu uuuu uuu uu u
+
+[1]
+{A}[1] = "A"
+{A}{&}[1] = "A"
+{B}[1] = "A"
+{B}{&}[1] = "A"
+{N}[1] = "A"
+{N}{&}[1] = "A"
+{P}[1] = "A"
+{P}{&}[1] = "A"
+{V}[1] = "A"
+{V}{&}[1] = "A"
+
+[3]
+{ }{t}[3]{ } = "u"
+{ }{f}[3]{ } = "u"
+{A}[3] = "A"
+{A}{&}[3] = "A"
+{B}[3] = "A"
+{B}{&}[3] = "A"
+{N}[3] = "A"
+{N}{&}[3] = "A"
+{P}[3] = "A"
+{P}{&}[3] = "A"
+{V}[3] = "A"
+{V}{&}[3] = "A"
+[3] = "1"
+
+[S]
+[S] = "u"

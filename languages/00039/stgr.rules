@@ -1,0 +1,102 @@
+# Italian: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[A]
+{ }[A]{ } = "f"
+{ }[AD]{ } = "f"
+{ }[AGLI]{ } = "tn"
+{ }[AI]{ } = "tn"
+{ }[AL]{ } = "tn"
+{ }[ALLA]{ } = "tn"
+{ }[ALLE]{ } = "tn"
+{ }[ALLO]{ } = "tn"
+{ }[ALL']{#} = "n"
+
+[C]
+{ }[CON]{ } = "fn"
+
+[D]
+{ }[DA]{ } = "fn"
+{ }[DAGLI]{ } = "tn"
+{ }[DAI]{ } = "tn"
+{ }[DAL]{ } = "tn"
+{ }[DALLA]{ } = "tn"
+{ }[DALLE]{ } = "tn"
+{ }[DALLO]{ } = "tn"
+{ }[DALL']{#} = "n"
+{ }[DEGLI]{ } = "tn"
+{ }[DEI]{ } = "tn"
+{ }[DEL]{ } = "tn"
+{ }[DELLA]{ } = "tn"
+{ }[DELLE]{ } = "tn"
+{ }[DELLO]{ } = "tn"
+{ }[DELL']{#} = "n"
+{ }[DI]{ } = "fn"
+
+[E]
+{ }[E]{ } = "f"
+{ }[ED]{ } = "f"
+
+[G]
+{ }[GLI]{ } = "tn"
+
+[I]
+{ }[I]{ } = "tn"
+{ }[IL]{ } = "tn"
+{ }[IN]{ } = "fn"
+{ }[IO]{ } = "ov"
+
+[L]
+{ }[L']{#} = "n"
+{ }[LA]{ } = "tn"
+{ }[LE]{ } = "tn"
+{ }[LEI]{ } = "ov"
+{ }[LO]{ } = "tn"
+{ }[LORO]{ } = "ov"
+{ }[LUI]{ } = "ov"
+
+[N]
+{ }[NEGLI]{ } = "tn"
+{ }[NEI]{ } = "tn"
+{ }[NEL]{ } = "tn"
+{ }[NELLA]{ } = "tn"
+{ }[NELLE]{ } = "tn"
+{ }[NELLO]{ } = "tn"
+{ }[NELL']{#} = "n"
+{ }[NOI]{ } = "ov"
+{ }[NON]{ } = "bv"
+
+[P]
+{ }[PER]{ } = "fn"
+
+[S]
+{ }[SEI]{ } = "v"
+{ }[SIAMO]{ } = "v"
+{ }[SIETE]{ } = "v"
+{ }[SONO]{ } = "v"
+{ }[SU]{ } = "fn"
+{ }[SUGLI]{ } = "tn"
+{ }[SUI]{ } = "tn"
+{ }[SUL]{ } = "tn"
+{ }[SULLA]{ } = "tn"
+{ }[SULLE]{ } = "tn"
+{ }[SULLO]{ } = "tn"
+{ }[SULL']{#} = "n"
+
+[T]
+{ }[TU]{ } = "ov"
+
+[U]
+{ }[UN]{ } = "tn"
+{ }[UN']{#} = "tn"
+{ }[UNA]{ } = "tn"
+{ }[UNO]{ } = "tn"
+
+[V]
+{ }[VOI]{ } = "ov"
+
+[È]
+{ }[È]{ } = "v"

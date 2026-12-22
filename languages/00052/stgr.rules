@@ -1,0 +1,142 @@
+# Latin American Spanish: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[A]
+{ }[A]{ } = "f"
+{ }[AHORA]{ } = "b"
+{ }[ALTO]{ } = "b"
+{ }[AL]{ } = "f"
+{ }[ALLÍ]{ } = "b"
+{:}{#}{:}[AMENTE]{ } = " b"
+{ }[AQUEL]{ } = "an"
+{ }[AQUELLA]{ } = "an"
+{ }[AQUELLAS]{ } = "an"
+{ }[AQUELLOS]{ } = "an"
+{ }[AQUÍ]{ } = "b"
+
+[B]
+{ }[BASTA]{ } = "b"
+{ }[BIEN]{ } = "b"
+{ }[BUENO]{ } = "a"
+
+[C]
+{ }[CASI]{ } = "b"
+{ }[CÓMO]{ } = "q"
+{ }[CON]{ } = "f"
+{ }[CUÁL]{ } = "q"
+{ }[CUÁLES]{ } = "q"
+{ }[CUÁNDO]{ } = "q"
+{ }[CUÁNTA]{ } = "q"
+{ }[CUÁNTAS]{ } = "q"
+{ }[CUÁNTO]{ } = "q"
+{ }[CUÁNTOS]{ } = "q"
+
+[D]
+{ }[DE]{ } = "fn"
+{ }[DEL]{ } = "fn"
+{ }[DESPACIO]{ } = "b"
+{ }[DILIGENTAMENTE]{ } = "b"
+{ }[DÓNDE]{ } = "qv"
+
+[E]
+{ }[EL]{ } = "tn"
+{ }[ELLA]{ } = "ov"
+{ }[ELLAS]{ } = "ov"
+{ }[ELLOS]{ } = "ov"
+{ }[EN]{ } = "f"
+{ }[ENTRE]{ } = "fn"
+{ }[ERES]{ } = "v"
+{ }[ES]{ } = "v"
+{ }[ESA]{ } = "an"
+{ }[ESAS]{ } = "an"
+{ }[ESE]{ } = "an"
+{ }[ESOS]{ } = "an"
+{ }[ESTA]{ } = "an"
+{ }[ESTE]{ } = "an"
+{ }[ESTÁ]{ } = "v"
+{ }[ESTAMOS]{ } = "v"
+{ }[ESTÁ]{ } = "v"
+{ }[ESTÁIS]{ } = "v"
+{ }[ESTÁN]{ } = "v"
+{ }[ESTÁS]{ } = "v"
+
+[H]
+{ }[HOY]{ } = "b"
+
+[L]
+{ }[LA]{ } = "tn"
+{ }[LAS]{ } = "tn"
+{ }[LE]{ } = "o"
+{ }[LO]{ } = "o"
+{ }[LOS]{ } = "tn"
+
+[M]
+{ }[ME]{ } = "o"
+{ }[MENOS]{ } = "b"
+{ }[MUY]{ } = "b"
+{ }[MÁS]{ } = "b"
+
+[N]
+{ }[NOS]{ } = "o"
+{ }[NOSOTROS]{ } = "ov"
+
+[O]
+{ }[O]{ } = "c"
+{ }[OS]{ } = "o"
+
+[P]
+{ }[PARA]{ } = "f"
+{ }[PERO]{ } = "c"
+{ }[POR]{ } = "fn"
+{ }[PORQUE]{ } = "c"
+{ }[POR\sQUÉ]{ } = "q"
+
+[Q]
+{ }[QUÉ]{ } = "q"
+{ }[QUIÉN]{ } = "q"
+{ }[QUIÉNES]{ } = "q"
+
+[S]
+{ }[SI]{ } = "c"
+{ }[SIN]{ } = "f"
+{ }[SIEMPRE]{ } = "b"
+{ }[SOBRE]{ } = "f"
+{ }[SON]{ } = "v"
+{ }[SOMOS]{ } = "v"
+{ }[SOIS]{ } = "v"
+{ }[SOY]{ } = "v"
+{ }[SÍ]{ } = "n"
+
+[T]
+{ }[TAN]{ } = "b"
+{ }[TAMPOCO]{ } = "b"
+{ }[TE]{ } = "o"
+{ }[TU]{ } = "ov"
+
+[U]
+{ }[U]{ } = "f"
+{ }[UN]{ } = "tn"
+{ }[UNA]{ } = "tn"
+{ }[UNAS]{ } = "tn"
+{ }[UNOS]{ } = "tn"
+{ }[USTED]{ } = "ov"
+{ }[USTEDES]{ } = "ov"
+
+[V]
+{ }[VA]{ } = "v"
+{ }[VAN]{ } = "v"
+{ }[VAOMOS]{ } = "v"
+{ }[VAS]{ } = "v"
+{ }[VOSOTROS]{ } = "ov"
+{ }[VOY]{ } = "v"
+
+[Y]
+{ }[Y]{ } = "c"
+{ }[YA]{ } = "b"
+{ }[YO]{ } = "ov"
+
+[É]
+{ }[ÉL]{ } = "ov"

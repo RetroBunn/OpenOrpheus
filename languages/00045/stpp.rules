@@ -1,0 +1,32 @@
+# Danish: phonemes: their final forms, rule table STPP. The notation is in docs/languages.md.
+table STPP
+value 00010001
+classes OPPP
+
+[*]
+[*]{:}{^} = "-"
+[*]{^} = "-"
+
+[B]
+[B]B = ""
+[B]*B = ""
+
+[D]
+[D]D = ""
+[D]*D = ""
+
+[G]
+[G]G = ""
+[G]*G = ""
+
+[K]
+[K]K = ""
+[K]*K = ""
+
+[P]
+[P]P = ""
+[P]*P = ""
+
+[T]
+[T]T = ""
+[T]*T = ""

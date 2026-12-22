@@ -1,0 +1,41 @@
+# German: prosody: each word's stress, rule table STPR. The notation is in docs/languages.md.
+table STPR
+value 00020002
+classes OPPR
+class {&} = uuuuuu uuuuu2 uuuu2u uuuu22 uuu2uu uuu2u2 uuu22u uuu222 uu2uuu uu2uu2 uu2u2u uu2u22 uu22uu uu22u2 uu222u uu2222 u2uuuu u2uuu2 u2uu2u u2uu22 u2u2uu u2u2u2 u2u22u u2u222 u22uuu u22uu2 u22u2u u22u22 u222uu u222u2 u2222u u22222 2uuuuu 2uuuu2 2uuu2u 2uuu22 2uu2uu 2uu2u2 2uu22u 2uu222 2u2uuu 2u2uu2 2u2u2u 2u2u22 2u22uu 2u22u2 2u222u 2u2222 22uuuu 22uuu2 22uu2u 22uu22 22u2uu 22u2u2 22u22u 22u222 222uuu 222uu2 222u2u 222u22 2222uu 2222u2 22222u 222222 uuuuu uuuu2 uuu2u uuu22 uu2uu uu2u2 uu22u uu222 u2uuu u2uu2 u2u2u u2u22 u22uu u22u2 u222u u2222 2uuuu 2uuu2 2uu2u 2uu22 2u2uu 2u2u2 2u22u 2u222 22uuu 22uu2 22u2u 22u22 222uu 222u2 2222u 22222 uuuu uuu2 uu2u uu22 u2uu u2u2 u22u u222 2uuu 2uu2 2u2u 2u22 22uu 22u2 222u 2222 uuu uu2 u2u u22 2uu 2u2 22u 222 uu u2 2u 22 u 2
+
+[1]
+{A}[1] = "A"
+{A}{&}[1] = "A"
+{B}[1] = "A"
+{B}{&}[1] = "A"
+{N}[1] = "A"
+{N}{&}[1] = "A"
+{P}[1] = "A"
+{P}{&}[1] = "A"
+{V}[1] = "A"
+{V}{&}[1] = "A"
+
+[3]
+{ }{t}[3]{ } = "u"
+{ }{f}[3]{ } = "u"
+{ }{o}[3]{ } = "u"
+{ }{c}[3]{ } = "u"
+{A}[3] = "A"
+{A}{&}[3] = "A"
+{B}[3] = "A"
+{B}{&}[3] = "A"
+{N}[3] = "A"
+{N}{&}[3] = "A"
+{P}[3] = "A"
+{P}{&}[3] = "A"
+{V}[3] = "A"
+{V}{&}[3] = "A"
+{ }3{ }{n}[3]{ }3{ } = "1"
+{ }3{ }{v}[3]{ }3{ } = "1"
+{ }3{ }{p}[3]{ }3{ } = "2"
+{ }3{ }[3]{ }3{ } = "u"
+[3] = "1"
+
+[S]
+[S] = "u"

@@ -1,0 +1,100 @@
+# Norwegian: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[A]
+{ }[AT]{ } = "f"
+{ }[AV]{ } = "f"
+
+[B]
+{ }[BLE]{ } = "f"
+{ }[BLIR]{ } = "f"
+
+[D]
+{ }[DE]{ } = "f"
+{ }[DEG]{ } = "f"
+{ }[DEN]{ } = "f"
+{ }[DET]{ } = "f"
+{ }[DU]{ } = "f"
+{ }[DEM]{ } = "f"
+{ }[DIN]{ } = "f"
+{ }[DITT]{ } = "f"
+{ }[DA]{ } = "f"
+
+[E]
+{ }[EN]{ } = "f"
+{ }[ENN]{ } = "f"
+{ }[ER]{ } = "f"
+{ }[ET]{ } = "f"
+{ }[EI]{ } = "f"
+
+[F]
+{ }[FOR]{ } = "f"
+{ }[FÅR]{ } = "f"
+{ }[FRA]{ } = "f"
+
+[H]
+{ }[HAN]{ } = "f"
+{ }[HUN]{ } = "f"
+{ }[HAR]{ } = "f"
+{ }[HAM]{ } = "f"
+{ }[HOS]{ } = "f"
+{ }[HVIS]{ } = "f"
+
+[I]
+{ }[I]{ } = "f"
+
+[J]
+{ }[JEG]{ } = "f"
+
+[K]
+{ }[KAN]{ } = "f"
+
+[M]
+{ }[MED]{ } = "f"
+{ }[MEG]{ } = "f"
+{ }[MER]{ } = "f"
+{ }[MÅ]{ } = "f"
+{ }[MEN]{ } = "f"
+{ }[MIN]{ } = "f"
+{ }[MITT]{ } = "f"
+
+[N]
+{ }[NO]{ } = "f"
+{ }[NÅR]{ } = "f"
+
+[O]
+{ }[OG]{ } = "f"
+{ }[OVER]{ } = "f"
+{ }[OM]{ } = "f"
+{ }[OSS]{ } = "f"
+
+[P]
+{ }[PÅ]{ } = "f"
+
+[S]
+{ }[SEG]{ } = "f"
+{ }[SELV]{ } = "f"
+{ }[SLIK]{ } = "f"
+{ }[SÅ]{ } = "f"
+{ }[SØLV]{ } = "f"
+{ }[SKAL]{ } = "f"
+{ }[SOM]{ } = "f"
+{ }[SIN]{ } = "f"
+{ }[SITT]{ } = "f"
+
+[T]
+{ }[TIL]{ } = "f"
+{ }[TOLV]{ } = "f"
+
+[V]
+{ }[VAR]{ } = "f"
+{ }[VI]{ } = "f"
+{ }[VIL]{ } = "f"
+{ }[VED]{ } = "f"
+{ }[VÅR]{ } = "f"
+
+[Å]
+{ }[Å]{ } = "f"

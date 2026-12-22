@@ -1,0 +1,6 @@
+# Finnish (00358): its rule file, 00358.tts, as source; tools/langsrc.py builds it (docs/languages.md).
+name Finnish
+code 00358
+version 3.3
+# the header's word at 0x78: 3 in the English files, 2 in the others; what it is for is not known
+field78 2

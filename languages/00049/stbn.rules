@@ -1,0 +1,141 @@
+# German: grammar: the phrases' boundaries between the word classes, rule table STBN. The notation is in docs/languages.md.
+table STBN
+value 00030003
+classes OPBN
+class {%} = - a n t
+class {@} = b v p
+
+[-]
+o[-]b = "v"
+n[-]b = "v"
+-[-]b = "v"
+{ }[-]ft{%} = "v"
+{ }{%}[-]ft{%} = "v"
+{ }{%}{%}[-]ft{%} = "v"
+{ }{%}{%}[-]bft{%} = "v"
+{ }{%}{%}b[-]ft{%} = "v"
+{ }{%}{%}[-]ft{%} = "v"
+{ }{%}{%}{%}[-]ft{%} = "v"
+{ }[-]t{%} = "v"
+{ }{%}[-]t{%} = "v"
+{ }{%}{%}[-]t{%} = "v"
+{ }{%}{%}b[-]t{%} = "v"
+{ }{%}{%}{%}[-]t{%} = "v"
+{ }{%}{%}{%}b[-]t{%} = "v"
+{ }[-]o = "v"
+{ }{%}[-]o = "v"
+{ }{%}{%}[-]o = "v"
+{%}[-]oftn{ } = "v"
+[-] = "n"
+
+[a]
+{@}[a-]a = "|aa"
+{@}[a-]n = "|aa"
+{@}[a-] = "|an"
+[a-]a = "aa"
+[a-]n = "aa"
+[a-] = "an"
+{@}[a]{%} = "|a"
+
+[b]
+{%}[b-]b = "|bb"
+{%}[b-]p = "|bb"
+{%}[b-]s = "|bb"
+{%}[b-]v = "|bb"
+{%}[b-]n = "|bv"
+{%}[b-] = "|bv"
+[b-]b = "bb"
+[b-]p = "bb"
+[b-]s = "bb"
+[b-]v = "bb"
+[b-]n = "bv"
+[b-] = "bv"
+{%}[b]{@} = "|b"
+
+[c]
+{%}[ct] = "|ct"
+b[ct] = "|ct"
+{%}[co] = "|co"
+b[co] = "|co"
+{%}[c] = "|c"
+b[c] = "|c"
+
+[f]
+[fvf] = "|fvf"
+[fsf] = "|fvf"
+v[ft] = "ft"
+p[ft] = "ft"
+s[ft] = "ft"
+v[fc] = "fc"
+v[fq] = "fc"
+s[fc] = "fc"
+s[fq] = "fc"
+[fo] = "fo"
+{%}[fc] = "|fc"
+{%}[fq] = "|fc"
+{%}{%}{%}[ft]{%}{%}{%} = "|ft"
+{%}{%}{%}[f]{%}{%}{%} = "|f"
+{%}[ft] = "ft"
+
+[n]
+{%}[nftn-]t{%} = "nftn|v"
+{%}[n----]o = "aaanv"
+{%}[n---]o = "aanv"
+{%}[n--]o = "anv"
+{%}[n-]o{ } = "nv"
+t[n-]v = "an"
+t[n-]s = "an"
+a[n-]v = "an"
+a[n-]s = "an"
+f[n-]v = "an"
+f[n-]s = "an"
+{@}[n]{%} = "|n"
+
+[o]
+{%}[ob-]{%} = "|obv"
+{%}[obv]{%} = "|obv"
+{%}[obbv]{%} = "|obbv"
+{%}[ov]{%} = "|ov"
+{%}[os]{%} = "|ov"
+{%}[o-v]{%} = "|obv"
+{%}[o-s]{%} = "|obv"
+{%}[o-]b{%} = "|ob"
+{%}[o-]{%} = "|ov"
+
+[p]
+{%}[pf-] = "|pfv"
+{%}{@}[p] = "p"
+{%}[p] = "|p"
+
+[q]
+[q]{ } = "c"
+{%}[qt] = "|ct"
+b[qt] = "|ct"
+{%}[qo] = "|co"
+b[qo] = "|co"
+{%}[q] = "|c"
+b[q] = "|c"
+
+[s]
+{%}[sb-] = "|vbp"
+{%}[sbb-] = "|vbbp"
+{%}[sbfb-] = "|vbfbp"
+{%}[sf-] = "|vfv"
+[sb-] = "vbp"
+[sbb-] = "vbbp"
+[sbfb-] = "vbfbp"
+[sf-] = "vfv"
+{%}[s] = "|v"
+[s] = "v"
+
+[t]
+{%}[tn-]tn = "|tnv"
+{%}[tn-]ft = "|tnv"
+{%}[tn--]ft = "tanv"
+{%}[tpn-]ft = "tpnv"
+{%}[tan-]ft = "tpnv"
+{@}[t]{%} = "|t"
+
+[v]
+{%}[vf-] = "|vfv"
+{%}[v] = "|v"

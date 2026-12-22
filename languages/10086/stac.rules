@@ -1,0 +1,32 @@
+# Cantonese: grammar: the word classes the text stages take back, rule table STAC. The notation is in docs/languages.md.
+table STAC
+value 00030003
+classes OPAC
+
+[-]
+[-]{:}| = "N"
+[-]{:}{ } = "N"
+
+[a]
+[a]{:}| = "A"
+[a]{:}{ } = "A"
+
+[b]
+[b]{:}| = "B"
+[b]{:}{ } = "B"
+
+[n]
+[n]{:}| = "N"
+[n]{:}{ } = "N"
+
+[o]
+[o]{:}| = "O"
+[o]{:}{ } = "O"
+
+[p]
+[p]{:}| = "P"
+[p]{:}{ } = "P"
+
+[v]
+[v]{:}| = "V"
+[v]{:}{ } = "V"

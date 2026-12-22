@@ -1,0 +1,166 @@
+/* OrpExn.dll 3.06's dialogs, menus and keys, unchanged: written by tools/extract_dialogs.py from
+ * the original, which --check compares with the built program. Their texts are placeholders
+ * ("z..." or "x..."): the program sets them from its prompts. */
+#include <winres.h>
+
+/* the exceptions editor */
+MAINBOX DIALOGEX 100, 60, 400, 200
+STYLE 0x90c80840
+EXSTYLE 0x400
+CAPTION "xException Editor"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "", 1000, "ListBox", 0x50a31183, 10, 1, 290, 180, 0x0, 0xffff03e8
+    CONTROL "x&Insert", 1001, "Button", 0x50030000, 320, 1, 70, 14, 0x0, 0xffff03e9
+    CONTROL "xEdit", 1002, "Button", 0x50010001, 320, 21, 70, 14, 0x0, 0xffff03ea
+    CONTROL "x&Delete", 1003, "Button", 0x50010000, 320, 41, 70, 14, 0x0, 0xffff03eb
+    CONTROL "x&Save", 1004, "Button", 0x50010000, 320, 61, 70, 14, 0x0, 0xffff03ec
+    CONTROL "xHelp", 1005, "Button", 0x50010000, 320, 81, 70, 14, 0x0, 0xffff03ed
+    CONTROL "xExit", 1006, "Button", 0x50010000, 320, 101, 70, 14, 0x0, 0xffff03ee
+END
+
+/* the Rule Editor */
+EDIT DIALOGEX 80, 20, 240, 180
+STYLE 0x80c800c0
+EXSTYLE 0x400
+CAPTION "xRule Editor"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "xTarget", 1020, "Static", 0x50020000, 10, 10, 220, 12, 0x0
+    CONTROL "", 1021, "Edit", 0x50810088, 10, 23, 220, 14, 0x0, 0xffff03fd
+    CONTROL "xReplacement", 1022, "Static", 0x50020000, 10, 45, 220, 12, 0x0
+    CONTROL "", 1023, "Edit", 0x50810088, 10, 58, 220, 14, 0x0, 0xffff03ff
+    CONTROL "xList of phonemes", 1024, "Static", 0x50020000, 10, 80, 110, 20, 0x0
+    CONTROL "xP&honemes", 1025, "Button", 0x50010000, 130, 80, 100, 14, 0x0, 0xffff0401
+    CONTROL "xT&ype of rule", 1026, "Static", 0x50020000, 10, 110, 110, 20, 0x0
+    CONTROL "", 1027, "ComboBox", 0x50210003, 130, 110, 100, 40, 0x0, 0xffff0403
+    CONTROL "xT&est voice", 1028, "Static", 0x50020000, 10, 130, 110, 20, 0x0
+    CONTROL "", 1029, "ComboBox", 0x50210003, 130, 130, 100, 40, 0x0, 0xffff0405
+    CONTROL "x&Play", 1030, "Button", 0x50030000, 10, 160, 60, 14, 0x0, 0xffff0406
+    CONTROL "xOK", 1, "Button", 0x50030001, 90, 160, 60, 14, 0x0, 0xffff0001
+    CONTROL "x&Cancel", 2, "Button", 0x50010000, 170, 160, 60, 14, 0x0, 0xffff0002
+END
+
+/* the phonemes */
+PHON DIALOGEX 20, 0, 200, 180
+STYLE 0x80c800c0
+EXSTYLE 0x400
+CAPTION "xPhonemes"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "xList of phonemes", 1040, "Static", 0x50020000, 10, 5, 180, 10, 0x0
+    CONTROL "", 1041, "ListBox", 0x50a31183, 10, 15, 180, 50, 0x0, 0xffff0411
+    CONTROL "xReplacement", 1042, "Static", 0x50020000, 10, 80, 110, 12, 0x0
+    CONTROL "", 1043, "Edit", 0x50810088, 10, 95, 110, 14, 0x0, 0xffff0413
+    CONTROL "x&Add", 1044, "Button", 0x50010000, 140, 75, 50, 14, 0x0, 0xffff0414
+    CONTROL "x&Default", 1045, "Button", 0x50010000, 140, 95, 50, 14, 0x0, 0xffff0415
+    CONTROL "xT&est voice", 1046, "Static", 0x50020000, 10, 130, 70, 20, 0x0
+    CONTROL "", 1047, "ComboBox", 0x50210003, 90, 130, 100, 40, 0x0, 0xffff0417
+    CONTROL "x&Play", 1048, "Button", 0x50030000, 10, 160, 50, 14, 0x0, 0xffff0418
+    CONTROL "xOK", 1, "Button", 0x50030001, 75, 160, 50, 14, 0x0, 0xffff0001
+    CONTROL "x&Cancel", 2, "Button", 0x50010000, 140, 160, 50, 14, 0x0, 0xffff0002
+END
+
+/* Find Rule */
+FIND DIALOGEX 80, 30, 240, 120
+STYLE 0x80c800c0
+EXSTYLE 0x400
+CAPTION "xFind Rule"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "xTarget", 1056, "Static", 0x50020000, 10, 10, 220, 12, 0x0
+    CONTROL "", 1057, "Edit", 0x50810088, 10, 23, 220, 14, 0x0, 0xffff0421
+    CONTROL "xReplacement", 1058, "Static", 0x50020000, 10, 45, 220, 12, 0x0
+    CONTROL "", 1059, "Edit", 0x50810088, 10, 58, 220, 14, 0x0, 0xffff0423
+    CONTROL "x&Whole word only", 1060, "Button", 0x50010003, 10, 80, 220, 10, 0x0, 0xffff0424
+    CONTROL "xOK", 1, "Button", 0x50030001, 90, 100, 60, 14, 0x0, 0xffff0001
+    CONTROL "x&Cancel", 2, "Button", 0x50010000, 170, 100, 60, 14, 0x0, 0xffff0002
+END
+
+/* the language */
+LANG DIALOGEX 50, 20, 200, 100
+STYLE 0x80c800c0
+EXSTYLE 0x400
+CAPTION "xSelect Language"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "xPlease choose a language", 1050, "Static", 0x50020000, 5, 5, 190, 10, 0x0
+    CONTROL "", 1051, "ListBox", 0x50a31183, 5, 15, 190, 60, 0x0, 0xffff041b
+    CONTROL "xOK", 1, "Button", 0x50030001, 75, 80, 50, 14, 0x0, 0xffff0001
+    CONTROL "x&Cancel", 2, "Button", 0x50010000, 140, 80, 50, 14, 0x0, 0xffff0002
+END
+
+/* the options */
+OPTS DIALOGEX 80, 30, 240, 100
+STYLE 0x80c800c0
+EXSTYLE 0x400
+CAPTION "xOptions"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "x&Speed:", 1070, "Static", 0x50020000, 20, 20, 40, 12, 0x0
+    CONTROL "", 1071, "Edit", 0x50812080, 60, 20, 30, 14, 0x0, 0xffff042f
+    CONTROL "", 1072, "MSCTLS_UPDOWN32", 0x50000032, 90, 20, 8, 14, 0x0, 0xffff0430
+    CONTROL "x&Volume:", 1073, "Static", 0x50020000, 20, 40, 40, 12, 0x0
+    CONTROL "", 1074, "Edit", 0x50812080, 60, 40, 30, 14, 0x0, 0xffff0432
+    CONTROL "", 1075, "MSCTLS_UPDOWN32", 0x50000032, 90, 40, 8, 14, 0x0, 0xffff0433
+    CONTROL "xConfirm &Delete", 1082, "Button", 0x50010003, 130, 20, 100, 10, 0x0, 0xffff043a
+    CONTROL "xSpea&k when cursoring", 1083, "Button", 0x50010003, 130, 40, 100, 10, 0x0, 0xffff043b
+    CONTROL "xOK", 1, "Button", 0x50030001, 90, 80, 60, 14, 0x0, 0xffff0001
+    CONTROL "x&Cancel", 2, "Button", 0x50010000, 170, 80, 60, 14, 0x0, 0xffff0002
+END
+
+/* About */
+ABOUTBOX DIALOG 100, 30, 200, 120
+STYLE 0x80c800c0
+EXSTYLE 0x0
+CAPTION "xAbout"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON 500, -1, 160, 5, 20, 20, 0x50000803, 0x0
+    CONTROL "xException Editor", 1033, "Static", 0x50020000, 5, 10, 130, 10, 0x0
+    CONTROL "xVersion:", 1034, "Static", 0x50020000, 5, 25, 160, 10, 0x0
+    CONTROL "xCopyright", 1035, "Static", 0x50020000, 5, 40, 160, 10, 0x0
+    CONTROL "xRegistered To:", 1036, "Static", 0x50020000, 5, 60, 55, 8, 0x0
+    CONTROL "X", 1037, "Static", 0x50020000, 65, 60, 105, 8, 0x0
+    CONTROL "X", 1038, "Static", 0x50020000, 65, 70, 105, 8, 0x0
+    CONTROL "xOK", 1, "Button", 0x50010001, 75, 100, 50, 14, 0x0
+END
+
+/* the menu */
+MAINMENU MENU
+BEGIN
+    POPUP "x&File"
+    BEGIN
+        MENUITEM "x&Open...\tCtrl+O", 401
+        MENUITEM "x&Save\tCtrl+s", 402
+        MENUITEM SEPARATOR
+        MENUITEM "x&Import...", 403
+        MENUITEM "x&Export...", 404
+        MENUITEM SEPARATOR
+        MENUITEM "xE&xit", 405
+    END
+    POPUP "x&Edit"
+    BEGIN
+        MENUITEM "x&Insert...\tINS", 406
+        MENUITEM "x&Edit...\tEnter", 407
+        MENUITEM "x&Delete\tDEL", 408
+        MENUITEM SEPARATOR
+        MENUITEM "x&Find...\tCtrl+F", 409
+        MENUITEM "xFind &Next\tF3", 410
+        MENUITEM SEPARATOR
+        MENUITEM "x&Options...", 411
+    END
+    POPUP "x&Help"
+    BEGIN
+        MENUITEM "x&Getting Started", 412
+        MENUITEM SEPARATOR
+        MENUITEM "x&About", 414
+    END
+END
+
+/* the keys */
+PROGRAMACCELERATORS ACCELERATORS
+BEGIN
+    0x72, 410, VIRTKEY, NOINVERT
+END
+

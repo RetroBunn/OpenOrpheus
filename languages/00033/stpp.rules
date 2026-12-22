@@ -1,0 +1,144 @@
+# French: phonemes: their final forms, rule table STPP. The notation is in docs/languages.md.
+table STPP
+value 00010001
+classes OPPP
+
+[*]
+[*]{:}{^} = "-"
+[*]{^} = "-"
+
+[B]
+[B]B = ""
+[B]*B = ""
+
+[D]
+[D]D = ""
+[D]*D = ""
+
+[G]
+[G]G = ""
+[G]*G = ""
+
+[K]
+[K]K = ""
+[K]*K = ""
+
+[P]
+[P]P = ""
+[P]*P = ""
+
+[T]
+[T]T = ""
+[T]*T = ""
+
+[F]
+[F]F = ""
+[F]*F = ""
+
+[L]
+[L]L = ""
+[L]*L = ""
+
+[M]
+[M]M = ""
+[M]*M = ""
+
+[N]
+[N]N = ""
+[N]*N = ""
+
+[R]
+P[R] = "d"
+T[R] = "d"
+K[R] = "d"
+F[R] = "d"
+S[R] = "d"
+s[R] = "d"
+c[R] = "d"
+[R]P = "d"
+[R]*P = "d"
+[R]+P = "d"
+[R]-P = "d"
+[R]T = "d"
+[R]*T = "d"
+[R]+T = "d"
+[R]-T = "d"
+[R]K = "d"
+[R]*K = "d"
+[R]+K = "d"
+[R]-K = "d"
+[R]F = "d"
+[R]*F = "d"
+[R]+F = "d"
+[R]-F = "d"
+[R]S = "d"
+[R]*S = "d"
+[R]+S = "d"
+[R]-S = "d"
+[R]s = "d"
+[R]*s = "d"
+[R]+s = "d"
+[R]-s = "d"
+[R]c = "d"
+[R]*c = "d"
+[R]+c = "d"
+[R]-c = "d"
+[R]\s*P = "d"
+[R]\s+P = "d"
+[R]\s-P = "d"
+[R]\s\s*P = "d"
+[R]\s\s+P = "d"
+[R]\s\s-P = "d"
+[R]\s*T = "d"
+[R]\s+T = "d"
+[R]\s-T = "d"
+[R]\s\s*T = "d"
+[R]\s\s+T = "d"
+[R]\s\s-T = "d"
+[R]\s*K = "d"
+[R]\s+K = "d"
+[R]\s-K = "d"
+[R]\s\s*K = "d"
+[R]\s\s+K = "d"
+[R]\s\s-K = "d"
+[R]\s*F = "d"
+[R]\s+F = "d"
+[R]\s-F = "d"
+[R]\s\s*F = "d"
+[R]\s\s+F = "d"
+[R]\s\s-F = "d"
+[R]\s*S = "d"
+[R]\s+S = "d"
+[R]\s-S = "d"
+[R]\s\s*S = "d"
+[R]\s\s+S = "d"
+[R]\s\s-S = "d"
+[R]\s*s = "d"
+[R]\s+s = "d"
+[R]\s-s = "d"
+[R]\s\s*s = "d"
+[R]\s\s+s = "d"
+[R]\s\s-s = "d"
+[R]\s*c = "d"
+[R]\s+c = "d"
+[R]\s-c = "d"
+[R]\s\s*c = "d"
+[R]\s\s+c = "d"
+[R]\s\s-c = "d"
+[R]\s* = "R"
+[R]\s+ = "R"
+[R]\s- = "R"
+[R]\s\s* = "R"
+[R]\s\s+ = "R"
+[R]\s\s- = "R"
+[R]{ } = "d"
+[R]R = ""
+[R]*R = ""
+
+[S]
+[S]S = ""
+[S]*S = ""
+
+[V]
+[V]V = ""
+[V]*V = ""

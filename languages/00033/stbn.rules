@@ -1,0 +1,45 @@
+# French: grammar: the phrases' boundaries between the word classes, rule table STBN. The notation is in docs/languages.md.
+table STBN
+value 00030003
+classes OPBN
+
+[c]
+[ct] = "|ct"
+[c] = "|c"
+
+[f]
+v[ftn] = "ftn"
+v[ftan] = "ftan"
+v[ftpn] = "ftan"
+v[ft] = "ft"
+v[fc] = "fc"
+v[fq] = "fq"
+v[fo] = "fo"
+n[fftan] = "|fftan"
+n[fftpn] = "|fftan"
+n[fftn] = "|fftn"
+n[ftn] = "|ftn"
+n[ftan] = "|ftan"
+n[ft-n] = "|ft-n"
+n[ft--] = "|ft--"
+[ft] = "ft"
+
+[o]
+[ov] = "|ov"
+[o-] = "|o-"
+
+[q]
+[qt] = "|qt"
+[q] = "|q"
+
+[t]
+[tn] = "|tn"
+[t-] = "|tn"
+[tan] = "|tan"
+[ta-] = "|tan"
+[tpn] = "|tan"
+[tp-] = "|tan"
+
+[v]
+[vov] = "|vov"
+[vo-] = "|vo-"

@@ -1,0 +1,865 @@
+# Finnish: text to phonemes, rule table STTP. The notation is in docs/languages.md.
+table STTP
+value 00010000
+classes OPTX
+
+[ZZ]
+[ZZZZ] = "ZZZZ"
+
+[\u0009]
+{/}[\u0009] = " SaRkaiN "
+[\u0009] = " "
+
+[\u000D]
+{/}[\u000D] = " eNfeR\u000D"
+[\u000D] = "\u000D"
+
+[\s]
+{/}[\s] = " VhLi "
+[\s] = " "
+
+[!]
+{/}[!] = " Hvvfo "
+[!] = "!"
+
+[\"]
+{/}[\"] = " LaiNavS "
+[\"] = " "
+
+[\#]
+{/}[\#] = " RiSvaifa "
+[\#] = " "
+
+[$]
+{/}[$] = " 6oLLaRi "
+[$] = " "
+
+[%]
+{/}[%] = " pRoSeNTi "
+[%] = " "
+
+[&]
+{/}[&] = " ef "
+[&] = " "
+
+[']
+{/}['] = " HeiTo "
+{ }[']{ } = " HeiTo "
+['] = ""
+
+[(]
+{/}[(] = " aLkvSvLkv, "
+[(] = ","
+
+[)]
+{/}[)] = " LoPvSvLkv. "
+[)] = "."
+
+[*]
+{/}[*] = " fhHfi "
+[*] = " "
+
+[+]
+{/}[+] = " pLvS "
+[+] = " "
+
+[,]
+{/}[,] = " piLKv, "
+{?}[,]{?} = " piLKv"
+[,] = ","
+
+[-]
+{/}[-] = " ViiVa "
+[-] = " "
+
+[.]
+{/}[.] = " piSfe "
+[.] = "."
+
+[/]
+{/}[/] = " kavTa "
+[/] = " "
+
+[0]
+{/}[0] = " NoLLa "
+{?},{*}[0] = " NoLLa"
+{ }{:}0{^}[0] = " NoLLa"
+{#}{:}0{^}[0] = " NoLLa"
+{?}[0]{<}{<}{<}{ } = " NoLLa MiLYaR6i"
+{?}[0]{?}{?}{<}{<}{ } = ""
+0[00]{<}{<}{ } = ""
+{$}[00]{<}{<}{ } = " MiLYooNaa"
+{?}[0]{$}{<}{<}{ } = ""
+{?}[0]{<}{<}{ } = " MiLYooNaa"
+{?}[0]{?}{?}{<}{ } = ""
+0[00]{<}{ } = ""
+{$}[00]{<}{ } = " fvHaTa"
+{?}[0]{$}{<}{ } = ""
+{?}[0]{<}{ } = " fvHaTa"
+{?}[0]{?}{?}{ } = ""
+{?}[0]{?}{ } = ""
+{?}[0]{ } = ""
+[0] = " NoLLa"
+
+[1]
+{/}[1] = " zkSi "
+{?},{*}[1] = " zkSi"
+{ }{:}0{^}[1] = " zkSi"
+{#}{:}0{^}[1] = " zkSi"
+{ }[1]{<}{<}{<}{ } = " MiLYaR6i"
+00[1]{<}{<}{<}{ } = " MiLYaR6i"
+[1]{<}{<}{<}{ } = " zkSi MiLYaR6ia"
+[1]{?}{?}{<}{<}{ } = " Safa"
+{ }[1]{<}{<}{ } = " MiLYooNa"
+00[1]{<}{<}{ } = " MiLYooNa"
+[1]{<}{<}{ } = " zkSi MiLYooNaa"
+[1]{?}{?}{<}{ } = " Safa"
+{ }[1]{<}{ } = " fvHaf"
+00[1]{<}{ } = " fvHaf"
+[1]{<}{ } = " zkSi fvHaTa"
+[1]{?}{?}{ } = " Safa"
+[10]{<}{<}{ } = " kzMMeNeN MiLYooNaa"
+[10]{<}{ } = " kzMMeNeN fvHaTa"
+[10]{ } = " kzMMeNeN"
+[11]{<}{<}{ } = " zkSifoiSfa MiLYooNaa"
+[11]{<}{ } = " zkSifoiSfa fvHaTa"
+[11]{ } = " zkSifoiSfa"
+[12]{<}{<}{ } = " kakSifoiSfa MiLYooNaa"
+[12]{<}{ } = " kakSifoiSfa fvHaTa"
+[12]{ } = " kakSifoiSfa"
+[13]{<}{<}{ } = " koLMefoiSfa MiLYooNaa"
+[13]{<}{ } = " koLMefoiSfa fvHaTa"
+[13]{ } = " koLMefoiSfa"
+[14]{<}{<}{ } = " NeLYhfoiSfa MiLYooNaa"
+[14]{<}{ } = " NeLYhfoiSfa fvHaTa"
+[14]{ } = " NeLYhfoiSfa"
+[15]{<}{<}{ } = " ViiSifoiSfa MiLYooNaa"
+[15]{<}{ } = " ViiSifoiSfa fvHaTa"
+[15]{ } = " ViiSifoiSfa"
+[16]{<}{<}{ } = " kvvSifoiSfa MiLYooNaa"
+[16]{<}{ } = " kvvSifoiSfa fvHaTa"
+[16]{ } = " kvvSifoiSfa"
+[17]{<}{<}{ } = " SeifSeMhNfoiSfa MiLYooNaa"
+[17]{<}{ } = " SeifSeMhNfoiSfa fvHaTa"
+[17]{ } = " SeifSeMhNfoiSfa"
+[18]{<}{<}{ } = " kaH6ekSaNfoiSfa MiLYooNaa"
+[18]{<}{ } = " kaH6ekSaNfoiSfa fvHaTa"
+[18]{ } = " kaH6ekSaNfoiSfa"
+[19]{<}{<}{ } = " zH6ekShNfoiSfa MiLYooNaa"
+[19]{<}{ } = " zH6ekShNfoiSfa fvHaTa"
+[19]{ } = " zH6ekShNfoiSfa"
+[1] = " zkSi"
+
+[2]
+{/}[2] = " kakSi "
+{?},{*}[2] = " kakSi"
+{ }{:}0{^}[2] = " kakSi"
+{#}{:}0{^}[2] = " kakSi"
+[2]{<}{<}{<}{ } = " kakSi MiLYaR6ia"
+[2]{?}{?}{<}{<}{ } = " kakSiSafaa"
+[2]{?}{<}{<}{ } = " kakSikzMMeNfh"
+[2]{<}{<}{ } = " kakSi MiLYooNaa"
+[2]{?}{?}{<}{ } = " kakSiSafaa"
+[2]{?}{<}{ } = " kakSikzMMeNfh"
+[2]{<}{ } = " kakSi fvHaTa"
+[2]{?}{?}{ } = " kakSiSafaa"
+[2]{?}{ } = " kakSikzMMeNfh"
+[2] = " kakSi"
+
+[3]
+{/}[3] = " koLMe "
+{?},{*}[3] = " koLMe"
+{ }{:}0{^}[3] = " koLMe"
+{#}{:}0{^}[3] = " koLMe"
+[3]{<}{<}{<}{ } = " koLMe MiLYaR6ia"
+[3]{?}{?}{<}{<}{ } = " koLMeSafaa"
+[3]{?}{<}{<}{ } = " koLMekzMMeNfh"
+[3]{<}{<}{ } = " koLMe MiLYooNaa"
+[3]{?}{?}{<}{ } = " koLMeSafaa"
+[3]{?}{<}{ } = " koLMekzMMeNfh"
+[3]{<}{ } = " koLMe fvHaTa"
+[3]{?}{?}{ } = " koLMeSafaa"
+[3]{?}{ } = " koLMekzMMeNfh"
+[3] = " koLMe"
+
+[4]
+{/}[4] = " NeLYh "
+{?},{*}[4] = " NeLYh"
+{ }{:}0{^}[4] = " NeLYh"
+{#}{:}0{^}[4] = " NeLYh"
+[4]{<}{<}{<}{ } = " NeLYh MiLYaR6ia"
+[4]{?}{?}{<}{<}{ } = " NeLYhSafaa"
+[4]{?}{<}{<}{ } = " NeLYhkzMMeNfh"
+[4]{<}{<}{ } = " NeLYh MiLYooNaa"
+[4]{?}{?}{<}{ } = " NeLYhSafaa"
+[4]{?}{<}{ } = " NeLYhkzMMeNfh"
+[4]{<}{ } = " NeLYh fvHaTa"
+[4]{?}{?}{ } = " NeLYhSafaa"
+[4]{?}{ } = " NeLYhkzMMeNfh"
+[4] = " NeLYh"
+
+[5]
+{/}[5] = " ViiSi "
+{?},{*}[5] = " ViiSi"
+{ }{:}0{^}[5] = " ViiSi"
+{#}{:}0{^}[5] = " ViiSi"
+[5]{<}{<}{<}{ } = " ViiSi MiLYaR6ia"
+[5]{?}{?}{<}{<}{ } = " ViiSiSafaa"
+[5]{?}{<}{<}{ } = " ViiSikzMMeNfh"
+[5]{<}{<}{ } = " ViiSi MiLYooNaa"
+[5]{?}{?}{<}{ } = " ViiSiSafaa"
+[5]{?}{<}{ } = " ViiSikzMMeNfh"
+[5]{<}{ } = " ViiSi fvHaTa"
+[5]{?}{?}{ } = " ViiSiSafaa"
+[5]{?}{ } = " ViiSikzMMeNfh"
+[5] = " ViiSi"
+
+[6]
+{/}[6] = " kvvSi "
+{?},{*}[6] = " kvvSi"
+{ }{:}0{^}[6] = " kvvSi"
+{#}{:}0{^}[6] = " kvvSi"
+[6]{<}{<}{<}{ } = " kvvSi MiLYaR6ia"
+[6]{?}{?}{<}{<}{ } = " kvvSiSafaa"
+[6]{?}{<}{<}{ } = " kvvSikzMMeNfh"
+[6]{<}{<}{ } = " kvvSi MiLYooNaa"
+[6]{?}{?}{<}{ } = " kvvSiSafaa"
+[6]{?}{<}{ } = " kvvSikzMMeNfh"
+[6]{<}{ } = " kvvSi fvHaTa"
+[6]{?}{?}{ } = " kvvSiSafaa"
+[6]{?}{ } = " kvvSikzMMeNfh"
+[6] = " kvvSi"
+
+[7]
+{/}[7] = " SeifSeMhN "
+{?},{*}[7] = " SeifSeMhN"
+{ }{:}0{^}[7] = " SeifSeMhN"
+{#}{:}0{^}[7] = " SeifSeMhN"
+[7]{<}{<}{<}{ } = " SeifSeMhN MiLYaR6ia"
+[7]{?}{?}{<}{<}{ } = " SeifSeMhNSafaa"
+[7]{?}{<}{<}{ } = " SeifSeMhnkzMMeNfh"
+[7]{<}{<}{ } = " SeifSeMhN MiLYooNaa"
+[7]{?}{?}{<}{ } = " SeifSeMhNSafaa"
+[7]{?}{<}{ } = " SeifSeMhnkzMMeNfh"
+[7]{<}{ } = " SeifSeMhN fvHaTa"
+[7]{?}{?}{ } = " SeifSeMhNSafaa"
+[7]{?}{ } = " SeifSeMhnkzMMeNfh"
+[7] = " SeifSeMhN"
+
+[8]
+{/}[8] = " kaH6ekSaN "
+{?},{*}[8] = " kaH6ekSaN"
+{ }{:}0{^}[8] = " kaH6ekSaN"
+{#}{:}0{^}[8] = " kaH6ekSaN"
+[8]{<}{<}{<}{ } = " kaH6ekSaN MiLYaR6ia"
+[8]{?}{?}{<}{<}{ } = " kaH6ekSaNSafaa"
+[8]{?}{<}{<}{ } = " kaH6ekSankzMMeNfh"
+[8]{<}{<}{ } = " kaH6ekSaN MiLYooNaa"
+[8]{?}{?}{<}{ } = " kaH6ekSaNSafaa"
+[8]{?}{<}{ } = " kaH6ekSankzMMeNfh"
+[8]{<}{ } = " kaH6ekSaN fvHaTa"
+[8]{?}{?}{ } = " kaH6ekSaNSafaa"
+[8]{?}{ } = " kaH6ekSankzMMeNfh"
+[8] = " kaH6ekSaN"
+
+[9]
+{/}[9] = " zH6ekShN "
+{?},{*}[9] = " zH6ekShN"
+{ }{:}0{^}[9] = " zH6ekShN"
+{#}{:}0{^}[9] = " zH6ekShN"
+[9]{<}{<}{<}{ } = " zH6ekShN MiLYaR6ia"
+[9]{?}{?}{<}{<}{ } = " zH6ekShNSafaa"
+[9]{?}{<}{<}{ } = " zH6ekShnkzMMeNfh"
+[9]{<}{<}{ } = " zH6ekShN MiLYooNaa"
+[9]{?}{?}{<}{ } = " zH6ekShNSafaa"
+[9]{?}{<}{ } = " zH6ekShnkzMMeNfh"
+[9]{<}{ } = " zH6ekShN fvHaTa"
+[9]{?}{?}{ } = " zH6ekShNSafaa"
+[9]{?}{ } = " zH6ekShnkzMMeNfh"
+[9] = " zH6ekShN"
+
+[:]
+{/}[:] = " kakSoiSpiSfe: "
+[:] = ":"
+
+[;]
+{/}[;] = " pvoLipiSfe; "
+[;] = ";"
+
+[<]
+{/}[<] = " pieneMpi kviN "
+[<] = " "
+
+[\=]
+{/}[\=] = " zHfh kviN "
+[\=] = " "
+
+[>]
+{/}[>] = " SvvReMpi kviN "
+[>] = " "
+
+[?]
+{/}[?] = " kzSzMzS? "
+[?] = "?"
+
+[@]
+{/}[@] = " hf "
+[@] = " "
+
+[A]
+{/}[A] = " aa "
+{ }[A]{ } = "aa"
+{ }[A]{?} = "aa"
+{?}[A]{?} = " aa"
+{?}[A]{ } = " aa"
+{ }{:}[A] = "a"
+[A] = "a"
+
+[B]
+{/}[B] = " bee "
+{ }{:}[B]{:}{ } = " bee"
+{ }{:}[B]{:}{?} = " bee"
+{?}{:}[B]{:}{?} = " bee"
+{?}{:}[B]{:}{ } = " bee"
+[BB] = "B"
+[B] = "b"
+
+[C]
+{/}[C] = " See "
+{ }{:}[C]{:}{ } = " See"
+{ }{:}[C]{:}{?} = " See"
+{?}{:}[C]{:}{?} = " See"
+{?}{:}[C]{:}{ } = " See"
+[CC] = "K"
+[C] = "k"
+
+[D]
+{/}[D] = " 6ee "
+{ }{:}[D]{:}{ } = " 6ee"
+{ }{:}[D]{:}{?} = " 6ee"
+{?}{:}[D]{:}{?} = " 6ee"
+{?}{:}[D]{:}{ } = " 6ee"
+[DD] = "D"
+[D] = "6"
+
+[E]
+{/}[E] = " ee "
+{ }[E]{ } = "ee"
+{ }[E]{?} = "ee"
+{?}[E]{?} = " ee"
+{?}[E]{ } = " ee"
+{ }{:}[E] = "e"
+[E] = "e"
+
+[F]
+{/}[F] = " hF "
+{ }{:}[F]{:}{ } = " hF"
+{ }{:}[F]{:}{?} = " hF"
+{?}{:}[F]{:}{?} = " hF"
+{?}{:}[F]{:}{ } = " hF"
+[F] = "F"
+
+[G]
+{/}[G] = " gee "
+{ }{:}[G]{:}{ } = " gee"
+{ }{:}[G]{:}{?} = " gee"
+{?}{:}[G]{:}{?} = " gee"
+{?}{:}[G]{:}{ } = " gee"
+[GG] = "G"
+[G] = "g"
+
+[H]
+{/}[H] = " Hoo "
+{ }{:}[H]{:}{ } = " Hoo"
+{ }{:}[H]{:}{?} = " Hoo"
+{?}{:}[H]{:}{?} = " Hoo"
+{?}{:}[H]{:}{ } = " Hoo"
+[H] = "H"
+
+[I]
+{/}[I] = " ii "
+{ }[I]{ } = "ii"
+{ }[I]{?} = "ii"
+{?}[I]{?} = " ii"
+{?}[I]{ } = " ii"
+{ }{:}[I] = "i"
+[I] = "i"
+
+[J]
+{/}[J] = " Yii "
+{ }{:}[J]{:}{ } = " Yii"
+{ }{:}[J]{:}{?} = " Yii"
+{?}{:}[J]{:}{?} = " Yii"
+{?}{:}[J]{:}{ } = " Yii"
+[J] = "Y"
+
+[K]
+{/}[K] = " koo "
+{ }{:}[K]{:}{ } = " koo"
+{ }{:}[K]{:}{?} = " koo"
+{?}{:}[K]{:}{?} = " koo"
+{?}{:}[K]{:}{ } = " koo"
+[KK] = "K"
+[KX] = "kS"
+[K] = "k"
+
+[L]
+{/}[L] = " hL "
+{ }{:}[L]{:}{ } = " hL"
+{ }{:}[L]{:}{?} = " hL"
+{?}{:}[L]{:}{?} = " hL"
+{?}{:}[L]{:}{ } = " hL"
+[L] = "L"
+
+[M]
+{/}[M] = " hM "
+{ }{:}[M]{:}{ } = " hM"
+{ }{:}[M]{:}{?} = " hM"
+{?}{:}[M]{:}{?} = " hM"
+{?}{:}[M]{:}{ } = " hM"
+[M] = "M"
+
+[N]
+{/}[N] = " hN "
+{ }{:}[N]{:}{ } = " hN"
+{ }{:}[N]{:}{?} = " hN"
+{?}{:}[N]{:}{?} = " hN"
+{?}{:}[N]{:}{ } = " hN"
+[N]P = "M"
+[N]{ }P = "M"
+[NG] = "n"
+[N]K = "n"
+[N] = "N"
+
+[O]
+{/}[O] = " oo "
+{ }[O]{ } = "oo"
+{ }[O]{?} = "oo"
+{?}[O]{?} = " oo"
+{?}[O]{ } = " oo"
+{ }{:}[O] = "o"
+[O] = "o"
+
+[P]
+{/}[P] = " pee "
+{ }{:}[P]{:}{ } = " pee"
+{ }{:}[P]{:}{?} = " pee"
+{?}{:}[P]{:}{?} = " pee"
+{?}{:}[P]{:}{ } = " pee"
+[PP] = "P"
+[P] = "p"
+
+[Q]
+{/}[Q] = " kv "
+{ }{:}[Q]{:}{ } = " kv"
+{ }{:}[Q]{:}{?} = " kv"
+{?}{:}[Q]{:}{?} = " kv"
+{?}{:}[Q]{:}{ } = " kv"
+[Q] = "K"
+
+[R]
+{/}[R] = " hR "
+{ }{:}[R]{:}{ } = " hR"
+{ }{:}[R]{:}{?} = " hR"
+{?}{:}[R]{:}{?} = " hR"
+{?}{:}[R]{:}{ } = " hR"
+[R] = "R"
+
+[S]
+{/}[S] = " hS "
+{ }{:}[S]{:}{ } = " hS"
+{ }{:}[S]{:}{?} = " hS"
+{?}{:}[S]{:}{?} = " hS"
+{?}{:}[S]{:}{ } = " hS"
+[S] = "S"
+
+[T]
+{/}[T] = " fee "
+{ }{:}[T]{:}{ } = " fee"
+{ }{:}[T]{:}{?} = " fee"
+{?}{:}[T]{:}{?} = " fee"
+{?}{:}[T]{:}{ } = " fee"
+[TT] = "T"
+[TZ] = "fS"
+[T] = "f"
+
+[U]
+{/}[U] = " v "
+{ }[U]{ } = "v"
+{ }[U]{?} = "v"
+{?}[U]{?} = " v"
+{?}[U]{ } = " v"
+{ }{:}[U] = "v"
+[U] = "v"
+
+[V]
+{/}[V] = " Ve "
+{ }{:}[V]{:}{ } = " Ve"
+{ }{:}[V]{:}{?} = " Ve"
+{?}{:}[V]{:}{?} = " Ve"
+{?}{:}[V]{:}{ } = " Ve"
+[V] = "V"
+
+[W]
+{/}[W] = " kakSySVee "
+{ }{:}[W]{:}{ } = " kakSySVee"
+{ }{:}[W]{:}{?} = " kakSySVee"
+{?}{:}[W]{:}{?} = " kakSySVee"
+{?}{:}[W]{:}{ } = " kakSySVee"
+[W] = "V"
+
+[X]
+{/}[X] = " hkS "
+{ }{:}[X]{:}{ } = " hkS"
+{ }{:}[X]{:}{?} = " hkS"
+{?}{:}[X]{:}{?} = " hkS"
+{?}{:}[X]{:}{ } = " hkS"
+[XX] = "kS"
+[X] = "kS"
+
+[Y]
+{/}[Y] = " zz "
+{ }[Y]{ } = "zz"
+{ }[Y]{?} = "zz"
+{?}[Y]{?} = " zz"
+{?}[Y]{ } = " zz"
+{ }{:}[Y] = "z"
+[Y] = "z"
+
+[Z]
+{/}[Z] = " fSef "
+{ }{:}[Z]{:}{ } = " fSef"
+{ }{:}[Z]{:}{?} = " fSef"
+{?}{:}[Z]{:}{?} = " fSef"
+{?}{:}[Z]{:}{ } = " fSef"
+[ZZ] = "fS"
+[Z] = "fS"
+
+[\[]
+{/}[\[] = " aLkvHaka, "
+[\[] = ","
+
+[\\]
+{/}[\\] = " keNo "
+[\\] = "."
+
+[\]]
+{/}[\]] = " LoPvHaka. "
+[\]] = "."
+
+[^]
+{/}[^] = " HaTv "
+[^] = " "
+
+[_]
+{/}[_] = " aLaViiVa "
+[_+] = "+"
+[_*] = "*"
+[_-] = "-"
+[_AX] = "x"
+[_AA] = "aa"
+[_A] = "a"
+[_BB] = "B"
+[_B] = "b"
+[_DD] = "D"
+[_DH] = "d"
+[_D] = "6"
+[_EE] = "ee"
+[_E] = "e"
+[_F] = "F"
+[_GG] = "G"
+[_G] = "g"
+[_H] = "H"
+[_IH] = "y"
+[_II] = "ii"
+[_I] = "i"
+[_JJ] = "Y"
+[_J] = "J"
+[_KK] = "K"
+[_K] = "k"
+[_L] = "L"
+[_M] = "M"
+[_NG] = "n"
+[_N] = "N"
+[_OO] = "oo"
+[_O] = "o"
+[_PP] = "P"
+[_P] = "p"
+[_R] = "R"
+[_SH] = "s"
+[_S] = "S"
+[_TT] = "T"
+[_TH] = "t"
+[_T] = "f"
+[_UU] = "vv"
+[_U] = "v"
+[_V] = "V"
+[_YY] = "zz"
+[_Y] = "z"
+[_ZZ] = "j"
+[_Z] = "Z"
+[_ÄÄ] = "hh"
+[_Ä] = "h"
+[_Ô] = "Q"
+[_ÖÖ] = "rr"
+[_Ö] = "r"
+[_Ú] = "u"
+[_Û] = "U"
+[_] = ""
+
+[`]
+{/}[`] = " gRaViS "
+[`] = " "
+
+[\{]
+{/}[\{] = " aLkvaaLfo, "
+[\{] = ","
+
+[|]
+{/}[|] = " pzSfzViiVa "
+[|] = ","
+
+[\}]
+{/}[\}] = " LoPvaaLfo. "
+[\}] = "."
+
+[~]
+{/}[~] = " fiL6e "
+[~] = " "
+
+[\u009F]
+{/}[\u009F] = " zz 6iaReeSi "
+{ }[\u009F]{ } = "zz 6iaReeSi"
+{ }[\u009F]{?} = "zz 6iaReeSi"
+{?}[\u009F]{?} = " zz 6iaReeSi"
+{?}[\u009F]{ } = " zz 6iaReeSi"
+[\u009F] = "i"
+
+[£]
+{/}[£] = " PvNfa "
+[£] = " "
+
+[¤]
+{/}[¤] = " VaLvvfa "
+[¤] = " "
+
+[§]
+{/}[§] = " pzKhLh "
+[§] = " "
+
+[ª]
+[ª] = "a"
+
+[´]
+{/}[´] = " akSenfi "
+[´] = " "
+
+[º]
+[º] = "o"
+
+[½]
+[½] = " pvoLikaS "
+
+[À]
+{/}[À] = " aa gRaViS "
+{ }[À]{ } = "aa gRaViS"
+{ }[À]{?} = "aa gRaViS"
+{?}[À]{?} = " aa gRaViS"
+{?}[À]{ } = " aa gRaViS"
+[À] = "a"
+
+[Á]
+{/}[Á] = " aa akvvTi"
+{ }[Á]{ } = "aa akvvTi"
+{ }[Á]{?} = "aa akvvTi"
+{?}[Á]{?} = " aa akvvTi"
+{?}[Á]{ } = " aa akvvTi"
+[Á] = "a"
+
+[Â]
+{/}[Â] = " aa SiRkvMFLekSi"
+{ }[Â]{ } = "aa SiRkvMFLekSi"
+{ }[Â]{?} = "aa SiRkvMFLekSi"
+{?}[Â]{?} = " aa SiRkvMFLekSi"
+{?}[Â]{ } = " aa SiRkvMFLekSi"
+[Â] = "a"
+
+[Ä]
+{/}[Ä] = " h "
+{ }[Ä]{ } = "h"
+{ }[Ä]{?} = "h"
+{?}[Ä]{?} = " h"
+{?}[Ä]{ } = " h"
+[Ä] = "h"
+
+[Å]
+{/}[Å] = " RvofSiN oo "
+{ }[Å]{ } = "RvofSiN oo"
+{ }[Å]{?} = "RvofSiN oo"
+{?}[Å]{?} = " RvofSiN oo"
+{?}[Å]{ } = " RvofSiN oo"
+[Å] = "o"
+
+[Æ]
+{/}[Æ] = " kakSoiSkiRYaiN ae "
+{ }[Æ]{ } = "kakSoiSkiRYaiN ae"
+{ }[Æ]{?} = "kakSoiSkiRYaiN ae"
+{?}[Æ]{?} = " kakSoiSkiRYaiN ae"
+{?}[Æ]{ } = " kakSoiSkiRYaiN ae"
+[Æ] = "ae"
+
+[Ç]
+{/}[Ç] = " See Se6iLYi "
+{ }[Ç]{ } = "See Se6iLYi"
+{ }[Ç]{?} = "See Se6iLYi"
+{?}[Ç]{?} = " See Se6iLYi"
+{?}[Ç]{ } = " See Se6iLYi"
+[Ç] = "S"
+
+[È]
+{/}[È] = " ee gRaViS "
+{ }[È]{ } = "ee gRaViS"
+{ }[È]{?} = "ee gRaViS"
+{?}[È]{?} = " ee gRaViS"
+{?}[È]{ } = " ee gRaViS"
+[È] = "e"
+
+[É]
+{/}[É] = " ee akvvTi "
+{ }[É]{ } = "ee akvvTi"
+{ }[É]{?} = "ee akvvTi"
+{?}[É]{?} = " ee akvvTi"
+{?}[É]{ } = " ee akvvTi"
+[É] = "e"
+
+[Ê]
+{/}[Ê] = " ee SiRkvMFLekSi "
+{ }[Ê]{ } = "ee SiRkvMFLekSi"
+{ }[Ê]{?} = "ee SiRkvMFLekSi"
+{?}[Ê]{?} = " ee SiRkvMFLekSi"
+{?}[Ê]{ } = " ee SiRkvMFLekSi"
+[Ê] = "e"
+
+[Ë]
+{/}[Ë] = " ee 6iaReeSi "
+{ }[Ë]{ } = "ee 6iaReeSi"
+{ }[Ë]{?} = "ee 6iaReeSi"
+{?}[Ë]{?} = " ee 6iaReeSi"
+{?}[Ë]{ } = " ee 6iaReeSi"
+[Ë] = "e"
+
+[Ì]
+{/}[Ì] = " ii gRaViS "
+{ }[Ì]{ } = "ii gRaViS"
+{ }[Ì]{?} = "ii gRaViS"
+{?}[Ì]{?} = " ii gRaViS"
+{?}[Ì]{ } = " ii gRaViS"
+[Ì] = "i"
+
+[Í]
+{/}[Í] = " ii akvvTi "
+{ }[Í]{ } = "ii akvvTi"
+{ }[Í]{?} = "ii akvvTi"
+{?}[Í]{?} = " ii akvvTi"
+{?}[Í]{ } = " ii akvvTi"
+[Í] = "i"
+
+[Î]
+{/}[Î] = " ii SiRkvMFLekSi "
+{ }[Î]{ } = "ii SiRkvMFLekSi"
+{ }[Î]{?} = "ii SiRkvMFLekSi"
+{?}[Î]{?} = " ii SiRkvMFLekSi"
+{?}[Î]{ } = " ii SiRkvMFLekSi"
+[Î] = "i"
+
+[Ï]
+{/}[Ï] = " ii 6iaReeSi "
+{ }[Ï]{ } = "ii 6iaReeSi"
+{ }[Ï]{?} = "ii 6iaReeSi"
+{?}[Ï]{?} = " ii 6iaReeSi"
+{?}[Ï]{ } = " ii 6iaReeSi"
+[Ï] = "i"
+
+[Ñ]
+{/}[Ñ] = " hN fiL6e "
+{ }[Ñ]{ } = "hN fiL6e"
+{ }[Ñ]{?} = "hN fiL6e"
+{?}[Ñ]{?} = " hN fiL6e"
+{?}[Ñ]{ } = " hN fiL6e"
+[Ñ] = "Ni"
+
+[Ò]
+{/}[Ò] = " oo gRaViS "
+{ }[Ò]{ } = "oo gRaViS"
+{ }[Ò]{?} = "oo gRaViS"
+{?}[Ò]{?} = " oo gRaViS"
+{?}[Ò]{ } = " oo gRaViS"
+[Ò] = "Q"
+
+[Ó]
+{/}[Ó] = " oo akvvTi "
+{ }[Ó]{ } = "oo akvvTi"
+{ }[Ó]{?} = "oo akvvTi"
+{?}[Ó]{?} = " oo akvvTi"
+{?}[Ó]{ } = " oo akvvTi"
+[Ó] = "o"
+
+[Ô]
+{/}[Ô] = " oo SiRkvMFLekSi "
+{ }[Ô]{ } = "oo SiRkvMFLekSi"
+{ }[Ô]{?} = "oo SiRkvMFLekSi"
+{?}[Ô]{?} = " oo SiRkvMFLekSi"
+{?}[Ô]{ } = " oo SiRkvMFLekSi"
+[Ô] = "Q"
+
+[Ö]
+{/}[Ö] = " r "
+{ }[Ö]{ } = "r"
+{ }[Ö]{?} = "r"
+{?}[Ö]{?} = " r"
+{?}[Ö]{ } = " r"
+[Ö] = "r"
+
+[Ù]
+{/}[Ù] = " v gRaViS "
+{ }[Ù]{ } = "v gRaViS"
+{ }[Ù]{?} = "v gRaViS"
+{?}[Ù]{?} = " v gRaViS"
+{?}[Ù]{ } = " v gRaViS"
+[Ù] = "U"
+
+[Ú]
+{/}[Ú] = " v akvvTi "
+{ }[Ú]{ } = "v akvvTi"
+{ }[Ú]{?} = "v akvvTi"
+{?}[Ú]{?} = " v akvvTi"
+{?}[Ú]{ } = " v akvvTi"
+[Ú] = "u"
+
+[Û]
+{/}[Û] = " v SiRkvMFLekSi "
+{ }[Û]{ } = "v SiRkvMFLekSi"
+{ }[Û]{?} = "v SiRkvMFLekSi"
+{?}[Û]{?} = " v SiRkvMFLekSi"
+{?}[Û]{ } = " v SiRkvMFLekSi"
+[Û] = "U"
+
+[Ü]
+{/}[Ü] = " SakSaLaiNeN zz "
+{ }[Ü]{ } = "SakSaLaiNeN zz"
+{ }[Ü]{?} = "SakSaLaiNeN zz"
+{?}[Ü]{?} = " SakSaLaiNeN zz"
+{?}[Ü]{ } = " SakSaLaiNeN zz"
+[Ü] = "z"
+
+[ß]
+{/}[ß] = " kakSoiS hS "
+{ }[ß]{ } = "kakSoiS hS"
+{ }[ß]{?} = "kakSoiS hS"
+{?}[ß]{?} = " kakSoiS hS"
+{?}[ß]{ } = " kakSoiS hS"
+[ß] = "S"
+
+[€]
+{/}[€] = " ev-Ro "
+[€] = "evRo"

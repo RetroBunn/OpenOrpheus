@@ -1,0 +1,185 @@
+OpenOrpheus: the data in this folder
+====================================
+
+The files in this folder are OpenOrpheus's data, but they are not
+OpenOrpheus's work: they come from Orpheus 3.06's installation.
+
+* Language/: each language's phoneme map (the .phm files) and its voices (the
+  .vcx files: the synthetic voices, and the recorded voices Brad, Lucy, Alan,
+  Carol and Anders). The languages' rules, which Orpheus kept in the .tts
+  files, are in ../languages as source, and the build makes the .tts files
+  from there.
+
+OpenOrpheus carries them so that it works without an Orpheus installation,
+which can no longer be bought, and it improves them here. Its changes so far:
+
+* Anders's (Language/00046/anders.vcx) and Carol's (Language/00044/Carol.vcx)
+  default pitch, back to Orpheus 2's: 110 and 210 Hz, where Orpheus 3.06 has
+  105 and 190.
+* Orpheus 2's second formant voices, which Orpheus 3 left out, back in each
+  language (Language/NNNNN/synth2.vcx): made by tools/v2voices.py from
+  Orpheus 2's files, in Orpheus 3's format, on each language's formant voice.
+* Orpheus 1's other voices, seven in every language: not files here, but
+  made by the build from each language's two formant voices (tools/v1voices.py),
+  with the settings and names they had in Orpheus 1, which Dolphin sold.
+* The natural voices' recordings (Language/00001/Brad.vcx and Lucy.vcx,
+  Language/00044/Alan.vcx and Carol.vcx, Language/00046/anders.vcx) at
+  Orpheus 2's 22050 Hz, where Orpheus 3.06 has them at 16000 Hz: made by
+  tools/v2audio from Orpheus 2's files, inside Orpheus 3's units.
+  These, and the second voices, come from Orpheus 2, which Dolphin Computer
+  Access sold.
+* Spanish's voices (Language/00034 and 00052): the jota voiceless, as Spanish's
+  is (it was voiced, as English's h between vowels); the vowels at the places
+  research measures; r made of taps, one for the single r and three for the
+  trill, where it was an English-like approximant. Castilian's two have Latin
+  American Spanish's intonation (TPIT and TSTR).
+* Italian's voices (Language/00039) and its phoneme map: the vowels at the
+  places research measures, open and closed e and o apart; sounds of its own for
+  gn, gl, dz and each double consonant; r made of taps; p, t and k without
+  English's aspiration; every sound's length; and the durations' and words'
+  contours' tables (TDUR and TSTR) of Latin American Spanish.
+* Greek's voices (Language/00030) and its phoneme map: the vowels at the
+  places research measures; sounds of its own for the k, g, h, n and l before e
+  and i, the soft g, ts and dz; the h voiceless; r made of taps; p, t and k
+  without English's aspiration.
+* German's voices (Language/00049), with a phoneme map of their own, which
+  German lacked: the vowels at the places research measures, short i, o, u, ü
+  and ö for unstressed syllables, the er of "besser" as one vowel, the r after
+  a vowel as a glide and not an English r, and a clear l.
+* Dutch's voices (Language/00031/Synth.vcx and synth2.vcx): the vowels at the
+  places measured for 50 Dutch men (Pols, Tromp and Plomp 1973), the second
+  voice's at the same distance above the first's as before, the h breath and the
+  g voiceless, as ch.
+* Finnish's voices (Language/00358/synth.vcx and synth2.vcx): their u, y, ö and
+  ä at the distances from i that Wiik (1965) and Iivonen and Laukkanen (1993)
+  measured, the second voice's at the same distance above the first's as before.
+* Polish's voices (Language/00048/synth.vcx and synth2.vcx): their e and y with
+  Polish's second formant, about 1600 Hz for a man (Nowak 2006), the second
+  voice's in the same proportion, and ą and ę ending in a nasal w, a sound
+  record of their own, where they ended in n's.
+* Swedish's four voices (Language/00046): the pitch of the two word accents,
+  after Fant and Kruckenberg's measurements (docs/languages.md, "Swedish").
+* Norwegian's voices (Language/00047/synth.vcx and synth2.vcx): the vowels at
+  the places, and the two word accents with the pitch, measured in the speakers
+  of the Oslo area in NB Tale, the National Library of Norway's speech database,
+  public domain (CC0); retroflex t, d and n and a short o of their own.
+* Czech's voices (Language/00042/Synth.vcx and synth2.vcx): the vowels at the
+  places Skarnitzl and Volin (2012) measured in Czech men, the second voice's in
+  the same proportion, long ones as much longer as they measured; sounds of
+  their own for the soft d, t and n, the voiceless r with a hook and the long i
+  and u; ch voiceless and h voiced.
+* French's voices (Language/00033) and its phoneme map: the vowels near
+  the places measured for French speakers, eu in two sounds, the glide of huit, and an r of
+  the back of the tongue.
+* Brazilian Portuguese's voices (Language/00055) and its phoneme map: the
+  vowels at the places research measures, the man's and the woman's each at
+  their own; its nasal vowels; sounds of its own for nh, lh and the glides; r a
+  tap, and rr a breath.
+* European Portuguese's voices (Language/00351) and its phoneme map: the
+  vowels at the places research measures for men and women of Lisbon; its weak
+  and nasal vowels; sounds of its own for nh, lh and the glides; a dark l; r a
+  tap, and rr an r of the back of the tongue.
+* Croatian's voices (Language/00038/Synth.vcx and synth2.vcx): their five
+  vowels moved to Croatian's measured places, their p, t and k without
+  English's aspiration, and a phoneme for the syllabic r, which sounds as their
+  r (tools/phonemes.py), for Croatian's rules in ../languages/00038, which
+  OpenOrpheus has changed where they gave Croatian English sounds.
+
+* Hindi's voices (Language/00091: Raaj, synth.vcx, and Priya, synth2.vcx),
+  which Orpheus 3.06 does not have: made by tools/hindi.py from US English's
+  formant voice here (Language/00001/Synth.vcx) with Hindi's sounds and melody added
+  from published research (docs/hindi.md), with Hindi's phoneme map.
+
+* Mandarin's voices (Language/00086: Dave, Synth.vcx, and James, synth2.vcx):
+  their Chinese sounds and tones, made by tools/mandarin.py from published measurements of
+  native speakers (docs/mandarin.md), with its phoneme map. Their English sounds
+  are as they were.
+
+* The compact voices (Language/NNNNN/<voice>Compact.vcx: Brad Compact, Lucy
+  Compact, Alan Compact, Carol Compact and Anders Compact): models of the
+  natural voices' sounds, trained on their recordings here, and of their
+  timing, learnt from their speech, made by tools/hmm/voice.py, with the
+  formant voices' empty unit tables (docs/languages.md).
+
+Whose they are
+--------------
+
+Orpheus 3.06 names Meridian One Consulting Ltd. as its publisher. Orpheus 1
+and 2 were sold by Dolphin Computer Access, which then sold Orpheus to
+Meridian-One. Where the rights sit now has not been established by this
+project. OpenOrpheus's own terms do not cover these files, and OpenOrpheus is
+in no position to license them to anyone.
+
+If you hold these rights and would rather these files were not distributed
+here, please open an issue on the repository.
+
+OpenOrpheus is an independent project, not affiliated with, endorsed by or
+supported by Meridian One Consulting Ltd. or Dolphin Computer Access.
+
+Mandarin's words
+----------------
+
+The words in Mandarin's rule file (Language/00086/00086.tts), and their readings,
+were made by tools/mandarin_words.py from CC-CEDICT, the community's free
+Chinese-English dictionary published by MDBG
+(https://www.mdbg.net/chinese/dictionary?page=cc-cedict; CEDICT, copyright (C)
+1997, 1998 Paul Andrew Denisowski), which is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License
+(https://creativecommons.org/licenses/by-sa/4.0/). What was changed: the words'
+readings alone were taken, some left out, some corrected, and written as
+phonemes. That rule file, 00086.tts,
+is under the same licence, CC BY-SA 4.0; nothing else in OpenOrpheus is.
+
+Which words are in it was decided by the counts of jieba
+(https://github.com/fxsj/jieba, MIT), and how a character is read outside them
+by the sentences of g2pM's CPP data (Park and Lee 2020,
+https://github.com/kakaobrain/g2pM, Apache License 2.0).
+
+Unicode's data
+--------------
+
+The Chinese characters' readings in Mandarin's rule file (Language/00086/00086.tts)
+are from Unicode's Unihan database. How Mandarin's and Hindi's rule files
+(Language/00086/00086.tts, Language/00091/00091.tts) write out numbers, dates,
+units, currencies and signs follows its Common Locale Data Repository (CLDR),
+whose names they have. Both are under this licence:
+
+  UNICODE LICENSE V3
+
+  COPYRIGHT AND PERMISSION NOTICE
+
+  Copyright © 1991-2026 Unicode, Inc.
+
+  NOTICE TO USER: Carefully read the following legal agreement. BY
+  DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+  SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+  TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+  DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+  Permission is hereby granted, free of charge, to any person obtaining a
+  copy of data files and any associated documentation (the "Data Files") or
+  software and any associated documentation (the "Software") to deal in the
+  Data Files or Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, and/or sell
+  copies of the Data Files or Software, and to permit persons to whom the
+  Data Files or Software are furnished to do so, provided that either (a)
+  this copyright and permission notice appear with all copies of the Data
+  Files or Software, or (b) this copyright and permission notice appear in
+  associated Documentation.
+
+  THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+  KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+  THIRD PARTY RIGHTS.
+
+  IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+  BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+  OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+  WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+  ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+  FILES OR SOFTWARE.
+
+  Except as contained in this notice, the name of a copyright holder shall
+  not be used in advertising or otherwise to promote the sale, use or other
+  dealings in these Data Files or Software without prior written
+  authorization of the copyright holder.

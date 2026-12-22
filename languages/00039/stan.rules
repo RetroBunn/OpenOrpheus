@@ -1,0 +1,7 @@
+# Italian: anomalies: numbers, abbreviations and symbols written out, while parameter 16 (Anomalies) is on, rule table STAN. The notation is in docs/languages.md.
+table STAN
+value 00000000
+classes OPAN
+
+[Z]
+{ }[ZZZZZ]{ } = "ZZZZZ"

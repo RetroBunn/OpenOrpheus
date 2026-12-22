@@ -1,0 +1,124 @@
+# Chinese Putonghua: grammar: the phrases' boundaries between the word classes, rule table STBN. The notation is in docs/languages.md.
+table STBN
+value 00030003
+classes OPBN
+class {#} = - a n p t
+
+[-]
+o[-]b = "v"
+n[-]b = "v"
+-[-]b = "v"
+{ }[-]ft{#} = "v"
+{ }{#}[-]ft{#} = "v"
+{ }{#}{#}[-]ft{#} = "v"
+{ }{#}{#}[-]bft{#} = "v"
+{ }{#}{#}b[-]ft{#} = "v"
+{ }{#}{#}[-]ft{#} = "v"
+{ }{#}{#}{#}[-]ft{#} = "v"
+{ }[-]t{#} = "v"
+{ }{#}[-]t{#} = "v"
+{ }{#}{#}[-]t{#} = "v"
+{ }{#}{#}b[-]t{#} = "v"
+{ }{#}{#}{#}[-]t{#} = "v"
+{ }{#}{#}{#}b[-]t{#} = "v"
+{ }[-]o = "v"
+{ }{#}[-]o = "v"
+{ }{#}{#}[-]o = "v"
+{#}[-]oftn{ } = "v"
+[-] = "n"
+
+[a]
+[a-]a = "aa"
+[a-]p = "aa"
+[a-]n = "aa"
+[a-] = "an"
+
+[b]
+[b-]b = "bb"
+[b-]v = "bb"
+[b-]s = "bb"
+[b-]n = "bv"
+[b-] = "bv"
+
+[c]
+[ct] = "|ct"
+[c] = "|c"
+
+[f]
+[fvf] = "|fvf"
+[fsf] = "|fvf"
+v[ft] = "ft"
+s[ft] = "ft"
+v[fc] = "fc"
+v[fq] = "fq"
+s[fc] = "fc"
+s[fq] = "fq"
+[fo] = "fo"
+n[fc] = "|fc"
+[ff]t{#} = "|ff"
+[ft]{#} = "|ft"
+[f]-t{#} = "|f"
+[f]-{#} = "|f"
+[ft] = "ft"
+
+[n]
+{#}[nftn-]t{#} = "nftn|v"
+{#}[n-]o{ } = "nv"
+t[n-]v = "an"
+t[n-]s = "an"
+a[n-]v = "an"
+a[n-]s = "an"
+f[n-]v = "an"
+f[n-]s = "an"
+
+[o]
+[ob-] = "|obv"
+[obv] = "|obv"
+[obbv] = "|obv"
+[ov] = "|ov"
+[os] = "|ov"
+[o-v] = "|obv"
+[o-s] = "|obv"
+[o-]b = "|ob"
+[o-] = "|ov"
+
+[p]
+[pf-] = "pfv"
+
+[q]
+[q]{ } = "q"
+[qt] = "|qt"
+n[q] = "|q"
+-[q] = "|q"
+v[q] = "|q"
+
+[s]
+[sb-] = "vbp"
+[sbb-] = "vbbp"
+[sbfb-] = "vbfbp"
+[sf-] = "vfv"
+[s] = "v"
+
+[t]
+[tnv] = "|tnv"
+[tns] = "|tnv"
+[tnp] = "|tnp"
+[t]{#}{#}{#}b = "|t"
+[t]{#}{#}b = "|t"
+[t]{#}b = "|t"
+[t]{#}{#}{#}v = "|t"
+[t]{#}{#}{#}s = "|t"
+[t]{#}{#}v = "|t"
+[t]{#}{#}s = "|t"
+[t]{#}v = "|t"
+[t]{#}s = "|t"
+[tn-]tn = "|tnv"
+[tn-]ft = "|tnv"
+[tn-]tn = "|tnv"
+[tn-]ft = "|tnv"
+[tn--]ft = "tanv"
+[tpn-]ft = "tpnv"
+[tan-]ft = "tpnv"
+
+[v]
+[vf-] = "vfv"

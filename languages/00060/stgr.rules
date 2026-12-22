@@ -1,0 +1,29 @@
+# Malay: grammar: each word's grammatical class, rule table STGR. The notation is in docs/languages.md.
+table STGR
+value 00030000
+classes OPAN
+# (defined in stan.rules)
+
+[A]
+{ }[ANDA]{ } = "o"
+{ }[APA]{ } = "q"
+
+[B]
+{ }[BOLEH]{ } = "vv"
+
+[D]
+{ }[DIA]{ } = "o"
+
+[I]
+{ }[INI]{ } = "v"
+{ }[ITU]{ } = "v"
+
+[M]
+{ }[MEREKA]{ } = "o"
+
+[S]
+{ }[SAYA]{ } = "o"
+{ }[SIAPA]{ } = "q"
+
+[T]
+{ }[TIDAK]{ } = "b"

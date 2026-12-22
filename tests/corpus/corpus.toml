@@ -1,0 +1,379 @@
+# OpenOrpheus reference corpus.
+#
+# tools/corpus.py expands this file into cases and runs each one in its own
+# orpheus_harness process: fixed open time, empty settings folder, every
+# parameter set explicitly (see docs/determinism.md).
+#
+# Case ids are <group>.<text>[.<variant>].<voice>.
+#
+# A group either crosses `voices` x `texts` x `variants` (variants optional),
+# or lists explicit `cases`. A group with mode = "pts" speaks through TTSTTP and
+# then TTSPTS instead of TTSSpeak (the harness's --pts); there an `at` position
+# is a position in the phonemes. Parameter tables use the names in [params] below.
+# `at` entries apply a parameter at a text position: "POS:name=value".
+# A group with `methods` (voice = synthesis method) starts each case from a
+# settings folder of its own whose users' voice list gives those voices those
+# methods (tools/vcn.py); every other group starts from an empty one.
+# Special values: language = "L<code>" (language code), voice = "U<uid>".
+# Texts are TOML strings: "\r" is a carriage return (a phrase break for the
+# engine), "\uXXXX" any character.
+
+[params]
+# Parameter numbers, in the order of the engine's parameter table (docs/api.md).
+speed = 0
+pitch = 1
+spelling = 2
+skim = 3
+pause = 4
+wordpause = 5
+phrasepause = 6
+voice = 7
+volume = 8
+balance = 9
+bass = 10
+treble = 11
+language = 12
+sfx = 13
+mark = 14
+exceptions = 15
+anomalies = 16
+prosody = 17
+
+[defaults]
+# Applied to every case at position 0, right after language and voice. Pitch
+# is not set: selecting a voice sets it to that voice's default pitch.
+# Values are the engine's own defaults (TTSGetParams on a fresh settings folder).
+params = { speed = 100, spelling = 0, skim = 0, wordpause = 0, phrasepause = 250, volume = 100, balance = 0, bass = 0, treble = 0, exceptions = 1, anomalies = 1, prosody = 50 }
+
+[voices]
+# Factory voices by uid (language code in the high word).
+us-dave = 0x00010200    # US English, Synthetic Dave (formant)
+us-brad = 0x00011000    # US English, Brad (natural)
+us-lucy = 0x00011001    # US English, Lucy (natural)
+gb-dave = 0x002c0200    # UK English, Synthetic Dave (formant)
+gb-alan = 0x002c1000    # UK English, Alan (natural)
+gb-carol = 0x002c1001   # UK English, Carol (natural)
+sv-tomas = 0x002e0200   # Swedish, Tomas (formant)
+sv-anders = 0x002e1000  # Swedish, Anders (natural)
+el = 0x001e0200         # Greek, Dave
+nl = 0x001f0200         # Dutch, Jan
+fr = 0x00210200         # French, Jean
+es = 0x00220200         # Spanish, David
+hu = 0x00240200         # Hungarian, Istvan
+hr = 0x00260200         # Croatian, Stjepan
+it = 0x00270200         # Italian, Davide
+ro = 0x00280200         # Romanian, David
+cs = 0x002a0200         # Czech, Honza
+da = 0x002d0200         # Danish, Thomas
+no = 0x002f0200         # Norwegian, Knut
+pl = 0x00300200         # Polish, Dave
+de = 0x00310200         # German, Klaus
+es-419 = 0x00340200     # Latin American Spanish, David
+pt-br = 0x00370200      # Brazilian Portuguese, Joao
+ms = 0x003c0200         # Malay, David
+zh = 0x00560200         # Chinese Putonghua, Dave
+pt = 0x015f0200         # Portuguese, Joao
+fi = 0x01660000         # Finnish, Dave (note: low word 0x0000)
+lt = 0x01720200         # Lithuanian, Jonas
+cy = 0x273c0200         # Welsh, David
+yue = 0x27660200        # Cantonese, John
+
+# ---------------------------------------------------------------------------
+# Every language: a greeting sentence and a sentence with numbers and a time.
+
+[[group]]
+name = "lang"
+cases = [
+  { voice = "el", id = "greeting", text = "Καλημέρα. Η Αθήνα είναι η πρωτεύουσα της Ελλάδας." },
+  { voice = "el", id = "numbers", text = "Το εισιτήριο κοστίζει 25 ευρώ και το τρένο φεύγει στις 14:30." },
+  { voice = "nl", id = "greeting", text = "Goedemorgen. Amsterdam is de hoofdstad van Nederland." },
+  { voice = "nl", id = "numbers", text = "Het kaartje kost 25 euro en de trein vertrekt om 14:30 uur." },
+  { voice = "fr", id = "greeting", text = "Bonjour. Paris est la capitale de la France, et la tour Eiffel est très célèbre." },
+  { voice = "fr", id = "numbers", text = "Le billet coûte 25 euros et le train part à 14 h 30." },
+  { voice = "es", id = "greeting", text = "Buenos días. Madrid es la capital de España." },
+  { voice = "es", id = "numbers", text = "El billete cuesta 25 euros y el tren sale a las 14:30." },
+  { voice = "hu", id = "greeting", text = "Jó reggelt. Budapest Magyarország fővárosa." },
+  { voice = "hu", id = "numbers", text = "A jegy 2500 forintba kerül, és a vonat 14:30-kor indul." },
+  { voice = "hr", id = "greeting", text = "Dobro jutro. Zagreb je glavni grad Hrvatske." },
+  { voice = "hr", id = "numbers", text = "Karta košta 25 eura, a vlak polazi u 14:30." },
+  { voice = "it", id = "greeting", text = "Buongiorno. Roma è la capitale d'Italia." },
+  { voice = "it", id = "numbers", text = "Il biglietto costa 25 euro e il treno parte alle 14:30." },
+  { voice = "ro", id = "greeting", text = "Bună dimineaţa. Bucureşti este capitala României." },
+  { voice = "ro", id = "numbers", text = "Biletul costă 25 de lei, iar trenul pleacă la ora 14:30." },
+  { voice = "cs", id = "greeting", text = "Dobré ráno. Praha je hlavní město České republiky." },
+  { voice = "cs", id = "numbers", text = "Jízdenka stojí 250 korun a vlak odjíždí ve 14:30." },
+  { voice = "da", id = "greeting", text = "Godmorgen. København er Danmarks hovedstad." },
+  { voice = "da", id = "numbers", text = "Billetten koster 250 kroner, og toget kører klokken 14.30." },
+  { voice = "sv-tomas", id = "greeting", text = "God morgon. Stockholm är Sveriges huvudstad." },
+  { voice = "sv-tomas", id = "numbers", text = "Biljetten kostar 250 kronor och tåget går klockan 14.30." },
+  { voice = "sv-anders", id = "greeting", text = "God morgon. Stockholm är Sveriges huvudstad." },
+  { voice = "sv-anders", id = "numbers", text = "Biljetten kostar 250 kronor och tåget går klockan 14.30." },
+  { voice = "no", id = "greeting", text = "God morgen. Oslo er hovedstaden i Norge." },
+  { voice = "no", id = "numbers", text = "Billetten koster 250 kroner, og toget går klokken 14.30." },
+  { voice = "pl", id = "greeting", text = "Dzień dobry. Warszawa jest stolicą Polski." },
+  { voice = "pl", id = "numbers", text = "Bilet kosztuje 25 złotych, a pociąg odjeżdża o 14:30." },
+  { voice = "de", id = "greeting", text = "Guten Morgen. Berlin ist die Hauptstadt von Deutschland, und die Straße ist schön." },
+  { voice = "de", id = "numbers", text = "Die Fahrkarte kostet 25 Euro und der Zug fährt um 14:30 Uhr ab." },
+  { voice = "es-419", id = "greeting", text = "Buenos días. La Ciudad de México es la capital de México." },
+  { voice = "es-419", id = "numbers", text = "El boleto cuesta 25 pesos y el autobús sale a las 14:30." },
+  { voice = "pt-br", id = "greeting", text = "Bom dia. Brasília é a capital do Brasil." },
+  { voice = "pt-br", id = "numbers", text = "A passagem custa 25 reais e o ônibus sai às 14h30." },
+  { voice = "ms", id = "greeting", text = "Selamat pagi. Kuala Lumpur ialah ibu negara Malaysia." },
+  { voice = "ms", id = "numbers", text = "Tiket itu berharga 25 ringgit dan kereta api bertolak pada pukul 2.30 petang." },
+  { voice = "zh", id = "greeting", text = "你好。北京是中国的首都。" },
+  { voice = "zh", id = "numbers", text = "今天是2026年12月6日，车票25元。" },
+  { voice = "pt", id = "greeting", text = "Bom dia. Lisboa é a capital de Portugal." },
+  { voice = "pt", id = "numbers", text = "O bilhete custa 25 euros e o comboio parte às 14h30." },
+  { voice = "fi", id = "greeting", text = "Hyvää huomenta. Helsinki on Suomen pääkaupunki." },
+  { voice = "fi", id = "numbers", text = "Lippu maksaa 25 euroa, ja juna lähtee kello 14.30." },
+  { voice = "lt", id = "greeting", text = "Labas rytas. Vilnius yra Lietuvos sostinė." },
+  { voice = "lt", id = "numbers", text = "Bilietas kainuoja 25 eurus, o traukinys išvyksta 14:30." },
+  { voice = "cy", id = "greeting", text = "Bore da. Caerdydd yw prifddinas Cymru." },
+  { voice = "cy", id = "numbers", text = "Mae'r tocyn yn costio 25 punt ac mae'r trên yn gadael am 2:30." },
+  { voice = "yue", id = "greeting", text = "你好。香港係一個國際城市。" },
+  { voice = "yue", id = "numbers", text = "今日係2026年12月6號，車飛25蚊。" },
+]
+
+# ---------------------------------------------------------------------------
+# US English text processing, on the formant voice and both natural voices.
+
+[[group]]
+name = "en-us"
+voices = ["us-dave", "us-brad", "us-lucy"]
+
+[group.texts]
+pangram = "The quick brown fox jumps over the lazy dog."
+question = "Are you coming to the meeting tomorrow?"
+exclaim = "What a wonderful surprise!"
+phrases = "First, open the box; then, carefully, remove the lid: it is fragile."
+numbers = "There are 7 days in a week, 365 days in a year, and 1,000,000 seconds is about 11.6 days."
+dates = "On January 1st, 2025, and again on 12/06/2026, the 3rd and the 21st items were sold."
+times = "The meeting starts at 9:30 a.m. and ends at 4:45 p.m."
+currency = "The ticket costs $12.50, the upgrade is £4.50, and the guide is €3.99."
+maths = "Prices rose 15% this year; 3 + 4 = 7, and 10 / 2 = 5."
+phone = "Call 555-0123, or write to 221B Baker Street, Apartment 4."
+abbrev = "Dr. Smith lives on Main St. near the U.S. Post Office, approx. 2 km away."
+acronyms = "NASA, the FBI and the CEO of IBM sent an email about the FAQ."
+quotes = "Hello... is anybody there?! (I think so.) \"Yes,\" she said, 'of course.'"
+homographs = "I will read the book that I read yesterday. The wind is strong, so wind the clock."
+names = "Tchaikovsky, Nietzsche and Schwarzenegger visited Worcestershire and Edinburgh."
+url = "Visit www.example.com or send an email to info@example.com today."
+symbols = "Press the # key, then the * key; use the @ sign & the ~ sign."
+unknown = "Smile ☺ and listen to the music ♫ now."
+roman = "Chapter IV describes Henry VIII and Louis XIV."
+years = "In 1999 there were 1999 people, and in 2010 there were 2,010."
+caps = "THIS IS SHOUTING, but this is not."
+breaks = "Line one\rLine two\rLine three"
+letter = "a"
+word = "Hello"
+digits = "1234567890"
+dots = "..."
+long = "The old lighthouse stood at the edge of the harbour for more than a hundred years. Every evening, the keeper climbed one hundred and twelve steps to light the lamp, and every morning he wrote a short note in a leather book: the weather, the ships that passed, and anything unusual he had seen. When the lighthouse was finally replaced by an automatic beacon, the books were given to the town library, where children still read them on rainy afternoons. Some pages describe storms so fierce that the windows shook; others simply say, \"Calm sea. Two fishing boats. A fine sunset.\""
+
+# ---------------------------------------------------------------------------
+# UK English, on all three UK voices.
+
+[[group]]
+name = "en-gb"
+voices = ["gb-dave", "gb-alan", "gb-carol"]
+
+[group.texts]
+greeting = "Good morning. London is the capital of the United Kingdom."
+numbers = "The train leaves at 10:45 from platform 9, and the fare is £12.50."
+dates = "The meeting is on 06/12/2026, the 6th of December."
+question = "Would you like a cup of tea?"
+abbrev = "Mr. Jones met Mrs. Brown at St. Paul's, near the BBC."
+pangram = "The quick brown fox jumps over the lazy dog."
+long = "The old lighthouse stood at the edge of the harbour for more than a hundred years. Every evening, the keeper climbed one hundred and twelve steps to light the lamp, and every morning he wrote a short note in a leather book: the weather, the ships that passed, and anything unusual he had seen."
+
+# ---------------------------------------------------------------------------
+# Parameter sweeps on one sentence, formant and natural voice.
+
+[[group]]
+name = "param"
+voices = ["us-dave", "us-brad"]
+
+[group.texts]
+s = "Please read this sentence clearly, then pause briefly, and finish the rest."
+
+[group.variants]
+speed-50 = { speed = 50 }
+speed-150 = { speed = 150 }
+speed-200 = { speed = 200 }
+speed-300 = { speed = 300 }
+speed-500 = { speed = 500 }
+speed-1000 = { speed = 1000 }
+pitch-50 = { pitch = 50 }      # below the limit: the engine stalls with no audio
+pitch-62 = { pitch = 62 }      # formant voice: last value that stalls
+pitch-63 = { pitch = 63 }      # formant voice: first that speaks; natural voice: last that stalls
+pitch-64 = { pitch = 64 }      # natural voice: first that speaks
+pitch-75 = { pitch = 75 }
+pitch-150 = { pitch = 150 }
+pitch-250 = { pitch = 250 }
+pitch-500 = { pitch = 500 }
+volume-0 = { volume = 0 }
+volume-25 = { volume = 25 }
+volume-75 = { volume = 75 }
+volume-50 = { volume = 50 }      # output stage: shift by 1
+volume-1 = { volume = 1 }        # output stage: general path, small
+volume-99 = { volume = 99 }      # output stage: general path, near full
+balance-l100 = { balance = -100 }
+balance-r100 = { balance = 100 }
+bass-m100 = { bass = -100 }
+bass-m50 = { bass = -50 }
+bass-p50 = { bass = 50 }
+bass-p100 = { bass = 100 }
+treble-m100 = { treble = -100 }
+treble-p100 = { treble = 100 }
+tone-mix = { bass = 100, treble = -100 }
+wordpause-200 = { wordpause = 200 }
+wordpause-1000 = { wordpause = 1000 }
+phrasepause-0 = { phrasepause = 0 }
+phrasepause-1000 = { phrasepause = 1000 }
+phrasepause-2000 = { phrasepause = 2000 }
+prosody-0 = { prosody = 0 }
+prosody-25 = { prosody = 25 }
+prosody-75 = { prosody = 75 }
+prosody-100 = { prosody = 100 }
+exceptions-0 = { exceptions = 0 }
+
+[[group]]
+name = "param-natural"
+voices = ["us-lucy", "gb-alan", "gb-carol"]
+
+[group.texts]
+s = "Please read this sentence clearly, then pause briefly, and finish the rest."
+
+[group.variants]
+speed-50 = { speed = 50 }
+speed-300 = { speed = 300 }
+pitch-80 = { pitch = 80 }
+pitch-250 = { pitch = 250 }
+tone-mix = { bass = -50, treble = 100 }
+
+[[group]]
+name = "param-extreme"
+voices = ["us-dave", "us-brad"]
+
+[group.texts]
+hi = "Hi."
+
+[group.variants]
+speed-10 = { speed = 10 }
+speed-1000 = { speed = 1000 }
+
+[[group]]
+name = "spelling"
+voices = ["us-dave", "us-brad"]
+
+[group.texts]
+s = "Hello World 42, OK?"
+
+[group.variants]
+spell-1 = { spelling = 1 }
+spell-2 = { spelling = 2 }
+spell-4 = { spelling = 4 }
+spell-8 = { spelling = 8 }
+spell-16 = { spelling = 16 }
+spell-31 = { spelling = 31 }
+
+[[group]]
+name = "skim"
+voices = ["us-dave", "us-brad"]
+
+[group.texts]
+long = "The old lighthouse stood at the edge of the harbour for more than a hundred years. Every evening, the keeper climbed one hundred and twelve steps to light the lamp, and every morning he wrote a short note in a leather book: the weather, the ships that passed, and anything unusual he had seen."
+
+[group.variants]
+skim-1 = { skim = 1 }
+skim-4 = { skim = 4 }
+skim-8 = { skim = 8 }
+
+[[group]]
+name = "anomalies"
+voices = ["us-dave", "us-brad"]
+
+[group.texts]
+currency = "The ticket costs $12.50, the upgrade is £4.50, and the guide is €3.99."
+numbers = "There are 7 days in a week, 365 days in a year, and 1,000,000 seconds is about 11.6 days."
+
+[group.variants]
+off = { anomalies = 0 }
+
+# ---------------------------------------------------------------------------
+# Parameters that change part-way through the text.
+
+[[group]]
+name = "inline"
+cases = [
+  { voice = "us-dave", id = "marks", text = "One two three four five six.", at = ["0:mark=1", "4:mark=2", "8:mark=3", "14:mark=4", "19:mark=5", "24:mark=6"] },
+  { voice = "us-brad", id = "marks", text = "One two three four five six.", at = ["0:mark=1", "4:mark=2", "8:mark=3", "14:mark=4", "19:mark=5", "24:mark=6"] },
+  { voice = "us-dave", id = "speed", text = "This part is slow, and this part is fast.", at = ["0:speed=60", "19:speed=300"] },
+  { voice = "us-brad", id = "speed", text = "This part is slow, and this part is fast.", at = ["0:speed=60", "19:speed=300"] },
+  { voice = "us-dave", id = "pitch", text = "This part is low, and this part is high.", at = ["0:pitch=70", "18:pitch=220"] },
+  { voice = "us-brad", id = "pitch", text = "This part is low, and this part is high.", at = ["0:pitch=70", "18:pitch=220"] },
+  { voice = "us-dave", id = "volume", text = "This part is loud, and this part is quiet.", at = ["19:volume=30"] },
+  { voice = "us-brad", id = "volume", text = "This part is loud, and this part is quiet.", at = ["19:volume=30"] },
+  { voice = "us-dave", id = "tone", text = "This part is plain, and this part is bright.", at = ["20:treble=100", "20:bass=-100"] },
+  { voice = "us-brad", id = "tone", text = "This part is plain, and this part is bright.", at = ["20:treble=100", "20:bass=-100"] },
+  { voice = "us-dave", id = "pause", text = "Wait for it. Now.", at = ["12:pause=100", "12:pause=100", "12:pause=50"] },
+  { voice = "us-brad", id = "pause", text = "Wait for it. Now.", at = ["12:pause=100", "12:pause=100", "12:pause=50"] },
+  { voice = "us-dave", id = "wordpause", text = "Normal words, then spaced out words.", at = ["14:wordpause=400"] },
+  { voice = "us-brad", id = "wordpause", text = "Normal words, then spaced out words.", at = ["14:wordpause=400"] },
+  { voice = "us-dave", id = "spelling", text = "Please spell the word orpheus for me.", at = ["22:spelling=1", "29:spelling=0"] },
+  { voice = "us-brad", id = "spelling", text = "Please spell the word orpheus for me.", at = ["22:spelling=1", "29:spelling=0"] },
+  { voice = "us-dave", id = "voice-switch", text = "This is the first voice. And this is the second voice.", at = ["25:voice=U0x00011000"] },
+  { voice = "us-brad", id = "voice-switch", text = "This is the first voice. And this is the second voice.", at = ["25:voice=U0x00010200"] },
+  { voice = "us-dave", id = "language-switch", text = "Hello there. Bonjour, comment allez-vous?", at = ["13:language=L33"] },
+  { voice = "us-brad", id = "language-switch", text = "Hello there. Bonjour, comment allez-vous?", at = ["13:language=L33"] },
+]
+
+# ---------------------------------------------------------------------------
+# Phonemes to speech: the text through TTSTTP, its phonemes and prosody
+# through TTSPTS (which synthesises on the caller's thread first). TTSPTS reads
+# the phonemes with the tables of the synthesiser's language as it stands
+# before the parameters are applied, and marks the phoneme at each parameter's
+# position (the last phoneme for a position past the end).
+
+[[group]]
+name = "pts"
+mode = "pts"
+cases = [
+  { voice = "us-dave", id = "fox", text = "The quick brown fox jumps over the lazy dog." },
+  { voice = "us-brad", id = "fox", text = "The quick brown fox jumps over the lazy dog." },
+  { voice = "us-lucy", id = "fox", text = "The quick brown fox jumps over the lazy dog." },
+  { voice = "us-dave", id = "numbers", text = "On 12 March 2024, 3,456 people paid $7.50 each." },
+  { voice = "us-brad", id = "numbers", text = "On 12 March 2024, 3,456 people paid $7.50 each." },
+  { voice = "gb-dave", id = "question", text = "Is it raining? No, it isn't. Well, perhaps later." },
+  { voice = "gb-alan", id = "question", text = "Is it raining? No, it isn't. Well, perhaps later." },
+  { voice = "sv-tomas", id = "greeting", text = "Hej! Hur m\u00e5r du i dag?" },
+  { voice = "fr", id = "greeting", text = "Bonjour, comment allez-vous aujourd'hui ?" },
+  { voice = "us-dave", id = "params", text = "Faster and higher than before.", params = { speed = 160, pitch = 140, volume = 70 } },
+  { voice = "us-brad", id = "params", text = "Faster and higher than before.", params = { speed = 160, pitch = 140, volume = 70 } },
+  { voice = "us-dave", id = "inline", text = "This part is slow, and this part is fast.", at = ["0:speed=60", "19:speed=300", "19:pitch=200"] },
+  { voice = "us-brad", id = "inline", text = "This part is slow, and this part is fast.", at = ["0:speed=60", "19:speed=300", "19:pitch=200"] },
+  { voice = "us-dave", id = "marks", text = "One two three four five six.", at = ["0:mark=1", "8:mark=3", "19:mark=5"] },
+  { voice = "us-brad", id = "past-end", text = "Short and sweet.", at = ["4:volume=40", "500:pitch=220"] },
+]
+
+# ---------------------------------------------------------------------------
+# Synthesis from analysis (block modes 5 to 7): each recorded unit's analysis
+# drives the formant synthesiser instead of the recording. Only a voice list
+# can ask for it (a voice's method 1), so these cases give the natural voices
+# that method in a settings folder of their own. The original never finished
+# this path: Brad stalls with no audio, as the original does.
+
+[[group]]
+name = "analysis"
+voices = ["us-lucy", "us-brad"]
+methods = { us-lucy = 1, us-brad = 1 }
+
+[group.texts]
+hello = "Hello there. This is a longer test, with two sentences."
+numbers = "The train leaves at 14:30 from platform 9, and costs 25 dollars."
+question = "Would you like to hear it again?"
+paragraph = "Synthesis from analysis plays the analysis of each recorded unit through the formant synthesiser. It was never finished: a later version was to complete it."
+
+[group.variants]
+normal = {}
+speed-200 = { speed = 200 }
