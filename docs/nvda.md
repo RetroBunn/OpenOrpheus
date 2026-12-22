@@ -22,6 +22,13 @@ The 64-bit `OpenOrpheus.dll` is alone in `x64` below them, and reads the voices 
 voices' installer lays them out (`docs/sapi.md`): one copy of the voices, and a configuration program that every Windows
 runs.
 
+## The first voice
+
+With no voice saved, the driver starts with NVDA's language: its default voice, or its first where none is marked as
+the default. On English Windows of any country NVDA's language is plain "en", which the driver reads as Windows's own language
+(`_englishDialect`): US English starts with Synthetic Dave, UK English with Carol. Windows in another language and NVDA in
+English is US English. Text marked as plain "en" is read the same way.
+
 ## Older NVDAs
 
 What differs in them, from NVDA's source at each release, and what the driver does:
@@ -36,7 +43,8 @@ What differs in them, from NVDA's source at each release, and what the driver do
   there first (`loadSettings`).
 
 This was checked outside NVDA, on 32-bit Python 3.7 with 2019.3's own player, speech commands, synthesizer class,
-settings ring and voice panel, not in a running 2019.3.
+settings ring and voice panel, not in a running 2019.3. The add-on was tried in NVDA 2023.3.4 on Windows 7,
+the last to run there, and works.
 
 ## The 64-bit engine
 

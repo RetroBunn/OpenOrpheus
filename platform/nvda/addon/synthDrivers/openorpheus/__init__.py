@@ -210,6 +210,14 @@ def _languageName(languageId: int, engineName: str) -> str:
 	return languageHandler.getLanguageDescription(code) or engineName
 
 
+def _englishDialect() -> str:
+	"""Which English plain "en" is, as NVDA's own language is on English Windows, of any
+	country: Windows's language where that is English, or else US English. (The best
+	match alone would be UK English, which has the one default voice of the two, Carol.)"""
+	code = languageHandler.getWindowsLanguage() or ""
+	return code if code.startswith("en_") else "en_US"
+
+
 def _languageSetting() -> DriverSetting:
 	"""The language box, with NVDA's own translated label. It is not saved: the
 	language is the voice's, which is."""
@@ -405,6 +413,8 @@ class SynthDriver(BaseSynthDriver):
 		code = languageHandler.normalizeLanguage(code)
 		if not code:
 			return None
+		if code == "en":
+			code = _englishDialect()
 		root = code.split("_")[0]
 		for exact in (True, False):
 			chosen = None
