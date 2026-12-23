@@ -15,6 +15,7 @@
 #include "fp/crtmath.h"
 #include "fp/x87.h"
 #include "platform.h"
+#include "synth/ending.h"
 
 /* 2^-14: the scale of the synthesiser's fixed-point gains. */
 #define Q14 6.103515625e-05
@@ -952,6 +953,14 @@ int32_t oo_fs_block(oo_fsynth *s, const int16_t *params, const oo_source *source
         s->n = oo_add32(s->n, oo_sub32(kept, s->next_overlap));
     }
     s->overlap_len = s->next_overlap;
+    /* The original's last block ends far from 0, some 20 ms after the last pulse:
+     * the source's slowest filter takes longer to come back to it. A click, so when
+     * the synthesis is not exact the ringing is brought down to 0. */
+    if (s->mode == 2 && !s->exact) {
+        const int32_t extra = oo_imul32(s->settings->w[0], 20) / 1000;
+        OO_COVER("fs_block/last_faded");
+        if (extra <= s->n) oo_ending_fade(block + s->n - extra, extra);
+    }
     return s->n;
 }
 

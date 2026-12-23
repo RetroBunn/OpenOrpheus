@@ -21,6 +21,10 @@ void oo_compact_block(oo_synth *s, int16_t *block, int32_t *count, uint8_t first
  * block comes (any voice: it only marks them out of date). */
 void oo_compact_new_utterance(oo_synth *s);
 
+/* A compact voice stops: its last periods' ringing, down to 0, into out (at the
+ * output rate; src/synth/ending.h). Returns its samples. */
+int32_t oo_compact_ending(oo_synth *s, int16_t *out);
+
 /* Lets go of a compact voice's tracks (the synthesiser's destructor). */
 void oo_compact_free(oo_synth *s);
 

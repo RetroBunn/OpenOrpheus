@@ -17,6 +17,7 @@
 #include "synth/fsynth.h"
 #include "synth/compact.h"
 #include "synth/cursor.h"
+#include "synth/ending.h"
 #include "synth/lunt.h"
 #include "synth/select.h"
 #include "synth/utterance.h"
@@ -59,6 +60,7 @@ int oo_channel_pump(oo_channel *ch)
             oo_compact_new_utterance(s); /* OpenOrpheus's own: a compact voice's tracks are made again */
             oo_channel_clear_block(ch);
             oo_units_start(s);
+            oo_ending_start(s); /* OpenOrpheus's own */
             oo_synth_start(s);
             oo_fs_reset(ch->fsynth, s->flag61AB5);
             oo_channel_queue_events(ch, s);

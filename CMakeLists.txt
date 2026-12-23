@@ -105,6 +105,7 @@ set(OO_CORE_SOURCES
     src/synth/accents.c
     src/synth/tones.c
     src/synth/smooth.c
+    src/synth/ending.c
     src/synth/units.c
     src/synth/utterance.c
     src/synth/words.c
@@ -238,7 +239,7 @@ target_link_libraries(crt_compare PRIVATE oo_core oo_build_settings)
 # Runs decompiled functions and the original's side by side on random inputs
 # (needs orig/A3s.dll). Compiles the code under test itself, with coverage marks.
 add_executable(orig_compare tests/unit/orig_compare.c src/audio/resample.c src/engine/sfx.c src/audio/fade.c
-               src/audio/g722.c src/synth/units.c src/synth/smooth.c src/synth/prosody.c src/synth/formant.c src/audio/biquad.c
+               src/audio/g722.c src/synth/units.c src/synth/smooth.c src/synth/ending.c src/synth/prosody.c src/synth/formant.c src/audio/biquad.c
                src/synth/fsynth.c src/common/crtrand.c src/fp/x87.c
                src/fp/crtmath.c src/common/buffer.c src/common/crt.c src/engine/voicedata.c src/engine/voicefile.c src/engine/settings.c src/engine/state.c src/engine/data.c src/engine/device.c src/engine/engine.c src/engine/install.c src/engine/prompts.c src/synth/analysis.c src/synth/lpc.c src/synth/parametric.c
                src/engine/api.c src/engine/lifecycle.c src/engine/output.c src/engine/doubled.c src/audio/upsample.c

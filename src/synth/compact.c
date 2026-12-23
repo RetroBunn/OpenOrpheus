@@ -24,6 +24,7 @@
 #include "common/coverage.h"
 #include "common/intops.h"
 #include "engine/pending.h"
+#include "synth/ending.h"
 #include "synth/hmm.h"
 #include "synth/prosody.h"
 #include "synth/synth.h"
@@ -71,6 +72,25 @@ void oo_compact_new_utterance(oo_synth *s)
 void oo_compact_free(oo_synth *s)
 {
     oo_hmm_free(&s->compact.utt);
+}
+
+/* The ringing left when a voice stops, brought down to 0 within ENDING_MS
+ * (src/synth/ending.h). */
+#define ENDING_MS 20
+
+int32_t oo_compact_ending(oo_synth *s, int16_t *out)
+{
+    oo_compact_state *const st = &s->compact;
+    int16_t buf[OO_COMPACT_RESPONSE];
+    int32_t n = s->voice->sample_rate * ENDING_MS / 1000, i;
+
+    OO_COVER("compact_ending");
+    if (n > OO_COMPACT_RESPONSE) n = OO_COMPACT_RESPONSE;
+    for (i = 0; i < n; ++i) buf[i] = (int16_t)(st->acc[i] > 32767 ? 32767 : st->acc[i] < -32768 ? -32768 : st->acc[i]);
+    oo_ending_fade(buf, n);
+    memset(st->acc, 0, sizeof st->acc);
+    st->held_count = 0;
+    return oo_resample(s->unit_decim, s->unit_interp, buf, out, n, 0);
 }
 
 /* a value of a frame's (with frac bits) in Q(to) */

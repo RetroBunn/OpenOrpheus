@@ -22,6 +22,11 @@ extern "C" {
  * samples, 0 once the utterance has ended. (0x2340F8C0) */
 int32_t oo_formant_block(oo_synth *s, void *unit_synth, int16_t *block, int32_t *count);
 
+/* OpenOrpheus's own (src/synth/ending.h): a formant voice stops, and starts from
+ * silence when it speaks again. What it has left to sound goes into out, when it
+ * did not come to its last block. Returns its samples. */
+int32_t oo_formant_ending(oo_synth *s, void *unit_synth, int16_t *out);
+
 /* From v0 at t0 to v1 at t1, at time t: linear; or with `curved`, easing
  * out (2x - x^2), or with `late` too, easing in (x^2). (0x234219C0) */
 int32_t oo_ramp(int32_t v0, int32_t v1, int32_t t0, int32_t t, int32_t t1, uint8_t curved, uint8_t late);

@@ -14,6 +14,7 @@
 #include "synth/analysis.h"
 #include "synth/compact.h"
 #include "synth/cursor.h"
+#include "synth/ending.h"
 #include "synth/formant.h"
 #include "synth/parametric.h"
 #include "synth/timing.h"
@@ -23,22 +24,30 @@
 void oo_channel_synth_block(oo_channel *ch, oo_synth *s, int32_t *count)
 {
     int32_t rate = oo_engine_rate(); /* the settings' rate but at 44100 Hz (src/engine/doubled.h) */
-    int32_t got = 0;
+    int32_t got = 0, was;
 
     if ((s->f61AAC == 0 || s->state61B2C == 2) && ch->mode != 0) {
+        *count = oo_ending_rest(s, ch->block); /* OpenOrpheus's own: none in the exact mode */
+        if (*count > 0) return;
         OO_COVER("synth_block/idle");
         *count = 0;
         ch->synthesizing = 0;
         return;
     }
 
+    was = ch->mode;
     switch ((uint32_t)ch->mode) {
     case 0: { /* sound effect */
         const int16_t *src;
         int32_t i;
         OO_COVER("synth_block/0_sfx");
         src = oo_sfx_next(ch->sfx, &got, 30406950 / rate);
-        if (!src) break;
+        if (!src) {
+            /* an effect the voice was asked for and the engine does not have: the
+             * original plays its last block again, a stutter */
+            if (s->ending.on) *count = 0;
+            break;
+        }
         for (i = 0; i < got; ++i)
             ch->sfx_buf[i] = (int16_t)(oo_imul32(src[i], oo_global_sfx_volume()) / 100);
         *count = oo_resample(ch->sfx_decim, ch->sfx_interp, ch->sfx_buf, ch->block, got, 0);
@@ -118,7 +127,9 @@ void oo_channel_synth_block(oo_channel *ch, oo_synth *s, int32_t *count)
     default:
         break;
     }
+    oo_ending_add(s, ch->block, *count); /* OpenOrpheus's own, as the next: how speech ends */
     oo_channel_after_block(ch, s);
+    if (was != 0 && (ch->mode == 0 || s->state61B2C == 2)) oo_ending_take(s, ch->fsynth, was);
 }
 
 /* A3s.dll 0x23407340 */

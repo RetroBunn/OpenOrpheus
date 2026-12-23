@@ -152,6 +152,25 @@ int32_t oo_formant_block(oo_synth *s, void *unit_synth, int16_t *block, int32_t 
     return oo_formant_synth(s, unit_synth, s->unit_params, 0, block, count);
 }
 
+/* OpenOrpheus's own (src/synth/ending.h) */
+int32_t oo_formant_ending(oo_synth *s, void *unit_synth, int16_t *out)
+{
+    oo_fsynth *const fs = (oo_fsynth *)unit_synth;
+    const int32_t src = s->unit_params[14];
+    const oo_source *entry = src >= 0 && s->voice && src < s->voice->source_count ? &s->voice->sources[src] : NULL;
+    int32_t n = 0;
+
+    if (fs->mode != 2) { /* one more period as the last, and its ringing */
+        uint8_t first = 0, last = 1;
+        OO_COVER("formant_ending");
+        n = oo_fs_block(fs, s->unit_params, entry, &first, &last, s->flag61AB5, 1, 0, 0, 0, out);
+    }
+    /* whatever it says next starts from silence */
+    oo_fs_clear_filters(fs);
+    fs->bq[0].w1 = fs->bq[0].w2 = 0.0;
+    return n;
+}
+
 /* A3s.dll 0x23412400 */
 oo_tracks *oo_tracks_init(oo_tracks *t)
 {

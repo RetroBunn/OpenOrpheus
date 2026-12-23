@@ -682,7 +682,13 @@ typedef struct oo_synth {
     /* OpenOrpheus's own, past the end of the original's object: */
     oo_compact_state compact; /* a compact voice's decoder (src/synth/compact.c) */
     oo_smooth_state smooth;   /* a natural voice's joins, when not the original's (src/synth/smooth.c) */
+    struct oo_ending {        /* what a voice still sounds after it stops (src/synth/ending.c) */
+        int32_t on;           /* 0: the original's endings */
+        int32_t count, at;    /* samples in x[], and the next to go out */
+        int16_t x[OO_OUT_CAPACITY];
+    } ending;
 } oo_synth;
+typedef struct oo_ending oo_ending;
 
 /* A parameter's description (16 bytes on x86), as TTSDescParams gives it. */
 typedef struct oo_param_desc {

@@ -2244,6 +2244,17 @@ static uint32_t trnd(void)
 }
 static int one_in(uint32_t n) { return trnd() % n == 0; }
 
+/* The size a block has in the original: the synthesiser and the formant
+ * synthesiser go on past the original's objects with OpenOrpheus's own fields
+ * (the compact voices' decoder, the synthesis's mode), which the original has
+ * no bytes to compare with. */
+static uint32_t size_in_original(size_t size)
+{
+    if (size == sizeof(oo_synth)) return (uint32_t)offsetof(oo_synth, compact);
+    if (size == sizeof(oo_fsynth)) return (uint32_t)offsetof(oo_fsynth, exact);
+    return (uint32_t)size;
+}
+
 /* A node of random bytes. */
 static void *tnew(size_t size)
 {
@@ -2259,7 +2270,8 @@ static void *tnew(size_t size)
     }
     for (; i < size; ++i) p[i] = (uint8_t)trnd();
     g_tn[g_side][g_ntn[g_side]].p = p;
-    g_tn[g_side][g_ntn[g_side]].size = size;
+    g_tn[g_side][g_ntn[g_side]].size = size_in_original(size);
+    memset(p + size_in_original(size), 0, size - size_in_original(size)); /* nothing in OpenOrpheus's own part */
     g_ntn[g_side]++;
     return p;
 }
@@ -3325,17 +3337,6 @@ static int node_linear(int side, const void *p)
     for (i = 0; i < g_ntn[side]; ++i)
         if (g_tn[side][i].p == p) return i;
     return -1;
-}
-
-/* The size a block has in the original: the C side's synthesiser and formant
- * synthesiser go on past the original's objects with OpenOrpheus's own fields
- * (the compact voices' decoder, the synthesis's mode), which the original has
- * no bytes to compare with. */
-static uint32_t size_in_original(uint32_t size)
-{
-    if (g_side == 1 && size == sizeof(oo_synth)) return (uint32_t)offsetof(oo_synth, compact);
-    if (g_side == 1 && size == sizeof(oo_fsynth)) return (uint32_t)offsetof(oo_fsynth, exact);
-    return size;
 }
 
 static void *alloc_block(uint32_t size, int kind)
@@ -7109,7 +7110,8 @@ static void test_open(int rounds)
 {
     static const unsigned int pcs[] = {_PC_24, _PC_53, _PC_64};
     static const x87_pc model_pcs[] = {X87_PC24, X87_PC53, X87_PC64};
-    static const int32_t rates[4] = {22050, 11025, 16000, 44100};
+    /* the four the original takes: 44100 Hz is OpenOrpheus's own, made from 22050 (src/engine/doubled.h) */
+    static const int32_t rates[4] = {22050, 11025, 16000, 8000};
     static const int32_t starts[4] = {8, 14, 18, 1};
     static uint32_t tables[2][33], engine[2][CLOSE_GLOBALS], saved_engine[CLOSE_GLOBALS], saved_table[33];
     static uint8_t freed[MAX_NODES];

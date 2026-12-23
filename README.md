@@ -37,9 +37,10 @@ OpenOrpheus starts from an exact copy of Orpheus 3.06 and improves on it. These 
 - The formant voices' vowels stay clear at high pitches. In the original they blur above 200 Hz, more the higher they go.
 - Breathy formant voices stay clear. When the voicing is turned down, the original muffles what is left of the voice, which Orpheus 1 did not do.
 - The natural voices join their recordings smoothly. The original went from one to the next within a single pitch period, which clicked.
+- Speech no longer ends with a click. The original stops the sound dead before every pause, wherever the wave happens to be; now the last sound dies away.
 - The pauses at commas, full stops and other punctuation follow the speed. In the original they are the same length at every speed, so fast speech kept stopping and slow speech ran its sentences together.
 
-These seven changes can be turned off. With `ExactSynthesis` set, the engine makes the original's samples exactly (`docs/standalone.md`). The changes to the voices and languages below have no such setting; `docs/languages.md` describes them.
+These eight changes can be turned off. With `ExactSynthesis` set, the engine makes the original's samples exactly (`docs/standalone.md`). The changes to the voices and languages below have no such setting; `docs/languages.md` describes them.
 
 ### Crashes fixed
 
