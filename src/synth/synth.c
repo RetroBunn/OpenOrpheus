@@ -1016,13 +1016,13 @@ static const uint16_t k_blank_phoneme[4] = {32, 32, 0x8000, 0};
 uint8_t oo_synth_next_utterance(oo_synth *s, oo_unit_queue *units)
 {
     oo_sym *sym = (oo_sym *)s->slots;
-    uint8_t ended = 0;
+    uint8_t ended = 0, text_end = 0;
 
     if (!units->busy) return 0;
     OO_COVER("synth_next_utterance");
     oo_synth_reset(s);
     oo_synth_reset_positions(s);
-    oo_pitch_reset(&s->pitch);
+    oo_pitch_next(&s->pitch); /* the original resets it: oo_pitch_reset */
     oo_sym_boundary(sym);
     ++sym;
     oo_sym_blank(sym, k_blank_phoneme);
@@ -1043,6 +1043,7 @@ uint8_t oo_synth_next_utterance(oo_synth *s, oo_unit_queue *units)
         if (!(sym->flags & 0x9000)) s->pending += 1;
         oo_list_advance(units);
         ended = (uint8_t)((sym->flags >> 14) & 1);
+        if (sym->f0E & OO_SYM_TEXT_END) text_end = 1;
         ++sym;
         if (ended) break;
     }
@@ -1059,6 +1060,7 @@ uint8_t oo_synth_next_utterance(oo_synth *s, oo_unit_queue *units)
         oo_pitch_question(&s->pitch, (uint8_t)(c == 'q' || c == 'Q'), sym - 1);
         oo_pitch_ending(&s->pitch, sym - 1);
     }
+    if (text_end) oo_pitch_text_end(&s->pitch); /* OpenOrpheus's own */
     oo_sym_blank(sym, k_blank_phoneme);
     oo_sym_boundary(sym + 1);
     return (uint8_t)(s->slot_count > 0);

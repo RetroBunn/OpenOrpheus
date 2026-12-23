@@ -25,6 +25,7 @@
 #include "synth/lunt.h"
 #include "synth/select.h"
 #include "synth/utterance.h"
+#include "synth/prosody.h"
 #include "synth/synth.h"
 #include "text/rules.h"
 #include "text/symbols.h"
@@ -1348,7 +1349,9 @@ int32_t oo_tts_get_units(uint32_t number, uint32_t n_params, const oo_tts_param 
     oo_buffer *phon_buf, *pros_buf;
     oo_sym *syms, *pros;
     oo_synth *s;
+    oo_pitch_memory memory;
     int32_t count = 0, i;
+    int ran;
 
     OO_COVER("tts_get_units");
     if (!channel_of(number)) return 4;
@@ -1369,7 +1372,10 @@ int32_t oo_tts_get_units(uint32_t number, uint32_t n_params, const oo_tts_param 
     oo_syms_from_chars(&lang->chars[2], pros, prosody, n_prosody);   /* DFPR */
     queue_phonemes(table, number, params, n_params, syms, pros, n_phonemes, n_prosody);
     s = table[number]->synth;
-    if (run_utterance(table, number, s, &count)) {
+    memory = oo_pitch_remember(&s->pitch);
+    ran = run_utterance(table, number, s, &count);
+    oo_pitch_recall(&s->pitch, &memory); /* nothing was said: the next phrase follows the last one spoken */
+    if (ran) {
         *units = (oo_position *)oo_buffer_reserve(table[number]->bufs[5], s->f61AAC + 4);
         if (!*units) {
             OO_COVER("tts_get_units/no_memory");
@@ -1398,6 +1404,7 @@ int32_t oo_tts_get_pros(uint32_t number, uint32_t n_params, const oo_tts_param *
     oo_buffer *phon_buf, *pros_buf;
     oo_sym *syms, *pros;
     oo_synth *s;
+    oo_pitch_memory memory;
     int32_t count = 0, r;
     uint32_t i;
 
@@ -1434,6 +1441,7 @@ int32_t oo_tts_get_pros(uint32_t number, uint32_t n_params, const oo_tts_param *
         oo_channel_unlock(table[number]);
         return 5;
     }
+    memory = oo_pitch_remember(&s->pitch);
     while (i < n_phonemes) {
         if (!run_utterance(table, number, s, &count)) {
             OO_COVER("tts_get_pros/no_more");
@@ -1482,6 +1490,7 @@ int32_t oo_tts_get_pros(uint32_t number, uint32_t n_params, const oo_tts_param *
             if (i >= n_phonemes && r < s->f61AAC + 2) OO_COVER("tts_get_pros/stopped");
         }
     }
+    oo_pitch_recall(&s->pitch, &memory); /* as in TTSGetUnits */
     oo_synth_clear_positions(s);
     oo_synth_reset_positions(s);
     oo_channel_unlock(table[number]);

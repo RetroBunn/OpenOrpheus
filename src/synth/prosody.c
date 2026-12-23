@@ -10,6 +10,7 @@
 #include "common/coverage.h"
 #include "common/intops.h"
 #include "engine/pending.h"
+#include "platform.h"
 
 /* A3s.dll 0x23421C40 */
 int32_t oo_mul_q14(int32_t a, int32_t b)
@@ -407,6 +408,54 @@ void oo_pitch_reset(oo_pitch *p)
     p->tune = 0;
     p->prev_ending = 0;
     p->info = NULL;
+}
+
+/* 3.06 resets the pitch's state before every utterance (0x23412E00 calls the
+ * reset above), so an utterance never knows how the one before it ended: the
+ * rules for a phrase that follows a comma or a line break (the low start in
+ * oo_pitch_tune, the halved fall in oo_pitch_range) never apply, and a question
+ * word before a comma is forgotten ("Where are you going, Tom?" rises on Tom).
+ * Orpheus 3.03 has the same rules and resets the state only when a channel
+ * opens or is muted (its reset is 0x23416F20, its next utterance 0x23418D40),
+ * so there a sentence goes on after its commas. So does OpenOrpheus's, when the
+ * synthesis is not exact. One thing is not 3.03's: a question word whose text
+ * ended with no question mark ("What is new") is forgotten with that text, or
+ * a "Save the file?" sent after it would fall like an answer. */
+void oo_pitch_next(oo_pitch *p)
+{
+    if (oo_plat_exact_synthesis()) oo_pitch_reset(p);
+}
+
+void oo_pitch_text_end(oo_pitch *p)
+{
+    if (oo_plat_exact_synthesis()) return;
+    OO_COVER("pitch_text_end");
+    p->question = 3;
+}
+
+void oo_pitch_forget(oo_pitch *p)
+{
+    if (!oo_plat_exact_synthesis()) oo_pitch_reset(p);
+}
+
+oo_pitch_memory oo_pitch_remember(const oo_pitch *p)
+{
+    oo_pitch_memory m;
+    m.question = p->question;
+    m.ending = p->ending;
+    m.tune = p->tune;
+    m.prev_ending = p->prev_ending;
+    return m;
+}
+
+void oo_pitch_recall(oo_pitch *p, const oo_pitch_memory *m)
+{
+    if (oo_plat_exact_synthesis()) return;
+    OO_COVER("pitch_recall");
+    p->question = m->question;
+    p->ending = m->ending;
+    p->tune = m->tune;
+    p->prev_ending = m->prev_ending;
 }
 
 /* A3s.dll 0x23411040 */

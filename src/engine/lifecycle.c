@@ -19,6 +19,7 @@
 #include "engine/voicedata.h"
 #include "platform.h"
 #include "synth/fsynth.h"
+#include "synth/prosody.h"
 #include "synth/synth.h"
 #include "text/symbols.h"
 
@@ -374,6 +375,7 @@ void oo_channel_reset(oo_channel *ch)
     oo_text_queue_clear(ch->text2);
     oo_list_reset(ch->units);
     oo_synth_clear_positions(ch->synth);
+    oo_pitch_forget(&ch->synth->pitch); /* OpenOrpheus's own (synth/prosody.h) */
     oo_synth_reload_params(ch->synth);
     oo_channel_clear_output(ch);
     oo_fs_reset(ch->fsynth, ch->synth->flag61AB5);

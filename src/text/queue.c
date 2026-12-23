@@ -12,6 +12,7 @@
 #include "engine/pending.h"
 #include "engine/voicedata.h"
 #include "engine/voicefile.h"
+#include "platform.h"
 #include "text/rules.h"
 
 /* A3s.dll 0x23419A60: the input stage's symbols, one clause's worth: each
@@ -184,6 +185,7 @@ uint8_t oo_text_queue_append(oo_text_queue *q, oo_symbol *in)
     OO_COVER("text_queue_append");
     if (!oo_symbol_room(in, 1)) return 0;
     oo_symbol_add_newline(in);
+    if (!oo_plat_exact_synthesis()) in->end[-1].f0E |= OO_SYM_TEXT_END; /* OpenOrpheus's own */
     oo_symbol_terminate(in, 0, 0);
     if (!oo_symbol_room(q->stage[0], in->pending + 3)) return 0;
     oo_symbol_copy(q->stage[0], in, in->pending);

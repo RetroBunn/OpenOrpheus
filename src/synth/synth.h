@@ -54,8 +54,9 @@ oo_synth_slot *oo_synth_slot_init(oo_synth_slot *r);
  * 0xC000, 492 for one marked 0x1000, 499 in all, or one with its 0x10 mark
  * after the first), a newline after them unless one ended it, then a blank
  * and a boundary. A boundary in the queue is taken and stops it. The
- * synthesiser and its positions are reset first; the pitch's question and
- * ending come from the last symbol. 1 when it took a symbol. (0x23412E00) */
+ * synthesiser and its positions are reset first, and in the exact mode the
+ * pitch's state (oo_pitch_next); its question and ending come from the last
+ * symbol. 1 when it took a symbol. (0x23412E00) */
 uint8_t oo_synth_next_utterance(oo_synth *s, oo_unit_queue *units);
 
 /* For a voice that speaks a phoneme in two positions (flag 0x100): the

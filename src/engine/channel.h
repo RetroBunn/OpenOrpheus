@@ -71,6 +71,11 @@ typedef struct oo_sym {
     uint16_t f12;    /* +0x12  32 at first */
 } oo_sym;
 
+/* In f0E, OpenOrpheus's own and never in the exact mode: the newline
+ * TTSSpeakAppend ends a text with (oo_text_queue_append). The parameters'
+ * masks (oo_param_mask) and the rules leave this bit alone. */
+#define OO_SYM_TEXT_END 0x2000
+
 /* ISYMBOL, the base of the text classes TEXTS, GRAMMAR, PHONEME and
  * PROSODY, which differ in their virtual methods and their set-up
  * (src/text/symbols.h). 0x60 bytes on x86; a PROSODY object stops at

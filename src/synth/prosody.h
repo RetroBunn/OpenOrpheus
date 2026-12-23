@@ -36,6 +36,18 @@ int32_t oo_units_level(oo_synth *s);
  * starts (the ratios stay). (0x23410FE0) */
 void oo_pitch_reset(oo_pitch *p);
 
+/* What one phrase leaves to the next. OpenOrpheus's own, when the synthesis is
+ * not exact (oo_plat_exact_synthesis); in the exact mode these do nothing but
+ * oo_pitch_next, which resets the state as the original does. */
+typedef struct oo_pitch_memory {
+    int32_t question, ending, tune, prev_ending;
+} oo_pitch_memory;
+void oo_pitch_next(oo_pitch *p);     /* before an utterance's symbols are taken */
+void oo_pitch_text_end(oo_pitch *p); /* after the last utterance of a text (OO_SYM_TEXT_END) */
+void oo_pitch_forget(oo_pitch *p);   /* speech stopped */
+oo_pitch_memory oo_pitch_remember(const oo_pitch *p);
+void oo_pitch_recall(oo_pitch *p, const oo_pitch_memory *m);
+
 /* The question kind from the utterance's last symbol, while there is none
  * yet: 2 when the text marked it (marked), else 1 for '?', 0 for '.' or
  * '!'. Returns it. (0x23411040) */
