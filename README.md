@@ -158,9 +158,9 @@ Orpheus 1 had nine voices in each of its languages. Two of them became Orpheus 2
 | Lithuanian | Morkus, Tomas, Pilypas, Benas, Jokūbas, Mykolas, Simonas |
 | Welsh | Marc, Tomos, Phylip, Bryn, Iago, Mihangel, Seimon |
 
-Orpheus 3.03 also had Hindi, with a voice called Raaj, as one of its languages; later versions removed it. No installer of 3.03 has surfaced (those of 3.05 and 3.06 are archived), and 3.06 keeps only its name in its table of languages, under the code `00091`. OpenOrpheus has Hindi under that code, with Raaj and a second voice, Priya.
+Orpheus 3.03 also had Hindi, with a voice called Raaj, as one of its languages; later versions removed it. 3.06 keeps only its name in its table of languages, under the code `00091`. OpenOrpheus has Hindi under that code, with Raaj and a second voice, Priya.
 
-This Hindi is our own work from scratch. It is not the one Meridian-One made for 3.03, and nothing in it comes from that version, which we have never had. We wrote its rules and made its voices from published research, starting from OpenOrpheus's US English, which also reads its English words (`docs/hindi.md`).
+This Hindi is our own work from scratch. It is not the one Meridian-One made for 3.03, and nothing in it comes from that version: a copy of 3.03 only surfaced after ours was finished. We wrote its rules and made its voices from published research, starting from OpenOrpheus's US English, which also reads its English words (`docs/hindi.md`).
 
 ## You need
 

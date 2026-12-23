@@ -1,6 +1,6 @@
 # Hindi
 
-Hindi (`00091`) is OpenOrpheus's own language. Meridian One had Hindi, with a voice called Raaj, as a language of Orpheus 3.03, and removed it in later versions; the engine's own list of language names still has it (`L00091`), but Orpheus 3.06 has no Hindi, and no installer of 3.03 has surfaced (those of 3.05 and 3.06 are archived). Nothing of it is reconstructed from an Orpheus release: what is here is built from published research, named below with what each source settles. Like Meridian One's, it is not built on UK English: it is on US English, whose rules read the words in Latin letters (the user's choice).
+Hindi (`00091`) is OpenOrpheus's own language. Meridian One had Hindi, with a voice called Raaj, as a language of Orpheus 3.03, and removed it in later versions; the engine's own list of language names still has it (`L00091`), but Orpheus 3.06 has no Hindi. An installer of 3.03 surfaced on 23 December 2026, after the Hindi here was finished. Nothing here is reconstructed from it or from any other Orpheus release: what is here is built from published research, named below with what each source settles. Like Meridian One's, it is not built on UK English: it is on US English, whose rules read the words in Latin letters (the user's choice).
 
 It has two formant voices, Raaj and Priya, and its rules and voices are written by one tool:
 
