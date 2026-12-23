@@ -151,8 +151,8 @@ add_custom_target(OpenOrpheusData ALL DEPENDS ${OO_DATA_STAMP})
 add_dependencies(OpenOrpheus OpenOrpheusData)
 # OpenOrpheus's configuration program, a port of the original's Oconfig.exe
 # (platform/windows/openoconfig): beside OpenOrpheus.dll, which it loads. Both
-# widths: the SAPI 5 installer carries the 32-bit one, the NVDA add-on the
-# 64-bit one, beside its engine.
+# widths, but the SAPI 5 installer and the NVDA add-on both carry the 32-bit
+# one, which every Windows runs.
 # Like the original, it carries the engine's code for the languages and the
 # voice lists (src/engine/voicedata.c, from oo_core), with a state of its own.
 add_executable(OpenOConfig WIN32 platform/windows/openoconfig/main.c platform/windows/openoconfig/pages.c
