@@ -1,32 +1,16 @@
 # Decompiled functions
 
-"Verified" means the full corpus matches `tests/reference.tsv` with the function patched
-into the original (`--hybrid`), and the original really calls it there. Call counts
-are for one US English sentence on Synthetic Dave. Since the pump is in C, the functions it calls
-run from C too, so their patched entries show few or no calls: they are verified through
-`oo_channel_tick`.
+"Verified" means the full corpus matches `tests/reference.tsv` with the function patched into the original (`--hybrid`), and the original really calls it there. Call counts are for one US English sentence on Synthetic Dave. Since the pump is in C, the functions it calls run from C too, so their patched entries show few or no calls: they are verified through `oo_channel_tick`.
 
-"Compared" means the corpus doesn't reach the function (or part of it), and `orig_compare`
-runs it side by side with the original's code on random inputs instead, with identical results
-(`docs/decompilation.md`). From the sound-effect source on, the counts are over the whole corpus
-(`hybrid_calls.tsv`, which also counts calls from C through the coverage marks).
+"Compared" means the corpus doesn't reach the function (or part of it), and `orig_compare` runs it side by side with the original's code on random inputs instead, with identical results (`docs/decompilation.md`). From the sound-effect source on, the counts are over the whole corpus (`hybrid_calls.tsv`, which also counts calls from C through the coverage marks).
 
 No original function is called from the C any more; `src/engine/pending.h` holds only the original's data.
 
-What is not decompiled, on purpose. Of A3s.dll's 1,189 functions, IDA matches 445 to the VC8 C
-runtime; of the other 744, six are thunks and 641 are decompiled (their addresses are in `src/`), and
-the four below the line are too. The rest:
+What is not decompiled, on purpose. Of A3s.dll's 1,189 functions, IDA matches 445 to the VC8 C runtime; of the other 744, six are thunks and 641 are decompiled (their addresses are in `src/`), and the four below the line are too. The rest:
 
-- 61 functions (13 KB) of the licensing, which OpenOrpheus does not model (it runs as the activated
-  original): the reader of the installer's record in the registry, `DNA.dll`'s loading and calls, the
-  evaluation's timers and its "Timed Out" and "Evaluation Expired" states, the licence's state hidden
-  in the registry and its hash (0x23428F90), and the checks for a debugger (SoftICE, `IsDebuggerPresent`).
-  Their place in the engine is a platform hook each, which only the hybrid fills.
-- 32 pieces of the runtime IDA did not match (its exception classes' destructors, pointer encoding,
-  `strtold`, its error messages), and the runtime's loader of `unicows.dll` (0x23405D60), the Unicode
-  layer for Windows 98.
-- Covered under other names: 0x23419100 and 0x23419160 (`one_with` in `src/text/classes.c`) and
-  0x23406A40 (the `swprintf` behind `oo_channel_flush`'s debug message, written inline).
+- 61 functions (13 KB) of the licensing, which OpenOrpheus does not model (it runs as the activated original): the reader of the installer's record in the registry, `DNA.dll`'s loading and calls, the evaluation's timers and its "Timed Out" and "Evaluation Expired" states, the licence's state hidden in the registry and its hash (0x23428F90), and the checks for a debugger (SoftICE, `IsDebuggerPresent`). Their place in the engine is a platform hook each, which only the hybrid fills.
+- 32 pieces of the runtime IDA did not match (its exception classes' destructors, pointer encoding, `strtold`, its error messages), and the runtime's loader of `unicows.dll` (0x23405D60), the Unicode layer for Windows 98.
+- Covered under other names: 0x23419100 and 0x23419160 (`one_with` in `src/text/classes.c`) and 0x23406A40 (the `swprintf` behind `oo_channel_flush`'s debug message, written inline).
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|------:|
@@ -167,11 +151,7 @@ the four below the line are too. The rest:
 | 0x23417940 | `oo_window_release`    | src/audio/fade.c   | verified | From the engine thread's exit: twice in every case, freeing on the second |
 | 0x23417970 | `oo_overlap_add`       | src/audio/fade.c   | verified | Mode 1 from C, and the formant voices from the original: every case |
 
-Closing a channel: the channel's destructor and every destructor it reaches. They only free
-memory, close handles and clear fields, so `orig_compare` checks them on random object trees with
-the original's `free` and system calls recorded instead of done (`docs/decompilation.md`): the
-same frees and calls in the same order, and the same memory left behind. "Every case" counts the
-coverage marks, from C and from the original.
+Closing a channel: the channel's destructor and every destructor it reaches. They only free memory, close handles and clear fields, so `orig_compare` checks them on random object trees with the original's `free` and system calls recorded instead of done (`docs/decompilation.md`): the same frees and calls in the same order, and the same memory left behind. "Every case" counts the coverage marks, from C and from the original.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -204,10 +184,7 @@ coverage marks, from C and from the original.
 | 0x23415C00 | `oo_interp_free`       | src/audio/resample.c | verified | Also when the resampler is set up |
 | 0x234157B0 | `oo_decim_destroy`     | src/audio/resample.c | verified | |
 
-Opening a channel: the constructors and set-up. `orig_compare` runs them with the original's
-`operator new`, `malloc`, `realloc` and `free` replaced by a recording allocator that hands both sides
-the same blocks in the same order, and compares everything built, pointers included
-(`docs/decompilation.md`).
+Opening a channel: the constructors and set-up. `orig_compare` runs them with the original's `operator new`, `malloc`, `realloc` and `free` replaced by a recording allocator that hands both sides the same blocks in the same order, and compares everything built, pointers included (`docs/decompilation.md`).
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -269,23 +246,7 @@ the same blocks in the same order, and compares everything built, pointers inclu
 | 0x23421AB0 | `oo_sym_boundary`      | src/text/symbols.c | verified | The 0xE7FF symbol that starts an array; also from the synthesiser (`0x23412E00`) and the text stages: 21110 times |
 | 0x23421AE0 | `oo_sym_blank`         | src/text/symbols.c | verified | A space with a template's flags: 10536 times |
 
-Choosing and loading a voice: the voice list's lookup, the three file caches, and reading voice
-files and language files. Every case loads its voice; the original's start-up also reads the
-header of every voice of every language through them. `orig_compare` runs the parsers on
-synthetic files, broken in the ways they check, and the lookup with the original's voice list,
-caches and folders, a file system in memory and the recording allocator (`docs/decompilation.md`).
-Making the voice list at start-up is decompiled too: the scan of the language folders' voice files,
-the merge of the users' list with the voices found, and the list's own functions. `orig_compare` runs
-the functions on random lists (`vlist`), and the scan, the build and the end (`vbuild`) over the voice
-files in memory, building twice so that the second build reads what the first wrote, with the
-languages or the voice changed between them. The list of installed
-languages the engine thread makes before it is decompiled, with the C runtime's `qsort` and
-`wcstoul` it uses (`src/common/crt.c`, ported from the original's own code, so that equal elements
-end up in the original's order and folder names read as they do there). `orig_compare` (`languages`)
-runs it on a languages' folder in memory: folders whose names read oddly (spaces, signs, letters,
-other scripts' digits, too long), headers broken in the ways the check looks for, reads that fail,
-descriptions without a terminator. The runtime's functions are compared directly (`crt`), with
-comparisons that tie and every kind of character `wcstoul` knows.
+Choosing and loading a voice: the voice list's lookup, the three file caches, and reading voice files and language files. Every case loads its voice; the original's start-up also reads the header of every voice of every language through them. `orig_compare` runs the parsers on synthetic files, broken in the ways they check, and the lookup with the original's voice list, caches and folders, a file system in memory and the recording allocator (`docs/decompilation.md`). Making the voice list at start-up is decompiled too: the scan of the language folders' voice files, the merge of the users' list with the voices found, and the list's own functions. `orig_compare` runs the functions on random lists (`vlist`), and the scan, the build and the end (`vbuild`) over the voice files in memory, building twice so that the second build reads what the first wrote, with the languages or the voice changed between them. The list of installed languages the engine thread makes before it is decompiled, with the C runtime's `qsort` and `wcstoul` it uses (`src/common/crt.c`, ported from the original's own code, so that equal elements end up in the original's order and folder names read as they do there). `orig_compare` (`languages`) runs it on a languages' folder in memory: folders whose names read oddly (spaces, signs, letters, other scripts' digits, too long), headers broken in the ways the check looks for, reads that fail, descriptions without a terminator. The runtime's functions are compared directly (`crt`), with comparisons that tie and every kind of character `wcstoul` knows.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -343,16 +304,7 @@ comparisons that tie and every kind of character `wcstoul` knows.
 | 0x23425550 | `oo_file_header_check` | src/engine/voicefile.c | verified | Also from the original (`0x234269C0`): 15444 times |
 | 0x23423020 | `char_table_read` (static) | src/engine/voicefile.c | verified | Its test for a first word of 0xFFFF never holds |
 
-The engine's settings at start-up: the folders it keeps its settings and the users' lexicons in,
-and the settings record (the output sample rate, the sound effects' volume, the audio device),
-from its defaults, the settings store and the devices the original's audio libraries list. Every
-case runs them twice, on the real registry and the real `OrpABF.dll` and `OrpDSF.dll`.
-`orig_compare` (`settings`) runs them with a fake registry, libraries, device lists, folders and
-message boxes, so that each value can be missing, too big for its room, out of range or refused.
-Their Windows calls go through `src/platform.h`: the settings store, the engine's and the user's
-folders, the audio drivers, the system's version and the messages. The hybrid keeps the original's
-registry key and folders; OpenOrpheus's own platform will have its own, distinct from those of a
-commercial Orpheus installed beside it.
+The engine's settings at start-up: the folders it keeps its settings and the users' lexicons in, and the settings record (the output sample rate, the sound effects' volume, the audio device), from its defaults, the settings store and the devices the original's audio libraries list. Every case runs them twice, on the real registry and the real `OrpABF.dll` and `OrpDSF.dll`. `orig_compare` (`settings`) runs them with a fake registry, libraries, device lists, folders and message boxes, so that each value can be missing, too big for its room, out of range or refused. Their Windows calls go through `src/platform.h`: the settings store, the engine's and the user's folders, the audio drivers, the system's version and the messages. The hybrid keeps the original's registry key and folders; OpenOrpheus's own platform will have its own, distinct from those of a commercial Orpheus installed beside it.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -364,18 +316,7 @@ commercial Orpheus installed beside it.
 | 0x23417090, 0x23417040 | `device_find`, `default_devices` (static) | src/engine/settings.c | verified | |
 | 0x23424970, 0x234248A0, 0x234248C0, 0x234248F0 | (platform) | hybrid/hybrid.c | original | The module's folder, `GetVersionExW`, loading and freeing a library: Windows calls, behind `oo_plat_engine_folder`, `oo_plat_os_platform` and `oo_plat_audio_driver_*`. The hybrid calls the original's |
 
-The engine's start and its thread. The start launches the thread, waits for it to read its settings,
-then makes the voice list. The thread reads the settings and the installed languages, then waits on
-its two events and its messages, ticking the open channels every 25 milliseconds (5 while one is
-talking), resetting a channel `TTSMute` silenced and letting go of one `TTSClose` closes. Its windows,
-events and message queue are the platform's (`src/platform.h`), and so is the original's licence,
-checked when the thread starts and watched from then on, through hooks only the hybrid fills: the
-licensing system is not modelled, and OpenOrpheus runs as the activated original does (its state 3).
-Every case runs the start, the thread and the tick in C. `orig_compare` (`engine`) runs the original's
-thread on the test thread beside the C's, with every Windows call and everything it calls faked on
-both sides: scripted waits and messages, events that cannot be made, a debugger seen, a failed wait.
-It runs the start with threads that never get ready, licences that refuse it, and no languages or
-voices; the tick over random channel tables; and the reset with its callees faked.
+The engine's start and its thread. The start launches the thread, waits for it to read its settings, then makes the voice list. The thread reads the settings and the installed languages, then waits on its two events and its messages, ticking the open channels every 25 milliseconds (5 while one is talking), resetting a channel `TTSMute` silenced and letting go of one `TTSClose` closes. Its windows, events and message queue are the platform's (`src/platform.h`), and so is the original's licence, checked when the thread starts and watched from then on, through hooks only the hybrid fills: the licensing system is not modelled, and OpenOrpheus runs as the activated original does (its state 3). Every case runs the start, the thread and the tick in C. `orig_compare` (`engine`) runs the original's thread on the test thread beside the C's, with every Windows call and everything it calls faked on both sides: scripted waits and messages, events that cannot be made, a debugger seen, a failed wait. It runs the start with threads that never get ready, licences that refuse it, and no languages or voices; the tick over random channel tables; and the reset with its callees faked.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -386,17 +327,7 @@ voices; the tick over random channel tables; and the reset with its callees fake
 | 0x234016F0 | `oo_channel_reset`     | src/engine/lifecycle.c | verified | After `TTSMute`, from the thread: 897 times. **Fixed** (the user's decision): it also ends the synthesiser's utterance (state 2). The original leaves the state as it was, so a channel muted while it is still synthesising goes on reporting talking until its next utterance ends (shown with the original's own device and through the hybrid). The state is read only while blocks are made, and each utterance's start sets it first, so no sample changes. `engine` (part 3) gives the original's side the same state |
 | 0x23406470, 0x23422560 | (platform) | hybrid/hybrid.c | original | The window class's registration, and the original's licence's check of whether to watch (always 0) |
 
-Synthesis from analysis: block modes 5 and 6, and the hand-over to a sound effect, mode 7. The
-natural voices' units are not played: each unit's analysis (its 15 formant parameters, blended as
-for mode 1) drives the formant synthesiser one pitch period at a time. The parameters, the position
-and the level go through the synthesiser's histories, rings of three, so a block is made from what
-was chosen three blocks before. The original never finished this path. Only a voice list can ask
-for it, by giving a voice the method 1, so the corpus's `analysis` group starts each case from a
-settings folder of its own whose users' list does that for Lucy and Brad (`tools/vcn.py`). Lucy
-speaks three of its four texts; Brad stalls with no audio, and so does Lucy's question, as in the
-original. `orig_compare` (`analysis`) runs both functions with what they call faked on both sides
-and the real histories: missing or empty histories, a pitch of 0 or below it, the voice's filter,
-gains that clip.
+Synthesis from analysis: block modes 5 and 6, and the hand-over to a sound effect, mode 7. The natural voices' units are not played: each unit's analysis (its 15 formant parameters, blended as for mode 1) drives the formant synthesiser one pitch period at a time. The parameters, the position and the level go through the synthesiser's histories, rings of three, so a block is made from what was chosen three blocks before. The original never finished this path. Only a voice list can ask for it, by giving a voice the method 1, so the corpus's `analysis` group starts each case from a settings folder of its own whose users' list does that for Lucy and Brad (`tools/vcn.py`). Lucy speaks three of its four texts; Brad stalls with no audio, and so does Lucy's question, as in the original. `orig_compare` (`analysis`) runs both functions with what they call faked on both sides and the real histories: missing or empty histories, a pitch of 0 or below it, the voice's filter, gains that clip.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -427,9 +358,7 @@ gains that clip.
 | 0x2340F990 | `oo_history_push_params` | src/synth/synth.c | verified | 15556 times |
 | 0x2340F3F0, 0x2340F4A0, 0x2340F430 | `history_read_int`, `history_read_params`, `history_write_params` (static) | src/synth/synth.c | verified | Each read in a block of its own, freed at once, as the original does |
 
-The text half: the list's queue operations, which the unit queue and the text objects use, and the
-rule interpreter's helpers. `orig_compare` runs random sequences of queue operations on lists it
-builds (with the recording allocator), and the helpers on random input.
+The text half: the list's queue operations, which the unit queue and the text objects use, and the rule interpreter's helpers. `orig_compare` runs random sequences of queue operations on lists it builds (with the recording allocator), and the helpers on random input.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -449,11 +378,7 @@ builds (with the recording allocator), and the helpers on random input.
 | 0x23421AA0 | `oo_wcs_after`         | src/text/rules.c   | verified | |
 | 0x23424580 | `oo_voice_list_find_key` | src/engine/voicedata.c | verified | The voice list's entry by its first word, from the input's scan (`0x23419A60`) |
 
-The text classes' virtual methods, which the rule interpreter calls through the method tables, and
-the class tests behind them. Each class test looks at the symbol under a cursor and moves the
-cursor past what it accepts. `orig_compare` builds text objects of every class (symbols between
-boundaries, a rule table whose first index gives classes, character tables, parameters) and calls
-the original through the object's own table.
+The text classes' virtual methods, which the rule interpreter calls through the method tables, and the class tests behind them. Each class test looks at the symbol under a cursor and moves the cursor past what it accepts. `orig_compare` builds text objects of every class (symbols between boundaries, a rule table whose first index gives classes, character tables, parameters) and calls the original through the object's own table.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -479,12 +404,7 @@ the original through the object's own table.
 | 0x23419660 | `oo_sym_from_char`     | src/text/classes.c | verified | Also from the interpreter (`0x23419A60`, `0x2341A570`) |
 | 0x23419290 | `oo_char_search`       | src/text/classes.c | verified | Also from the synthesiser (`0x23414390`) and `0x234193B0`: 1.5 million times |
 
-The rule interpreter, the stages it runs and the queue's pump (`docs/formats.md` has the rules'
-format). Once a tick the pump takes the input's next clause through the 13 stages, each running
-one of the language's rule tables (or the voice's) into the next, and hands the last stage's
-phonemes to the unit queue. `orig_compare` builds rule tables with all three indexes (random
-rules with contexts and class codes), text objects of the classes each stage takes, parameters
-and queued parameter changes, and for the input's scan the voice list and its files.
+The rule interpreter, the stages it runs and the queue's pump (`docs/formats.md` has the rules' format). Once a tick the pump takes the input's next clause through the 13 stages, each running one of the language's rule tables (or the voice's) into the next, and hands the last stage's phonemes to the unit queue. `orig_compare` builds rule tables with all three indexes (random rules with contexts and class codes), text objects of the classes each stage takes, parameters and queued parameter changes, and for the input's scan the voice list and its files.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -508,12 +428,7 @@ and queued parameter changes, and for the input's scan the voice list and its fi
 | 0x2341A260 | `oo_rules_stress_from` | src/text/rules.c   | verified | 834 times |
 | 0x23418D40 | `oo_rules_stress`      | src/text/rules.c   | verified | PROSODY's marks onto the phonemes: 834 times from the pipeline (10940 marks). From `TTSPTS`, `TTSGetUnits` and `TTSGetPros` only compared |
 
-The text API (`docs/api.md`): the first exports in C, the text input under them, and the queue's
-helpers for them. The harness calls `TTSSpeak` and `TTSTTP` for every case, so the corpus runs them
-whole. `orig_compare` builds a channel of test objects in the original's channel table (its input,
-both queues sharing a random language, a synthesiser's queue of changes, `TTSTTP`'s buffers),
-fakes the lock, the clock and the engine thread's wake-up, and calls the exports themselves;
-another test calls the helpers on their own, with the voice list for the voice changes in text.
+The text API (`docs/api.md`): the first exports in C, the text input under them, and the queue's helpers for them. The harness calls `TTSSpeak` and `TTSTTP` for every case, so the corpus runs them whole. `orig_compare` builds a channel of test objects in the original's channel table (its input, both queues sharing a random language, a synthesiser's queue of changes, `TTSTTP`'s buffers), fakes the lock, the clock and the engine thread's wake-up, and calls the exports themselves; another test calls the helpers on their own, with the voice list for the voice changes in text.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -540,12 +455,7 @@ another test calls the helpers on their own, with the voice list for the voice c
 | 0x234230B0 | `oo_language_index`    | src/engine/voicedata.c | verified | 291 times, also from `TTSGetVoices` |
 | 0x23412BE0 | `oo_synth_queue_changes` | src/synth/synth.c | verified | Also from `TTSPTS`, `TTSGetUnits` and `TTSGetPros` |
 
-The other channel exports (`docs/api.md`, "Other channel functions") and the channel's small
-methods under them. The harness calls `TTSReadStatus`, `TTSGetParams`, `TTSDescParams`,
-`TTSGetVoices` and `TTSGetWaveFormat`, and `TTSMute` runs under `TTSSpeak` and the original's
-`TTSClose`; the rest are compared on the test channel, with `TTSMute`'s waits answered by a fake
-engine thread. Their debugger checks are the original's (`oo_plat_debugger_seen`,
-`oo_plat_refuse_debugger`).
+The other channel exports (`docs/api.md`, "Other channel functions") and the channel's small methods under them. The harness calls `TTSReadStatus`, `TTSGetParams`, `TTSDescParams`, `TTSGetVoices` and `TTSGetWaveFormat`, and `TTSMute` runs under `TTSSpeak` and the original's `TTSClose`; the rest are compared on the test channel, with `TTSMute`'s waits answered by a fake engine thread. Their debugger checks are the original's (`oo_plat_debugger_seen`, `oo_plat_refuse_debugger`).
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -589,11 +499,7 @@ engine thread. Their debugger checks are the original's (`oo_plat_debugger_seen`
 | 0x23403D40 | `oo_tts_get_units`     | src/engine/api.c   | verified | Every case (the harness's `--ttp`, after the capture): its records up to the closing boundary, without the heap pointer at +0x7C. `orig_compare` adds its refusals. Its out-of-memory path (5) is reached by neither Its utterances (`run_utterance`, which `TTSGetPros` shares) call `oo_compact_new_utterance` after the levels, as the pump does (OpenOrpheus's own). |
 | 0x234054F0 | `oo_tts_get_pros`      | src/engine/api.c   | verified | Every case, the same way: each phoneme's duration and pitch. **A fix:** it stops at the last phoneme, where the original runs on into symbols nothing set and past its arrays, and can crash (55 cases go that far). Every value is written before then, so none changes. Its out-of-memory path (5) is reached by neither the corpus nor `orig_compare` |
 
-The SDK's single-channel wrappers, `TTS_xxx` (`docs/api.md`). Nothing in the corpus calls them (the
-harness uses the `TTS` functions), so all are compared only, on the test channel as channel 0. The
-engine's start and the configuration program's helpers are faked as in the test of `TTSVersion` and
-the others; `TTS_Open` is compared with `TTSOpen`, and `TTS_PTS`, `TTS_GetUnits` and `TTS_GetPros`
-with `TTSPTS`'s refusals.
+The SDK's single-channel wrappers, `TTS_xxx` (`docs/api.md`). Nothing in the corpus calls them (the harness uses the `TTS` functions), so all are compared only, on the test channel as channel 0. The engine's start and the configuration program's helpers are faked as in the test of `TTSVersion` and the others; `TTS_Open` is compared with `TTSOpen`, and `TTS_PTS`, `TTS_GetUnits` and `TTS_GetPros` with `TTSPTS`'s refusals.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -602,12 +508,7 @@ with `TTSPTS`'s refusals.
 | 0x234080E0 | `oo_sdk_audio_callback` | src/engine/api.c  | compared | The channel's callback `TTS_SetAudioMethod` installs; 16 without the SDK's |
 | 0x23408110 | `oo_sdk_set_audio_method` | src/engine/api.c | compared | |
 
-An utterance's preparation: what the synthesiser does as an utterance starts, before its blocks
-are made (from the pump, and from `TTSGetUnits` and `TTSGetPros` on the caller's thread). Every case
-runs it on the engine thread at 64 bits, and the low-level exports run it on the harness's thread
-at 53. `orig_compare` adds unit queues that reach the symbol limits and a boundary in the queue,
-which no case has. The step from unit to unit after each block (`oo_synth_step`) is listed here too,
-with the formant voices' tracks it plans.
+An utterance's preparation: what the synthesiser does as an utterance starts, before its blocks are made (from the pump, and from `TTSGetUnits` and `TTSGetPros` on the caller's thread). Every case runs it on the engine thread at 64 bits, and the low-level exports run it on the harness's thread at 53. `orig_compare` adds unit queues that reach the symbol limits and a boundary in the queue, which no case has. The step from unit to unit after each block (`oo_synth_step`) is listed here too, with the formant voices' tracks it plans.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -662,12 +563,7 @@ with the formant voices' tracks it plans.
 | 0x23412F80 | `end_positions` (static) | src/synth/utterance.c | verified | |
 | 0x2340D820 | `copy_words` (static)  | src/synth/utterance.c | verified | `__cdecl`, not the `__usercall` Hex-Rays shows |
 
-Unit selection for the natural voices (`0x2340E110`, `oo_synth_select_units` below) keeps its candidate
-paths in a tree: one object for the whole engine at `0x2347FA80` (`oo_global_tree`), so two
-channels must not prepare utterances at once. Its nodes and the links listing a node's children
-are in growable arrays with rings of free indices. The corpus never needs more than 1000 of
-either, so growing is only compared, by `orig_compare` (`tree`), which also keeps its random trees
-the way the engine does: never a node whose parent has been freed (the original crashes on one).
+Unit selection for the natural voices (`0x2340E110`, `oo_synth_select_units` below) keeps its candidate paths in a tree: one object for the whole engine at `0x2347FA80` (`oo_global_tree`), so two channels must not prepare utterances at once. Its nodes and the links listing a node's children are in growable arrays with rings of free indices. The corpus never needs more than 1000 of either, so growing is only compared, by `orig_compare` (`tree`), which also keeps its random trees the way the engine does: never a node whose parent has been freed (the original crashes on one).
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
@@ -683,17 +579,7 @@ the way the engine does: never a node whose parent has been freed (the original 
 | 0x23420460 | `node_reset` (static)  | src/synth/select.c | verified | |
 | 0x234204F0, 0x23420580 | `links_grow`, `nodes_grow` (static) | src/synth/select.c | compared | Never more than 1000 in the corpus |
 
-The search itself (`src/synth/select.c`), on that tree, and the unit selection that runs it as an
-utterance starts: from position 2 to the boundary, each position's rule (`oo_lunt_find`) names an
-`LCND` entry and the search takes a step, or one without a rule; every 10 steps, and after a position
-of kind 1, 2 or 10 from the third, it keeps the 10 cheapest ends; the cheapest path's segments go
-into the positions from position 1.
-Its constants around the blank segment are one block of the original's `.data`, 0x23451DF4 to
-0x23451E8F (`src/engine/pending.h`): a candidate whose first or last segment has no units (a space,
-about one in twenty) steps off the blank segment onto the 56 bytes before or after it, in the
-corpus 1.4 million times each way, and the C does the same. `orig_compare` (`search`) runs whole
-searches on random voices shaped like the shipped ones and reaches the two branches the corpus
-does not: a path's cost overflowing, and a candidate going past the last position.
+The search itself (`src/synth/select.c`), on that tree, and the unit selection that runs it as an utterance starts: from position 2 to the boundary, each position's rule (`oo_lunt_find`) names an `LCND` entry and the search takes a step, or one without a rule; every 10 steps, and after a position of kind 1, 2 or 10 from the third, it keeps the 10 cheapest ends; the cheapest path's segments go into the positions from position 1. Its constants around the blank segment are one block of the original's `.data`, 0x23451DF4 to 0x23451E8F (`src/engine/pending.h`): a candidate whose first or last segment has no units (a space, about one in twenty) steps off the blank segment onto the 56 bytes before or after it, in the corpus 1.4 million times each way, and the C does the same. `orig_compare` (`search`) runs whole searches on random voices shaped like the shipped ones and reaches the two branches the corpus does not: a path's cost overflowing, and a candidate going past the last position.
 
 | Address    | C function             | File               | Status   | Calls |
 |------------|------------------------|--------------------|----------|-------|
