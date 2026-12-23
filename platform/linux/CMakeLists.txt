@@ -17,7 +17,7 @@ add_library(openorpheus SHARED exports.c)
 target_include_directories(openorpheus PRIVATE ${CMAKE_SOURCE_DIR}/include)
 target_link_libraries(openorpheus PRIVATE ${OO_LINUX_ENGINE} oo_build_settings)
 target_link_options(openorpheus PRIVATE -Wl,-z,nodelete -Wl,--no-undefined)
-set_target_properties(openorpheus PROPERTIES VERSION 1.0 SOVERSION 1 LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
+set_target_properties(openorpheus PROPERTIES VERSION 1.1 SOVERSION 1 LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 
 # The module, one file: the server finds it by its name, sd_openorpheus.
 add_executable(sd_openorpheus speechd/module.c speechd/voices.c speechd/text.c speechd/speaker.c)

@@ -5,7 +5,7 @@
 
 #include "engine/data.h"
 
-const uint16_t oo_openorpheus_version[5] = {'1', '.', '0', '0', 0};
+const uint16_t oo_openorpheus_version[4] = {'1', '.', '1', 0};
 
 /* "xOpenOrpheus Configuration", "xOpenOrpheus Error", "xOpenOrpheus Warning" */
 static const uint16_t k_config[] = {'x', 'O', 'p', 'e', 'n', 'O', 'r', 'p', 'h', 'e', 'u', 's', ' ', 'C', 'o', 'n',

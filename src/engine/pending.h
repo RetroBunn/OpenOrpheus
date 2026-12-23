@@ -110,7 +110,7 @@ struct oo_install_desc *oo_global_install_desc(void);
 const struct oo_product *oo_global_default_product(void);
 
 /* The engine's version as TTSVersion gives it: the original's 3.06 (in its
- * code), OpenOrpheus's own 1.00 in the standalone engine. */
+ * code), OpenOrpheus's own 1.1 in the standalone engine. */
 void oo_global_version(uint16_t *major, uint16_t *minor);
 void *oo_global_engine_lock(void);
 

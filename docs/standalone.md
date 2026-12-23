@@ -1,6 +1,6 @@
 # The standalone engine: OpenOrpheus.dll
 
-`OpenOrpheus.dll` is the engine on its own: the original's API (the 31 `TTSxxx` functions and the SDK's 30 `TTS_xxx` wrappers, `__stdcall`, with the original's names and ordinals), built from the decompiled C, needing neither `A3s.dll` nor `DNA.dll`. It has no licence and no copy protection: its install description says what an activated copy's does. It produces the original's audio, sample for sample. It is OpenOrpheus 1.00: `TTSVersion` gives 1.00 (the original gives 3.06), and so do its version resource and its install description's product version; the hybrid, which is compared with the original, keeps 3.06.
+`OpenOrpheus.dll` is the engine on its own: the original's API (the 31 `TTSxxx` functions and the SDK's 30 `TTS_xxx` wrappers, `__stdcall`, with the original's names and ordinals), built from the decompiled C, needing neither `A3s.dll` nor `DNA.dll`. It has no licence and no copy protection: its install description says what an activated copy's does. It produces the original's audio, sample for sample. It is OpenOrpheus 1.1: `TTSVersion` gives 1 and 10 (the original's 3.06 is 3 and 6), and its version resource and its install description's product version say 1.1; the hybrid, which is compared with the original, keeps 3.06.
 
 ## What it is made of
 

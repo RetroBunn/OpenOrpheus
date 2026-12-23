@@ -8,7 +8,7 @@ module and the library for each kind of computer, against the C library of 2018
 (glibc 2.28), so that they run on any distribution since then. The archive
 holds them with the voices, install.sh and a README (docs/linux.md).
 
-The version is the engine's, OpenOrpheus 1.00. Nothing is installed.
+The version is the engine's, OpenOrpheus 1.1. Nothing is installed.
 """
 import concurrent.futures as cf
 import gzip

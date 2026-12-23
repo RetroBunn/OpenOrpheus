@@ -14,13 +14,15 @@
 extern "C" {
 #endif
 
-/* Its version, 1.00, as TTSVersion gives it, and its build. */
+/* Its version, 1.1, as TTSVersion gives it, and its build. The minor part has
+ * two digits, as the original's has (3.06 is 3 and 6), so 1.1 is 1 and 10. */
 #define OO_OPENORPHEUS_MAJOR 1
-#define OO_OPENORPHEUS_MINOR 0
+#define OO_OPENORPHEUS_MINOR 10
 #define OO_OPENORPHEUS_BUILD 1
 
-/* The version as the product's details write it: "1.00". */
-extern const uint16_t oo_openorpheus_version[5];
+/* The version as a text, and as the product's details write it. */
+#define OO_OPENORPHEUS_VERSION "1.1"
+extern const uint16_t oo_openorpheus_version[4];
 
 /* The prompts (src/engine/data.c's oo_data_prompts: the 160 prompts, then
  * the 160 languages' names), with OpenOrpheus's texts in place of those of

@@ -291,8 +291,8 @@ static int init(void)
         sd_send("399-%s\n399 ERR CANT INIT MODULE\n", failed);
         return -1;
     }
-    sd_send("299-OpenOrpheus %d.%02d: %d voices in %d languages\n299 OK LOADED SUCCESSFULLY\n", OO_OPENORPHEUS_MAJOR,
-            OO_OPENORPHEUS_MINOR, sd_voices_count(), sd_voices_languages());
+    sd_send("299-OpenOrpheus " OO_OPENORPHEUS_VERSION ": %d voices in %d languages\n299 OK LOADED SUCCESSFULLY\n",
+            sd_voices_count(), sd_voices_languages());
     return 0;
 }
 

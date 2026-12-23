@@ -572,7 +572,7 @@ INT_PTR CALLBACK ox_about_box(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
     (void)lp;
     if (msg == WM_INITDIALOG) {
         ox_set_texts(dlg, texts, 4);
-        wsprintfW(text, L"%s %d.%02d", ox_text(X_ABOUT_VERSION), OO_OPENORPHEUS_MAJOR, OO_OPENORPHEUS_MINOR);
+        wsprintfW(text, L"%s %s", ox_text(X_ABOUT_VERSION), L"" OO_OPENORPHEUS_VERSION);
         SetDlgItemTextW(dlg, 1034, text);
         SetDlgItemTextW(dlg, 1035, L"Part of OpenOrpheus; not affiliated with Meridian One or Dolphin");
         ShowWindow(GetDlgItem(dlg, 1036), SW_HIDE);

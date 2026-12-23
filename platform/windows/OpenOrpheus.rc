@@ -2,8 +2,8 @@
 #include <winver.h>
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION 1,1,0,0
+ PRODUCTVERSION 1,1,0,0
  FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
  FILEFLAGS 0x0L
  FILEOS VOS_NT_WINDOWS32
@@ -16,11 +16,11 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "RetroBunn"
             VALUE "FileDescription", "OpenOrpheus speech synthesizer"
-            VALUE "FileVersion", "1.00"
+            VALUE "FileVersion", "1.1"
             VALUE "InternalName", "OpenOrpheus"
             VALUE "OriginalFilename", "OpenOrpheus.dll"
             VALUE "ProductName", "OpenOrpheus"
-            VALUE "ProductVersion", "1.00"
+            VALUE "ProductVersion", "1.1"
         END
     END
     BLOCK "VarFileInfo"
