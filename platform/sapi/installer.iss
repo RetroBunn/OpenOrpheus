@@ -92,8 +92,8 @@
 [Setup]
 AppId={{4B17A0DD-2031-47DB-A344-C9DC902FE075}
 AppName=OpenOrpheus
-AppVersion=1.00
-AppVerName=OpenOrpheus 1.00
+AppVersion=1.1
+AppVerName=OpenOrpheus 1.1
 AppPublisher=RetroBunn
 DefaultDirName={autopf}\OpenOrpheus
 DisableProgramGroupPage=yes
@@ -106,7 +106,7 @@ Compression=lzma2/max
 SolidCompression=yes
 UninstallDisplayName=OpenOrpheus (SAPI 5 voices)
 UninstallDisplayIcon={app}\OpenOConfig.exe
-VersionInfoVersion=1.0.0.0
+VersionInfoVersion=1.1.0.0
 VersionInfoCompany=RetroBunn
 VersionInfoDescription=OpenOrpheus SAPI 5 voices setup
 ; the files are the same whichever languages are chosen
