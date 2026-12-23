@@ -3,6 +3,8 @@
  * test checks it against the original's memory. Do not edit by hand. */
 #include "engine/data.h"
 
+#include <stddef.h>
+
 /* A3s.dll 0x23451338: the formant tracks' default unit record */
 const oo_track_rec oo_data_track_defaults = {
     100,

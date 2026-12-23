@@ -206,9 +206,9 @@ def prepare_settings(args, methods):
     r = subprocess.run([args.harness, '--dll', args.dll, '--voice-uid', f"{first:#010x}", '--text', 'a',
                         '--out', os.path.join(folder, '_.wav'), '--settings-dir', folder],
                        capture_output=True, text=True, timeout=args.timeout)
-    # the original keeps its lists under Orpheus, OpenOrpheus.dll under OpenOrpheus
+    # the original keeps its lists under Orpheus, OpenOrpheus.dll under OpenOrpheus, Linux's library under openorpheus
     lists = next((p for p in (os.path.join(folder, name, 'PlusSettings', 'UserVoices.vcn')
-                              for name in ('Orpheus', 'OpenOrpheus')) if os.path.exists(p)),
+                              for name in ('Orpheus', 'OpenOrpheus', 'openorpheus')) if os.path.exists(p)),
                  os.path.join(folder, 'Orpheus', 'PlusSettings', 'UserVoices.vcn'))
     if r.returncode not in (0, 8) or not os.path.exists(lists):
         raise SystemExit(f"cannot prepare the settings for {settings_key(methods)}: {r.stderr.strip()}")

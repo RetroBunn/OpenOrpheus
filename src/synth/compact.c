@@ -18,6 +18,7 @@
  */
 #include "synth/compact.h"
 
+#include <stddef.h>
 #include <string.h>
 
 #include "common/coverage.h"

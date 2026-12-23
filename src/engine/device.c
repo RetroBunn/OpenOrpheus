@@ -4,6 +4,8 @@
  * mixer the original keeps for a channel that never comes. */
 #include "engine/device.h"
 
+#include <stddef.h>
+
 #include "common/coverage.h"
 #include "engine/channel.h"
 #include "engine/pending.h"

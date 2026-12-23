@@ -1,26 +1,30 @@
 cmake_minimum_required(VERSION 3.20)
 project(OpenOrpheus LANGUAGES C CXX)
 
-# This project is the Windows build and test rig. Built 32-bit (cmake --preset
+# On Windows this is the build and the test rig. Built 32-bit (cmake --preset
 # x86) it makes everything: the harness and oo_hybrid.dll load the original
 # 32-bit A3s.dll to compare against. Built 64-bit (cmake --preset x64) it makes
 # the native 64-bit engine, OpenOrpheus.dll, for 64-bit programs, with the
-# tools that need no original. The engine sources in src/ are portable C and
-# do not depend on either (their floating point goes through the software x87
-# model in src/fp).
-if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+# tools that need no original. On Linux (cmake --preset linux) it makes the
+# same engine as libopenorpheus.so and as Speech Dispatcher's output module
+# (platform/linux, docs/linux.md). The engine sources in src/ are portable C
+# and do not depend on either (their floating point goes through the software
+# x87 model in src/fp).
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    set(OO_LINUX ON)
+elseif(NOT MSVC)
+    message(FATAL_ERROR "On Windows, OpenOrpheus's build needs MSVC (or clang-cl); elsewhere there is one for Linux.")
+endif()
+if(MSVC AND CMAKE_SIZEOF_VOID_P EQUAL 4)
     set(OO_X86 ON)
 else()
     set(OO_X86 OFF)
-    # Link-time optimisation for the 64-bit engine's release build: the formant
+    # Link-time optimisation for the engine's release build: the formant
     # voices spend nearly all their time in the x87 model's operations, which
     # only the linker can inline into the filters of other files. It changes
-    # no sample (the model is integer arithmetic). Not for the 32-bit build,
-    # whose hybrid patches decompiled functions into the original.
+    # no sample (the model is integer arithmetic). Not for the 32-bit build on
+    # Windows, whose hybrid patches decompiled functions into the original.
     set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
-endif()
-if(NOT MSVC)
-    message(FATAL_ERROR "OpenOrpheus needs MSVC (or clang-cl): other compilers do not match MSVC's x87 behaviour.")
 endif()
 
 set(CMAKE_CXX_STANDARD 17)
@@ -33,6 +37,12 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 # Shared settings for every target. Link this to every target.
 add_library(oo_build_settings INTERFACE)
+if(OO_LINUX)
+    # everything is in one library or program: only its API is seen outside
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+    target_compile_options(oo_build_settings INTERFACE -Wall -Wextra -fvisibility=hidden)
+    target_compile_definitions(oo_build_settings INTERFACE _FILE_OFFSET_BITS=64) # large disks, in 32 bits
+else()
 target_compile_options(oo_build_settings INTERFACE
     $<$<BOOL:${OO_X86}>:/arch:IA32>  # x87 floating point, as in the original
     /fp:precise     # VC8 default
@@ -43,6 +53,7 @@ target_compile_definitions(oo_build_settings INTERFACE
     UNICODE _UNICODE
     _CRT_SECURE_NO_WARNINGS
 )
+endif()
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -114,7 +125,9 @@ target_include_directories(oo_core PUBLIC src)
 target_link_libraries(oo_core PRIVATE oo_build_settings)
 
 # Host services for builds without an audio device (src/platform.h).
+if(NOT OO_LINUX)
 add_library(oo_platform_null STATIC platform/null.c)
+endif()
 
 # A standalone engine's state (src/engine/globals.c): the accessors of
 # src/engine/pending.h over C storage. Only OpenOrpheus.dll links it; the
@@ -122,6 +135,17 @@ add_library(oo_platform_null STATIC platform/null.c)
 add_library(oo_standalone_state STATIC src/engine/globals.c src/engine/openorpheus.c)
 target_include_directories(oo_standalone_state PUBLIC src)
 target_link_libraries(oo_standalone_state PUBLIC oo_core PRIVATE oo_build_settings)
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+file(GLOB_RECURSE OO_DATA_FILES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/data/* ${CMAKE_SOURCE_DIR}/languages/*)
+list(APPEND OO_DATA_FILES ${CMAKE_SOURCE_DIR}/tools/langsrc.py ${CMAKE_SOURCE_DIR}/tools/v1voices.py
+     ${CMAKE_SOURCE_DIR}/tools/v2voices.py ${CMAKE_SOURCE_DIR}/tools/vcx.py)
+
+if(OO_LINUX)
+    enable_testing()
+    add_subdirectory(platform/linux)
+    return()
+endif()
 
 # The standalone engine: the same API as the original, without A3s.dll or
 # DNA.dll (platform/windows), under OpenOrpheus's own names.
@@ -137,15 +161,12 @@ target_link_libraries(OpenOrpheus PRIVATE oo_standalone_state oo_core oo_build_s
 # from its source in languages/ (docs/languages.md), and Orpheus 1's other
 # voices made from each language's two formant voices (tools/v1voices.py),
 # whenever a file of either folder changes.
-find_package(Python3 REQUIRED COMPONENTS Interpreter)
-file(GLOB_RECURSE OO_DATA_FILES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/data/* ${CMAKE_SOURCE_DIR}/languages/*)
 set(OO_DATA_STAMP ${CMAKE_CURRENT_BINARY_DIR}/data_$<CONFIG>.stamp)
 add_custom_command(OUTPUT ${OO_DATA_STAMP}
                    COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/langsrc.py install ${CMAKE_SOURCE_DIR}/data
                            ${CMAKE_SOURCE_DIR}/languages $<TARGET_FILE_DIR:OpenOrpheus>
                    COMMAND ${CMAKE_COMMAND} -E touch ${OO_DATA_STAMP}
-                   DEPENDS ${OO_DATA_FILES} ${CMAKE_SOURCE_DIR}/tools/langsrc.py ${CMAKE_SOURCE_DIR}/tools/v1voices.py
-                           ${CMAKE_SOURCE_DIR}/tools/v2voices.py ${CMAKE_SOURCE_DIR}/tools/vcx.py
+                   DEPENDS ${OO_DATA_FILES}
                    COMMENT "Building the languages' rule files and copying the voices beside OpenOrpheus.dll")
 add_custom_target(OpenOrpheusData ALL DEPENDS ${OO_DATA_STAMP})
 add_dependencies(OpenOrpheus OpenOrpheusData)

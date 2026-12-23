@@ -4,6 +4,7 @@
  */
 #include "synth/hmm.h"
 
+#include <stddef.h>
 #include <string.h>
 
 #include "common/coverage.h"

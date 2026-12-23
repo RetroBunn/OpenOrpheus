@@ -14,12 +14,23 @@
       "generator": "Visual Studio 18 2026",
       "architecture": "x64",
       "binaryDir": "${sourceDir}/build/x64"
+    },
+    {
+      "name": "linux",
+      "displayName": "Linux, installed for the user in ~/.local",
+      "binaryDir": "${sourceDir}/build/linux",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INSTALL_PREFIX": "$env{HOME}/.local"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
     }
   ],
   "buildPresets": [
     { "name": "x86-debug", "configurePreset": "x86", "configuration": "Debug" },
     { "name": "x86-release", "configurePreset": "x86", "configuration": "Release" },
     { "name": "x64-debug", "configurePreset": "x64", "configuration": "Debug" },
-    { "name": "x64-release", "configurePreset": "x64", "configuration": "Release" }
+    { "name": "x64-release", "configurePreset": "x64", "configuration": "Release" },
+    { "name": "linux", "configurePreset": "linux", "jobs": 0 }
   ]
 }

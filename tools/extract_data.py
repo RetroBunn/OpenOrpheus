@@ -73,6 +73,8 @@ def main():
     w(" * test checks it against the original's memory. Do not edit by hand. */")
     w('#include "engine/data.h"')
     w("")
+    w("#include <stddef.h>")
+    w("")
     # the tracks' defaults
     w("/* A3s.dll 0x23451338: the formant tracks' default unit record */")
     w("const oo_track_rec oo_data_track_defaults = {")

@@ -20,7 +20,8 @@ OpenOrpheus starts from an exact copy of Orpheus 3.06 and improves on it. These 
 - There is a 64-bit engine as well as a 32-bit one. Orpheus 3.06 is 32-bit only.
 - An add-on for NVDA 2019.3 and later makes it one of NVDA's synthesizers (`docs/nvda.md`), and puts its configuration program, where you make and change voices, in NVDA's Tools menu. The rate and pitch sliders reach the engine's whole ranges, from a tenth of the normal speed to ten times it and from 50 Hz to 500 Hz. The inflection slider has its whole range too, and moves to each voice's own setting when you choose the voice. You can go through the languages in the settings ring without waiting at each new one while NVDA loads its symbols.
 - Its voices are SAPI 5 voices for both 32-bit and 64-bit programs, and the installer asks which languages you want (`docs/sapi.md`). Orpheus 3.06's SAPI 5 voices work only in 32-bit programs. You can install the two side by side, as they share no names, files or registry entries.
-- It plays on any output device, listed by its Windows name, and follows the default device when that changes.
+- It speaks on Linux too, on PCs and ARM computers, as a module of Speech Dispatcher, which Orca and other programs use for speech (`docs/linux.md`). Orpheus 3.06 is for Windows only. The voices, the languages and the sound are the same as on Windows. The releases do not have it yet, so for now you build it from its source.
+- On Windows it plays on any output device, listed by its Windows name, and follows the default device when that changes.
 - It can deliver its speech at 44100 Hz as well as the original's rates, for programs and devices that work at that rate. The default is still 22050 Hz, and the voices sound the same at either.
 - It keeps the settings you make in its configuration program. The original engine looks for its settings in the wrong place, and always runs on its defaults.
 - The configuration program's Audio page has only the output device and the sample rate, each in a labelled box, because it always plays through WASAPI. The original's page had lists of output methods and mute options that do nothing here, and its sample rate was four buttons among the speech options of the Advanced page. Screen readers read the pages by their names, where the original's came out as "zAbout", "zAudio" and so on.
@@ -167,6 +168,7 @@ This Hindi is our own work from scratch. It is not the one Meridian-One made for
 - Your own copy of Orpheus 3.06, if you want to test against the original. Put `A3s.dll` and its `Language/` folder in `orig/`. These files are never committed.
 - Visual Studio 2026 Build Tools (MSVC) with the x86 toolset (and the x64 one for the 64-bit engine), and CMake 3.20 or newer.
 - Inno Setup 7, for the SAPI 5 voices' installer.
+- On Linux, a C compiler and CMake 3.25 or newer, and Speech Dispatcher 0.11 or newer to speak through. The tests against the original run on Windows only.
 - Python 3, for the build (it builds the languages' rule files) and the tools in `tools/`.
 - IDA Pro (optional), for the reverse-engineering work.
 
@@ -193,6 +195,16 @@ The SAPI 5 voices' installer, after both builds (`docs/sapi.md`):
 "C:\Program Files\Inno Setup 7\ISCC.exe" platform\sapi\installer.iss
 ```
 
+On Linux, the engine as Speech Dispatcher's module and as a library, installed for you in `~/.local` (`docs/linux.md`):
+
+```
+cmake --preset linux
+cmake --build --preset linux
+cmake --install build/linux
+```
+
+`python platform/linux/build_package.py` makes an archive with an installer for other Linux computers, on Windows or Linux.
+
 ## Hearing it
 
 `--play` speaks through the engine's own audio device, on the default output device, instead of capturing:
@@ -214,6 +226,7 @@ platform/
   windows/           OpenOrpheus.dll, its configuration program and exceptions editor
   nvda/              the NVDA add-on
   sapi/              the SAPI 5 voices and their installer
+  linux/             the engine on Linux, its library and Speech Dispatcher's module
 hybrid/              patches decompiled functions into the original, for testing (Windows x86)
 include/openorpheus/ public API header
 tools/
@@ -230,6 +243,7 @@ docs/
   formats.md         data file formats (.vcx, .tts, .phm)
   api.md             engine API: exports, parameters, callback, audio
   determinism.md     how to get reproducible output from the original
+  linux.md           OpenOrpheus on Linux: installing, using, how it is made
 ```
 
 ## Capturing reference audio
@@ -263,4 +277,4 @@ The original does its arithmetic on the x87 floating-point unit. The C model of 
 
 ## Licence
 
-OpenOrpheus's own code and documents are under the MIT licence (`LICENSE`). Not everything in the repository is OpenOrpheus's own: the numbers and texts taken from the original, its language data and voices, Mandarin's dictionary words (CC BY-SA 4.0) and the SAPI 5 adapter it builds on are others' work, under their terms. `NOTICE` says which and whose, and `data/NOTICE`, `languages/NOTICE` and `platform/sapi/NOTICE` say more. The NVDA add-on and the SAPI 5 installer carry the licence and these notices.
+OpenOrpheus's own code and documents are under the MIT licence (`LICENSE`). Not everything in the repository is OpenOrpheus's own: the numbers and texts taken from the original, its language data and voices, Mandarin's dictionary words (CC BY-SA 4.0) and the SAPI 5 adapter it builds on are others' work, under their terms. `NOTICE` says which and whose, and `data/NOTICE`, `languages/NOTICE` and `platform/sapi/NOTICE` say more. The NVDA add-on, the SAPI 5 installer and the Linux archive carry the licence and these notices.

@@ -1,6 +1,6 @@
 # Reference corpus
 
-`corpus/corpus.toml` defines 289 test cases. `reference.tsv` holds hashes of the original engine's output for every case. A rebuilt engine passes a case when every hash matches exactly.
+`corpus/corpus.toml` defines 320 test cases. `reference.tsv` holds hashes of the original engine's output for every case. A rebuilt engine passes a case when every hash matches exactly.
 
 ## Running
 
@@ -23,6 +23,12 @@ Each case runs in its own harness process. It uses the fixed open time, an empty
 - `<id>.input.txt`: the text.
 
 `tests/golden/` and `tests/output/` are git-ignored. Only the hashes are committed.
+
+## On Linux
+
+`cmake --preset linux` and `cmake --build --preset linux` make the harness for Linux too, with the same options and files, so the same `corpus.py` runs there with `--harness build/linux/orpheus_harness --dll build/linux/libopenorpheus.so`. Its output is compared with a run of `OpenOrpheus.dll` on Windows, folder against folder: every case must be identical.
+
+`ctest --test-dir build/linux` runs the tests of Speech Dispatcher's module: `unit/speechd_test.c` (languages, voices and the reading of its messages) and `speechd_module.py`, which runs the module on its pipes as the server does.
 
 ## What `reference.tsv` compares
 

@@ -38,3 +38,6 @@ __pycache__/
 
 # Orpheus 1 (from an installation of Hal): never committed
 /orpheus 1/
+
+# Speech Dispatcher's source, to read and to test against (platform/linux): not ours, never committed
+/speechd/

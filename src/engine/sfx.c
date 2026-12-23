@@ -4,6 +4,8 @@
  */
 #include "engine/sfx.h"
 
+#include <stddef.h>
+
 #include "common/coverage.h"
 #include "common/intops.h"
 #include "engine/pending.h"

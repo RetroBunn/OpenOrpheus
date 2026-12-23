@@ -6,6 +6,7 @@
 
 - `oo_core`: the portable engine (`src/`).
 - `oo_standalone_state`: the engine's state (`src/engine/globals.c` over `src/engine/state.c`), built as the original's runtime builds its globals when it is loaded and let go of as it is unloaded, and the original's constants (`src/engine/data.c`, from `tools/extract_data.py`). The hybrid gives the same accessors the original's memory instead.
+- `platform/linux`: the same on Linux, `libopenorpheus.so` and Speech Dispatcher's module (`docs/linux.md`); the rest of this document is about Windows.
 - `platform/windows`: `src/platform.h` on Windows (`windows.c`), the internal audio device (`audio.c`), `DllMain` (`dllmain.c`), the exports (`exports.c`, `exports.def`) and the version resource (`OpenOrpheus.rc`, company RetroBunn).
 
 ## Its names
