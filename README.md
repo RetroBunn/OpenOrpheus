@@ -203,6 +203,13 @@ products. Orpheus 3 removed the extra voices and rebuilt the natural ones in a n
 database format (unit database version 3.3, dated 2008 and 2009, speech recorded
 at 16000 Hz), which 2.10 cannot use.
 
+Meridian One sold Orpheus 3 in two tiers. Orpheus TTS had only the formant voices,
+and Orpheus TTS Plus had the natural voices as well. The engine rebuilt here is
+the one from Orpheus TTS Plus, which is why its internal name is
+`ORPHEUSPLUS.dll`. Dolphin's Orpheus had no tiers. Its natural voices were
+separate downloads: you copied a voice's `.vcx` file into its language's folder,
+and Dolphin's SAM driver picked it up.
+
 Orpheus 2 had recorded the natural voices at 22050 Hz. OpenOrpheus's natural
 voices keep Orpheus 3's units with Orpheus 2's recordings in them, at 22050 Hz
 (`docs/languages.md`).
