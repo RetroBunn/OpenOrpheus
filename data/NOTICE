@@ -28,7 +28,9 @@ OpenOrpheus carries them so that it works without an Orpheus installation, which
 
 * Hindi's voices (Language/00091: Raaj, synth.vcx, and Priya, synth2.vcx), which Orpheus 3.06 does not have: made by tools/hindi.py from US English's formant voice here (Language/00001/Synth.vcx) with Hindi's sounds and melody added from published research (docs/hindi.md), with Hindi's phoneme map.
 
-* Mandarin's voices (Language/00086: Dave, Synth.vcx, and James, synth2.vcx): their Chinese sounds and tones, made by tools/mandarin.py from published measurements of native speakers (docs/mandarin.md), with its phoneme map. Their English sounds are as they were.
+* Mandarin's voices (Language/00086: Dave, Synth.vcx, and James, synth2.vcx): their Chinese sounds and tones, made by tools/mandarin.py from published measurements of native speakers (docs/mandarin.md), with its phoneme map. Their English sounds are as they were, with UK English's melody.
+
+* Cantonese's voices (Language/10086: John, Synth.vcx, and Andy, synth2.vcx): their Cantonese sounds, made by tools/cantonese.py from published measurements of Hong Kong speakers (docs/cantonese.md). Their English sounds and melody are UK English's (Language/00044).
 
 * The compact voices (Language/NNNNN/<voice>Compact.vcx: Brad Compact, Lucy Compact, Alan Compact, Carol Compact and Anders Compact): models of the natural voices' sounds, trained on their recordings here, and of their timing, learnt from their speech, made by tools/hmm/voice.py, with the formant voices' empty unit tables (docs/languages.md).
 
@@ -51,7 +53,7 @@ Which words are in it was decided by the counts of jieba (https://github.com/fxs
 Unicode's data
 --------------
 
-The Chinese characters' readings in Mandarin's rule file (Language/00086/00086.tts) are from Unicode's Unihan database. How Mandarin's and Hindi's rule files (Language/00086/00086.tts, Language/00091/00091.tts) write out numbers, dates, units, currencies and signs follows its Common Locale Data Repository (CLDR), whose names they have. Both are under this licence:
+The Chinese characters' readings in Mandarin's and Cantonese's rule files (Language/00086/00086.tts, Language/10086/10086.tts) are from Unicode's Unihan database. How Mandarin's and Hindi's rule files (Language/00086/00086.tts, Language/00091/00091.tts) write out numbers, dates, units, currencies and signs follows its Common Locale Data Repository (CLDR), whose names they have. Both are under this licence:
 
   UNICODE LICENSE V3
 

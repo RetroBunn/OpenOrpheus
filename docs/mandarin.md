@@ -7,7 +7,7 @@ Orpheus 3.06's Chinese Putonghua (`00086`) reads characters, but it was built on
 3. readings by word, light syllables, rhythm and questions (done);
 4. numbers, dates, times, money, units and signs (done).
 
-Words in Latin letters are read as they were, by British English's rules and with its sounds (the user's choice).
+Words in Latin letters are read as they were, by British English's rules and with its sounds (the user's choice), but for their melody, which was nearly flat and is now UK English's (`docs/cantonese.md`, "Latin text"). It changes no sample of a text in characters.
 
     python tools/mandarin.py write FOLDER
 

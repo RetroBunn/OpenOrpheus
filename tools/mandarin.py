@@ -829,6 +829,20 @@ class Voice:
         return rec
 
 
+def latin_melody(chunks, english):
+    """The melody of words in Latin letters: UK English's contours by stress,
+    where the original's Chinese voices have none, and the range between its low
+    and high levels, in the voice's own intonation. Its tunes' falls stay the
+    voice's, since a phrase of characters has them too. english: UK English's
+    voice of the same tables."""
+    have, theirs = dict(chunks), dict(V.read_voice(os.path.join(ROOT, 'data', 'Language', '00044', english))[1])
+    wider = struct.unpack_from('<I', have['VOHI'], vcx.FIELDS['intonation'][0])[0] / 50  # 50 is as written (oo_pitch_at)
+    tunes, uk = list(struct.unpack('<16h', have['TPIT'])), struct.unpack('<16h', theirs['TPIT'])
+    for k in (2, 6, 10, 14):
+        tunes[k] = round(uk[k] / wider)
+    return {'TSTR': theirs['TSTR'], 'TPIT': struct.pack('<16h', *tunes)}
+
+
 def build(path, codes, table):
     v = Voice(path, codes)
     # the vowels
@@ -916,6 +930,7 @@ def build(path, codes, table):
     flat = struct.pack('<22h', 0, 0, -1, 0, *[0] * 18)  # as the original's voices without tones have
     tton = question + b''.join(struct.pack('<22h', *tone_record(t, wider)) if t in FORMS else flat for t in range(1, 16))
     made = {'SPKR': spkr, 'TTON': tton}
+    made.update(latin_melody(v.chunks, os.path.basename(path).lower()))
     with open(path, 'wb') as f:
         f.write(V.write_voice(v.header, [(t, made.get(t, c)) for t, c in v.chunks]))
     print('%s: %d Mandarin phonemes made, formants %s of Dave\'s' % (

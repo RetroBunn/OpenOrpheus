@@ -28,6 +28,7 @@ OpenOrpheus has changed so far:
 * European Portuguese (00351): its rules for letters, syllables, final forms and prosody made again, with numbers, prices, times, dates and abbreviations (docs/languages.md, "European Portuguese").
 * Hindi (00091), which Orpheus 3.06 does not have: its rules for Devanagari, its syllables, its stress, its function words and its numbers are OpenOrpheus's, written by tools/hindi.py from published research (docs/hindi.md); its rules for English, in Latin letters, are US English's (00001).
 * Chinese Putonghua (00086): each character's reading, from Unicode's Unihan database (kMandarin), with phonemes of Mandarin's own, written by tools/mandarin.py (docs/mandarin.md); its rules for English, in Latin letters, are as they were.
+* Cantonese (10086): each character's reading, from Unicode's Unihan database (kCantonese), with phonemes of Cantonese's own, written by tools/cantonese.py (docs/cantonese.md); its rules for English, in Latin letters, are UK English's (00044).
 
 Mandarin's words
 ----------------
@@ -39,7 +40,7 @@ Which words are in it was decided by the counts of jieba (https://github.com/fxs
 Unicode's data
 --------------
 
-Each character's reading in 00086/sttp.rules is from Unicode's Unihan database. How Mandarin's and Hindi's rules (00086/stan.rules, 00091/stan.rules) write out numbers, dates, units, currencies and signs follows its Common Locale Data Repository (CLDR), whose names they have. Both are under this licence:
+Each character's reading in 00086/sttp.rules and 10086/sttp.rules is from Unicode's Unihan database. How Mandarin's and Hindi's rules (00086/stan.rules, 00091/stan.rules) write out numbers, dates, units, currencies and signs follows its Common Locale Data Repository (CLDR), whose names they have. Both are under this licence:
 
   UNICODE LICENSE V3
 

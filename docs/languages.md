@@ -838,7 +838,11 @@ The rules were checked against CUVPlus, the Oxford Text Archive's word list with
 
 ## Mandarin
 
-Mandarin (`00086`) was made again from measurements of native speakers and published sources: its sounds, which were British English's; its tones, which were nearly flat, and how they change beside each other; its reading, by 85,000 words where it read each character by itself; its questions; and its numbers, dates, money and signs, which were in English. `tools/mandarin.py` writes it, with `tools/mandarin_words.py` and `tools/mandarin_numbers.py`. Its English is British English's, as it was. `docs/mandarin.md` has its sources, what was measured and what it still gets wrong. No native speaker has checked it yet.
+Mandarin (`00086`) was made again from measurements of native speakers and published sources: its sounds, which were British English's; its tones, which were nearly flat, and how they change beside each other; its reading, by 85,000 words where it read each character by itself; its questions; and its numbers, dates, money and signs, which were in English. `tools/mandarin.py` writes it, with `tools/mandarin_words.py` and `tools/mandarin_numbers.py`. Its English is British English's, as it was but for its melody, which is UK English's. `docs/mandarin.md` has its sources, what was measured and what it still gets wrong. No native speaker has checked it yet.
+
+## Cantonese
+
+Cantonese (`10086`) is being made again the same way: its sounds and the characters it reads are done, its tones, words and numbers are not. `tools/cantonese.py` writes it. Its English is UK English's, whole. `docs/cantonese.md` has its sources, what was measured and what is left.
 
 ## Hindi
 
