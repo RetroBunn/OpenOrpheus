@@ -1,4 +1,4 @@
-"""Cantonese (10086): its sounds and its characters' readings, written into
+"""Cantonese (10086): its sounds and its words' readings, written into
 languages/10086 and data/Language/10086 from the tables here
 (docs/cantonese.md).
 
@@ -12,21 +12,23 @@ its first and second voices) as it is today, whole, and Cantonese has sounds of
 its own from measurements of Hong Kong speakers: no English word uses one of
 these phonemes, and no character one of English's.
 
-FOLDER has Unihan_Readings.txt, from Unicode's Unihan.zip
-(https://www.unicode.org/Public/UCD/latest/ucd/): the characters' readings
-(kCantonese, in Jyutping). `tones` compares the tones with a speaker's curves.
+FOLDER has what tools/cantonese_words.py makes the readings from, in Jyutping.
+`tones` compares the tones with a speaker's curves.
 
 A syllable is an initial, perhaps w, a nucleus with its tone and perhaps an
 ending: gwong2 is g w o2 ng. The engine takes a syllable's tone from the low
 four bits of its first phoneme flagged 0x800, so each nucleus is a phoneme for
 each tone, of the same sound.
 """
+import collections
+import functools
 import math
 import os
 import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cantonese_words as W  # noqa: E402
 import langsrc  # noqa: E402
 import mandarin as M  # noqa: E402
 import v2voices as V  # noqa: E402
@@ -58,6 +60,10 @@ NUCLEI = ['aa', 'aa-', 'aai', 'aau', 'a-', 'ai', 'au', 'e', 'e-', 'ei', 'eu', 'i
 TONES = range(1, 10)
 ALONE = {2: 7, 4: 8, 5: 9}
 CON = {n: chr(0x0400 + k) for k, (n, _, _) in enumerate(CONSONANTS)}
+
+
+# A syllable's mark of stress, one that no rule of UK English's writes
+MARK = ')'
 
 
 def nucleus(name, t):
@@ -148,6 +154,18 @@ QUESTION = (0, 0, 21, 75, 100)
 ASKING = ['邊個', '邊度', '邊位', '邊處', '邊間', '邊啲', '邊隻', '邊種', '邊本', '邊日', '邊年', '邊條', '邊邊', '乜', '咩事', '做咩', '咩嘢', '點解', '點樣',
           '點算', '點做', '點先', '點可', '點會', '點知', '點去', '點搞', '點講', '點呀', '幾多', '幾時', '幾點', '幾耐', '幾錢', '幾歲', '幾個', '幾號', '幾遠', '幾大',
           '幾高', '幾長', '誰', '谁', '什麼', '什么', '甚麼', '怎', '為何', '为何', '如何', '多少', '何時', '何时', '何處', '哪']
+# Other questions, for a particle's reading only: without a particle a yes-no
+# question rises (Chen and Mok), but for the words above
+CHOICES = ['有冇', '有無', '有没', '係咪', '定係', '還是', '還係', '得未', '好未', '咗未', '完未', '飯未', '過未', '咩', '未', '誰', '幾人']
+# Verbs and adjectives asked with their opposite (攞唔攞), beside the common characters
+OR_NOT = '犀攞搵揾適贊頻辛攰嬲掂鍾夠噏'
+# 邊, 點 and 定 (which, how, or) ask by themselves, but not in the words they
+# are part of: after the first list's characters (嗰邊, 三點, 一定) or before the
+# second's (邊緣, 點鐘, 定期)
+ASK_ALONE = {
+    '邊': ('嗰呢左右旁入出上下前後裏裡外東南西北兩一身海河街路岸對隔側半單多周無花', '緣界境防疆幅框際爐沿陲關'),
+    '點': ('0123456789一二三四五六七八九十兩幾半早差有多重優缺弱觀論地起終焦景站分特熱冰沸據盲賣要快慢晚零', '鐘心頭評擊名菜燈綴數半滴子播化睛'),
+    '定': ('一決肯穩固指規設鎖預選鑑協約否斷擬特安制假訂認確必限堅鎮判評測搞釐注法未唔冇', '期時位義金購居律案價量性局製做必然奪落啲理論向型點格親罪')}
 PARTICLES = '呀啊嗎吗咩呢㗎架嘎吖喎啩咋喇啦嘞囉咯噃嘛'
 
 
@@ -316,20 +334,41 @@ def syllable(said):
         raise ValueError(said)
     first = {'gw': ['YG', 'YW'], 'kw': ['YK', 'YW'], '': []}.get(start, ['Y' + start.upper()])
     last = {'': '', 'm': 'YMM', 'n': 'YNN', 'ng': 'YGG', 'p': 'YPP', 't': 'YTT', 'k': 'YKK'}[ending]
-    return '+' + ''.join(CON[c] for c in first) + nucleus(vowel, tone) + (CON[last] if last else '')
+    return MARK + ''.join(CON[c] for c in first) + nucleus(vowel, tone) + (CON[last] if last else '')
 
 
-def readings(path):
-    out = {}
-    with open(path, encoding='utf-8') as f:
-        for ln in f:
-            part = ln.rstrip('\n').split('\t')
-            if len(part) == 3 and part[1] == 'kCantonese':
-                out[int(part[0][2:], 16)] = part[2].split()[0]
+# A question's particle is read by the question (cantonese_words.ASKED): 呀 is
+# aa4 after a statement, aa3 where a word asks, however far before. The rules
+# have no class for any number of characters and then a word, but one for all of
+# a run of them but the last: so STAN writes two marks before the words that
+# ask, one that is no letter, where the run back from the particle stops, and
+# one that is, the last of it. Both are silent.
+ASKS = '\u2061\u2062'
+
+
+def asking(simple, often):
+    """STAN's rules that write the marks. often: the characters that may be
+    asked with their opposite (去唔去), whichever verb or adjective they are."""
+    def both(w):  # in simplified characters too
+        return {w, ''.join(simple.get(c, c) for c in w)}
+
+    rules = collections.defaultdict(set)
+    for w in ASKING + CHOICES:
+        if w[0] not in ASK_ALONE:
+            for v in both(w):
+                rules[v[0]].add('[%s]%s = "%s%s"' % (v[0], v[1:], ASKS, v[0]))
+    for c in often:
+        for n in '唔不':
+            rules[c].add('[%s]%s%s = "%s%s"' % (c, n, c, ASKS, c))
+    out = {c: sorted(v, key=lambda r: (-len(r), r)) for c, v in rules.items()}
+    for w, (after, before) in ASK_ALONE.items():
+        for c in both(w):
+            out[c] = out.get(c, []) + ['%s[%s] = "%s"' % (x, c, c) for y in after for x in sorted(both(y))] + \
+                ['[%s]%s = "%s"' % (c, x, c) for y in before for x in sorted(both(y))] + ['[%s] = "%s%s"' % (c, ASKS, c)]
     return out
 
 
-def write_language(read):
+def write_language(read, words, near, simple, often):
     mine = langsrc.read_source(LANG)
     lang = langsrc.read_source(os.path.join(ROOT, 'languages', ENGLISH))
     for k in ('name', 'code', 'engine', 'version'):
@@ -340,7 +379,8 @@ def write_language(read):
     have = {e[0] for e in entries}
     # the comma at full width is a comma, not the 、 of a list, whose name it had
     entries = [(c, 0x002C, f) if c == 0xFF0C else (c, to, f) for c, to, f in entries]
-    entries += [(c, c, 0x0080) for c in read if c not in have]
+    entries = [e for e in entries if e[0] not in read] + [(c, c, M.CHARACTER) for c in read]
+    entries = [e for e in entries if chr(e[0]) not in ASKS] + [(ord(ASKS[0]), ord(ASKS[0]), 0), (ord(ASKS[1]), ord(ASKS[1]), 0x0080)]
     lang['chars']['DFTX'] = (kind, sorted(entries), tail)
     kind, entries, tail = lang['chars']['DFPH']
     lang['chars']['DFPH'] = (kind, sorted(entries + [(c, c, f) for c, f in OURS.items()]), tail)
@@ -349,27 +389,44 @@ def write_language(read):
         if k == (ord('_'),):
             at = next((i for i, r in enumerate(rules) if ''.join(chr(c) for c in r[1]).startswith('_Y')), len(rules))
             rules[at:at] = [M.rule('[_%s] = "%s"' % (n, s), k) for n, s, _ in sorted(NAMES, key=lambda x: -len(x[0]))]
-    groups = groups + [((c,), [M.rule('[%s] = " %s"' % (chr(c), syllable(read[c])), (c,))]) for c in sorted(read)]
+    starting = collections.defaultdict(list)
+    for w, said in words.items():
+        starting[w[0]].append((w, said))
+    for c in sorted(read):
+        k, ch = (c,), chr(c)
+        # the longest word first, then what a question says, then the neighbours, then the character alone
+        rules = ['[%s] = " %s"' % (w, ''.join(map(syllable, said))) for w, said in sorted(starting.pop(ch, []), key=lambda x: (-len(x[0]), x[0]))]
+        if ch in W.ASKED:
+            rules += ['%s{~}[%s]\\? = " %s"' % (ASKS, ch, syllable(read[c])), '[%s]\\? = " %s"' % (ch, syllable(W.ASKED[ch]))]
+        rules += ['%s[%s]%s = " %s"' % (x[:before], ch, x[before:], syllable(said)) for (before, after, x), said in near.get(ch, ())]
+        groups.append((k, [M.rule(r, k) for r in rules + ['[%s] = " %s"' % (ch, syllable(read[c]))]]))
+    if starting:
+        raise SystemExit('words that start with characters not read: %s' % ' '.join(sorted(starting)))
+    groups += [((ord(c),), [M.rule('[%s] = ""' % c, (ord(c),))]) for c in ASKS]
     # the full stop, and the comma of a list
     groups += [((ord(c),), [M.rule('[%s] = "%s"' % (c, to), (ord(c),))]) for c, to in (('。', '.'), ('、', ','))]
     lang['tables']['STTP'] = (value, groups)
-    # a syllable's mark between an ending and a vowel, which English's rules take out
-    value, groups = lang['tables']['STSY']
-    for k, rules in groups:
-        if k in ((ord('+'),), (ord('-'),)):
-            rules[:0] = [M.rule('%s[%s] = "%s"' % (CON[e], chr(k[0]), chr(k[0])), k) for e in ('YMM', 'YNN', 'YGG', 'YPP', 'YTT', 'YKK')]
+    # the marks before the words that ask
+    value, groups = lang['tables']['STAN']
+    for c, rules in sorted(asking(simple, often).items()):
+        groups.append(((ord(c),), [M.rule(r, (ord(c),)) for r in rules]))
+    lang['tables']['STAN'] = (value, groups)
     # a second, fourth or fifth tone alone: no syllable before it nor after
     value, groups = lang['tables']['STPP']
     for n in NUCLEI:
         for t, to in ALONE.items():
             c = nucleus(n, t)
             key = (ord(c),)
-            rules = ['[%s]{:}%s{&} = "%s"' % (c, g, c) for g in ('',) + M.GAPS] + ['{#}{:}%s+{:}[%s] = "%s"' % (g, c, c) for g in M.GAPS]
+            rules = ['[%s]{:}%s{&} = "%s"' % (c, g, c) for g in ('',) + M.GAPS] + ['{#}{:}%s%s{:}[%s] = "%s"' % (g, m, c, c) for g in ('',) + M.GAPS for m in MARK + '+']
             groups.append((key, [M.rule(r, key) for r in rules + ['[%s] = "%s"' % (c, nucleus(n, to))]]))
     lang['tables']['STPP'] = (value, groups)
+    # the syllables' stress: English's rules make a word's first syllables weaker
+    # than its last, and lengthen the vowels of a content word
+    value, groups = lang['tables']['STPR']
+    lang['tables']['STPR'] = (value, groups + [((ord('3'),), [M.rule('[3] = "1"', (ord('3'),))])])
     # the questions that are a statement's to the end
     value, groups = lang['tables']['STGR']
-    asks = ASKING + [p + '?' for p in PARTICLES]
+    asks = sorted(set(ASKING) | {''.join(simple.get(c, c) for c in w) for w in ASKING}) + [p + '?' for p in PARTICLES]
     for c in sorted({w[0] for w in asks}):
         words = sorted((w for w in asks if w[0] == c), key=lambda w: (-len(w), w))
         groups.append(((ord(c),), [M.rule('[%s]%s = "q"' % (w.rstrip('?'), '?' if w.endswith('?') else ''), (ord(c),)) for w in words]))
@@ -378,18 +435,24 @@ def write_language(read):
     print('%d characters read' % len(read))
 
 
+@functools.lru_cache(None)
+def can_say(said):
+    try:
+        return bool(syllable(said))
+    except (ValueError, KeyError, IndexError):
+        return False
+
+
 def write(folder):
-    read, odd = {}, []
-    for c, said in readings(os.path.join(folder, 'Unihan_Readings.txt')).items():
-        if not (0x3400 <= c < 0xA000 or c == 0x3007):
-            continue
-        try:
-            syllable(said)
-            read[c] = said
-        except (ValueError, KeyError):
-            odd.append(chr(c) + ' ' + said)
+    words, usual, near = W.load(folder, can_say)
+    odd = [c + ' ' + said for c, said in usual.items() if not can_say(said)]
     print('not syllables of Cantonese\'s, left out: %s' % (', '.join(odd) or 'none'))
-    write_language(read)
+    read = {ord(c): said for c, said in usual.items() if can_say(said) and (0x3400 <= ord(c) < 0xA000 or c == '〇')}
+    W.measure(folder, words, usual, near)
+    simple = W.simplified(folder)
+    often = {v for c in W.often(folder) + list(OR_NOT) for v in (c, simple.get(c, c)) if ord(v) in read}
+    write_language(read, words, near, simple, often)
+    print('%d words' % len(words))
     for names in VOICES:
         build(*names)
     if V.language_codes(CODE) != sorted(set(V.language_codes(ENGLISH)) | set(OURS)):

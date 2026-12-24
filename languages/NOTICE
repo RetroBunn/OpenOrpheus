@@ -28,7 +28,7 @@ OpenOrpheus has changed so far:
 * European Portuguese (00351): its rules for letters, syllables, final forms and prosody made again, with numbers, prices, times, dates and abbreviations (docs/languages.md, "European Portuguese").
 * Hindi (00091), which Orpheus 3.06 does not have: its rules for Devanagari, its syllables, its stress, its function words and its numbers are OpenOrpheus's, written by tools/hindi.py from published research (docs/hindi.md); its rules for English, in Latin letters, are US English's (00001).
 * Chinese Putonghua (00086): each character's reading, from Unicode's Unihan database (kMandarin), with phonemes of Mandarin's own, written by tools/mandarin.py (docs/mandarin.md); its rules for English, in Latin letters, are as they were.
-* Cantonese (10086): each character's reading, from Unicode's Unihan database (kCantonese), with phonemes of Cantonese's own, written by tools/cantonese.py (docs/cantonese.md); its rules for English, in Latin letters, are UK English's (00044).
+* Cantonese (10086): its words' and characters' readings (below), with phonemes of Cantonese's own, written by tools/cantonese.py (docs/cantonese.md); its rules for English, in Latin letters, are UK English's (00044).
 
 Mandarin's words
 ----------------
@@ -36,6 +36,11 @@ Mandarin's words
 The words in 00086/sttp.rules, and their readings, were made by tools/mandarin_words.py from CC-CEDICT, the community's free Chinese-English dictionary published by MDBG (https://www.mdbg.net/chinese/dictionary?page=cc-cedict; CEDICT, copyright (C) 1997, 1998 Paul Andrew Denisowski), which is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (https://creativecommons.org/licenses/by-sa/4.0/). What was changed: the words' readings alone were taken, some left out, some corrected, and written as phonemes. That file, languages/00086/sttp.rules, is under the same licence, CC BY-SA 4.0; nothing else in OpenOrpheus is.
 
 Which words are in it was decided by the counts of jieba (https://github.com/fxsj/jieba, MIT), and how a character is read outside them by the sentences of g2pM's CPP data (Park and Lee 2020, https://github.com/kakaobrain/g2pM, Apache License 2.0).
+
+Cantonese's words
+-----------------
+
+The words in Cantonese's rule file (10086/sttp.rules), and most of its characters' readings, were made by tools/cantonese_words.py from rime-cantonese (https://github.com/rime/rime-cantonese), by the Cantonese Computational Linguistics Infrastructure Development Workgroup (CanCLID), and how a character with several readings is read from the Hong Kong Cantonese Corpus (K. K. Luke and May L. Y. Wong 2015, "The Hong Kong Cantonese Corpus: Design and Uses", Journal of Chinese Linguistics; https://github.com/fcbond/hkcancor). Both are licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/). What was changed: some words were left out, forms with other characters added, some readings replaced by the corpus's speakers', and all written as phonemes.
 
 Unicode's data
 --------------

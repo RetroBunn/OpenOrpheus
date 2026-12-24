@@ -152,6 +152,8 @@ Measured on g2pM's test sentences, which the tool does not learn from and which 
 
 g2pM's own neural network has 97.3%, by its paper.
 
+A word in Latin letters beside a character, without a space, is read as it is alone: the engine puts a blank between the two (`docs/cantonese.md`, "Latin text").
+
 ## Questions
 
 A question with a statement's words rises over it, a third of a semitone at its start and five at its end (Liu and Xu's formula, e^(0.316 + 0.558 t²) - 1 semitones over a sentence of 1.62 seconds, here over any length). One with a word that asks (什么, 谁, 哪, 怎么, 几 and others) rises 63% as far. The engine adds it to the tones (`oo_tone_raise`, `src/synth/tones.c`) from a record in `TTON`.

@@ -410,7 +410,7 @@ The rule interpreter, the stages it runs and the queue's pump (`docs/formats.md`
 |------------|------------------------|--------------------|----------|-------|
 | 0x2341F5C0 | `oo_text_queue_pump`   | src/text/queue.c   | verified | Every tick: 37428 times, 834 with text waiting. Also from `TTSTTP` (417 times) |
 | 0x23419A60 | `oo_text_scan_input`   | src/text/queue.c   | verified | The input's next clause, read again through the character table; a symbol that changes the voice selects it (586 times) |
-| 0x2341EEC0 | `oo_text_pipeline`     | src/text/queue.c   | verified | The 13 stages and their rule tables: 834 times |
+| 0x2341EEC0 | `oo_text_pipeline`     | src/text/queue.c   | verified | The 13 stages and their rule tables: 834 times. After the first, OpenOrpheus's own `oo_rules_part_scripts` (`src/text/rules.c`) puts a blank between a Chinese character and a Latin letter beside it, by a flag no character table of the original's has (`docs/formats.md`) |
 | 0x2341F080 | `oo_text_queue_output` | src/text/queue.c   | verified | The phonemes to the unit queue: 417 times. It takes as many as the last stage asked room for (+0x3C), not the count it wrote |
 | 0x2341ABA0 | `oo_rules_run`         | src/text/rules.c   | verified | A stage's rule table over its symbols: 15516 times. Parameter 2 (Spelling), 15 and 16 choose the indexes |
 | 0x2341AA50 | `oo_rules_try`         | src/text/rules.c   | verified | One rule at the cursor: 3.1 million times. It asks the skim before it resets the class tests' letter, so it sees the letter the last try left |

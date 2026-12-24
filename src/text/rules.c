@@ -430,6 +430,49 @@ void oo_rules_stage_input(oo_symbol *src, oo_symbol *dst, uint32_t count, int32_
     else oo_symbol_terminate(dst, 0, 0);
 }
 
+/* Whether a Chinese character and a Latin letter (a consonant or a vowel)
+ * are side by side. */
+static int scripts_meet(const oo_sym *a, const oo_sym *b)
+{
+    const uint16_t f = a->flags, g = b->flags;
+    if (((f ^ g) & OO_TEXT_IDEOGRAPH) == 0 || !(f & g & 0x80)) return 0;
+    return ((f & OO_TEXT_IDEOGRAPH ? g : f) & 0x44) != 0;
+}
+
+/* OpenOrpheus's own, not in the original: Chinese is written without
+ * spaces, around its Latin words too, and the rules for those look for a
+ * word's ends (Windows in a row of characters was read as "windoss", and
+ * without its stress). The symbols not read yet, with a blank where the
+ * two scripts meet. */
+void oo_rules_part_scripts(oo_symbol *s)
+{
+    int32_t i, more = 0;
+    oo_sym *from, *to, *first;
+
+    for (i = 1; i < s->pending; ++i) more += scripts_meet(s->cur + i - 1, s->cur + i);
+    if (!more || !oo_symbol_room(s, more)) return;
+    OO_COVER("rules_part_scripts");
+    first = s->cur;
+    from = s->end + 1; /* the boundary, after the blank that ends the symbols */
+    to = from + more;
+    s->end += more;
+    s->pending += more;
+    for (;; --from) {
+        *to-- = *from;
+        if (from == first) break;
+        if (from <= first + (s->pending - more) - 1 && scripts_meet(from - 1, from)) {
+            const oo_char_table *t = (const oo_char_table *)*s->lang700 + s->kind;
+            *to = *from;
+            oo_sym_from_char(to, 32, t);
+            to->f0C = 0;
+            to->f0E = 0;
+            to->f10 = 0;
+            to->f12 = 32;
+            --to;
+        }
+    }
+}
+
 static const uint8_t k_word_default = '-'; /* A3s.dll 0x23444D88 */
 
 /* A3s.dll 0x23419DE0: GRAMMAR's words. The source's runs of letters and

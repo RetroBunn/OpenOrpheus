@@ -77,6 +77,7 @@ void oo_text_pipeline(oo_text_queue *q, int32_t n)
     st[12]->rules = lang_rules(st[12], 5);
     st[0]->rules = lang_rules(st[0], OO_RULES_EXC);
     oo_rules_stage_input(st[0], st[1], (uint32_t)n, 0x101);
+    oo_rules_part_scripts(st[1]); /* OpenOrpheus's own: Chinese only */
     st[1]->rules = lang_rules(st[1], 1);
     st[4]->rules = lang_rules(st[4], 6);
     st[5]->rules = lang_rules(st[5], 7);

@@ -84,6 +84,11 @@ int32_t oo_rules_run(oo_symbol *src, oo_symbol *dst, uint32_t count, int32_t fla
  * 0x23419DE0, 0x23418870, 0x23418BC0, 0x2341A260) */
 void oo_rules_stage(oo_symbol *src, oo_symbol *dst, int32_t flags);
 void oo_rules_stage_input(oo_symbol *src, oo_symbol *dst, uint32_t count, int32_t flags);
+/* OpenOrpheus's own (rules.c): a blank between a Chinese character and a
+ * Latin letter. The character tables of the languages written with both mark
+ * the characters with this flag, which no table of the original's has. */
+#define OO_TEXT_IDEOGRAPH 0x0400
+void oo_rules_part_scripts(oo_symbol *s);
 void oo_rules_words(oo_symbol *src, oo_symbol *dst, int32_t flags);
 void oo_rules_word_classes(oo_symbol *s, oo_symbol *words);
 void oo_rules_marks(oo_symbol *src, oo_symbol *dst);

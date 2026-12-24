@@ -509,6 +509,9 @@ def rule(text, key):
 # blanks are in the rules, not in the class: in a class's string a space is
 # any symbol but a letter.
 MARK = 'class {&} = + - *'
+# A character's flags: a letter, and one the engine parts from a Latin word
+# beside it (oo_rules_part_scripts, src/text/rules.c)
+CHARACTER = 0x0480
 GAPS = (r'\s', r'\s\s', r'\s\s\s')
 
 
@@ -608,10 +611,9 @@ def write_language(read, words, cut, usual, beside):
     gone = ({ord(c) for c in OLD} | OUR_CODES) - set(ours)
     # the characters
     kind, entries, tail = lang['chars']['DFTX']
-    known = {e[0] for e in entries}
     chars = {c: p for c, p in read.items() if 0x4E00 <= c <= 0x9FFF or c == 0x3007}
     chars.update({ord(c): p for c, p in UNITS.items()})
-    entries = entries + [(c, c, 0x0080) for c in chars if c not in known]
+    entries = [e for e in entries if e[0] not in chars] + [(c, c, CHARACTER) for c in chars]
     # the comma at full width is a comma, not the 、 of a list, whose name it had
     entries = [(c, 0x002C, f) if c == 0xFF0C else (c, to, f) for c, to, f in entries]
     entries = sorted(entries + sign_entries(entries))

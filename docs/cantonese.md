@@ -4,12 +4,12 @@ Orpheus 3.06's Cantonese (`10086`) was built on British English, and sounds like
 
 1. the sounds, the characters it reads, and its Latin text (done);
 2. the tones, how they change beside each other, and questions (done);
-3. readings by word;
+3. readings by word (done);
 4. numbers, dates, times, money and signs.
 
     python tools/cantonese.py write FOLDER
 
-writes the readings and Cantonese's sounds into `languages/10086` and `data/Language/10086`, from the tables in the tool and from UK English's rules and voices (`languages/00044`, `data/Language/00044`), and can be run again after a change to any of them. The folder has `Unihan_Readings.txt`, from Unicode's [Unihan.zip](https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip). Run `tools/langsrc.py check` after it. `python tools/cantonese.py tones` compares the tones with a speaker's curves.
+writes the readings and Cantonese's sounds into `languages/10086` and `data/Language/10086`, from the tables in the tool and from UK English's rules and voices (`languages/00044`, `data/Language/00044`), and can be run again after a change to any of them. The folder has `Unihan_Readings.txt` and `Unihan_Variants.txt`, from Unicode's [Unihan.zip](https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip), the three files of rime-cantonese and the corpus that `tools/cantonese_words.py` names. Run `tools/langsrc.py check` after it. `python tools/cantonese.py tones` compares the tones with a speaker's curves.
 
 No native speaker has checked any of it yet.
 
@@ -17,7 +17,7 @@ No native speaker has checked any of it yet.
 
 - Its sounds were British English's or close to them.
 - It read 8,510 of the 25,392 characters that Unihan gives a Cantonese reading in Unicode's first plane. The others were skipped without a sound: among them 嘅, 咗, 嚟, 冇, 喺, 哋, 啲, 嘢, 乜 and 嗰, some of the commonest of written Cantonese, and simplified characters.
-- 行 was the same in 銀行 and 行路, and still is: a character has one reading until the third step.
+- 行 was the same in 銀行 and 行路: a character had one reading.
 - The comma at full width had the name of the list's comma (、) in place of a pause.
 - The tones were nearly flat. The fifth and the sixth were the same, and the second, third and fourth differed by a few hertz at their ends.
 - Words in Latin letters were read by an old, shorter copy of British English's rules, which stressed every word alike ("my" and "is" as strongly as "name" and "John"), and with almost no melody.
@@ -33,7 +33,10 @@ No native speaker has checked any of it yet.
 | The tones | Li, Y. J., Lee, T. and Qian, Y. (2004). "F0 analysis and modeling for Cantonese text-to-speech", Speech Prosody 2004, Figures 5, 6 and 8 and Tables 1 and 2 | the six tones in running speech, each wherever it stands, first in a phrase and beside others: a woman, 1,200 sentences of newspapers, 79,528 syllables |
 | The tones said alone | Lee, W.-S. (2007). "Tone production by the speakers of different age-and-gender groups", Interspeech 2007, Figures 1 and 2 | the second, fourth and fifth of a syllable alone: two men |
 | Questions | Xu, B. R. and Mok, P. (2011). "Final rising and global raising in Cantonese intonation", 17th International Congress of Phonetic Sciences, pp. 2173-2176, Figure 1; Chen, S. and Mok, P. P. K. (2015). "Question intonation in Hong Kong English: interaction between Cantonese and English", 18th International Congress of Phonetic Sciences | how the last syllable of a question rises, and that nothing before it does (six speakers and nineteen); that questions with a word that asks need not (Chow 2006, as Chen and Mok report it) |
-| The readings | Unicode's Unihan database, `kCantonese` | each character's reading |
+| The readings | [rime-cantonese](https://github.com/rime/rime-cantonese), by the Cantonese Computational Linguistics Infrastructure Development Workgroup (CC BY 4.0), its files of characters and words of August 2026 and its counts of words | the words, each with its reading, and each character's |
+| | Unicode's Unihan database, `kCantonese` and `kSimplifiedVariant` | the characters rime-cantonese has no reading of, and the simplified forms |
+| How speakers read them | the [Hong Kong Cantonese Corpus](https://github.com/fcbond/hkcancor): Luke, K. K. and Wong, M. L. Y. (2015). "The Hong Kong Cantonese Corpus: design and uses", Journal of Chinese Linguistics (CC BY 4.0) | conversations and radio of 1997 and 1998, some 230,000 words, each with its reading as it was said: which reading a character with several has, the particles, and the measurements below, on a third of its files that the tool does not learn from |
+| A word's lengths | Chow, I. (2008). "Quantitative analysis of preboundary lengthening in Cantonese", Speech Prosody 2008 | how much longer a word's last syllable is than the same one inside a word: seven speakers |
 
 What has no source: the quality of the long vowels before an ending, which Zee's figures show somewhat nearer the middle (they have the open vowels' here); the vowel of 信 and 出, which the tables leave out (that of 靴 here); how long a p, t or k at a syllable's end is held (50 ms); the releases of b, g, p and k; the closures of the stops, which are Mandarin's, chosen by ear; m, n, ng, l, w, j and h.
 
@@ -87,9 +90,38 @@ A Cantonese question with a statement's words is one until its last syllable, wh
 
 A question with a word that asks (邊度, 乜嘢, 點解, 幾多 and others) or that ends in a particle (呀, 嗎, 咩, 呢 and others) keeps its tones to the end. The rules that know them are in `stgr.rules`. The first is not settled: some of Chen and Mok's nineteen speakers raised the end of the same question with 邊度 in one reading and not in another.
 
-What this step leaves: a question's last syllable that ends in p, t or k is over before its rise is, since the rise goes on through the closure; 嗎 has the first tone, Unihan's first reading, until the third step.
+A question's last syllable that ends in p, t or k is over before its rise is, since the rise goes on through the closure.
+
+## The words
+
+The engine reads the longest word that starts at each character, from 106,826 that the tool makes of rime-cantonese's 100,565: with the forms people write beside the list's (裡 and 裏, 俾 and 畀) and the simplified ones; without its phrases that end in a particle (返工啊), those of four characters or more that their parts already read alike, those of three that its counts do not have, and those that take the first part of the next word (你去邊 in 你去邊度), by the corpus's own words. Where the corpus's speakers agree on another reading of a word (six times or more, three quarters of them the same), it is theirs.
+
+A character that no word takes has the reading the speakers give it most when it stands alone, or the one its neighbours give it (嗰邊 bin1, 邊度 bin1, 裏邊 bin6), and rime-cantonese's or Unihan's where the corpus does not have it. The corpus writes a few words as nobody does now (喇 for 啦, 來 for 嚟, 哩 for 呢), so for nineteen characters its readings are not used.
+
+Through the engine, on the corpus's files kept for it (55,285 syllables, without those nineteen characters):
+
+| | Read as the speaker did |
+|---|---|
+| A character at a time, with Unihan's first reading, as after step 2 | 85.3% |
+| The words | 98.7% |
+
+95.8% of the words read end where one of the corpus's does.
+
+The commonest of what is left: 到, whose two tones (dou3, to, and dou2, managed to) depend on the sentence; 成, seng4 or sing4; 上, soeng6 or soeng5; and speakers' own habits (啱 as ngaam1).
+
+A word's syllables are joined, without the blank that words have between them, so that the engine's rules make those inside a word shorter. English's rules also weaken a word's first syllables and lengthen the vowels of a content word: with them a word's last syllable was 18% longer than those inside it, where Chow's speakers' is 9% longer, or 16% before a pause (1.5 and 2.7 hundredths of a sentence of six syllables). Cantonese's syllables therefore have a mark of their own, `)`, that no rule of UK English's writes, and `stpr.rules` gives them all one stress. Against the same syllables all said as words of one, a word's last is now 3% longer than those inside, and a word of one syllable 10%.
+
+### A question's particle
+
+呀 has two readings at a question's end: aa3 after a word that asks (你去邊度呀?), and aa4 when a statement is asked (你去呀?). 㗎 has gaa3 and gaa4 in the same way, 嘅 ge3 and ge2, 咋 zaa3 and zaa4. The word that asks can be any number of characters before, and the rules have no class for that, but one that goes back over a run of characters to the last: `stan.rules` puts two silent marks before a word that asks, the first of them no letter, where the run stops, and `sttp.rules` looks for them there. Besides the words of the last section it knows a verb or adjective asked with its opposite (去唔去, 貴唔貴), 有冇, 係咪, 未 and 定, and it tells 邊, 點 and 定 that ask from those in words (嗰邊, 三點, 一定).
+
+On the corpus's 1,124 questions that end in 啊 (aa3) or 呀 (aa4), all written with 呀, 93.1% are read as their speakers said them; always aa3 would be right in 73.8%. Most of the others have no word that asks and could be either.
+
+These marks change the particle only. A question like 你去唔去? without a particle still rises on its last syllable, as the yes-no questions of Chen and Mok's nineteen speakers do.
 
 ## Latin text
+
+People write them without a space around them (我用Windows電腦). The rules look for a word's ends, so there they read Windows as "windoss" and without its stress. Now the engine puts a blank between a Chinese character and a Latin letter (`oo_rules_part_scripts`, `src/text/rules.c`), and they are read as they are alone. Mandarin has the same change.
 
 Words in Latin letters are British English's, by its rules and voices as they are today: the whole of `languages/00044`, its phonemes and its first and second voices' sounds, whose timing tables John and Andy share. So Cantonese gets whatever is improved in UK English when the tool is run again.
 

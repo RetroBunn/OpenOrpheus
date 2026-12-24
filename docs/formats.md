@@ -178,6 +178,8 @@ This is the language's character set, the table `TTSGetCharSet` filters (`TTSGet
 | 4      | u32   | number of entries |
 | 8      | entries | 6 bytes each: `u16 char`, `u16 mapped char` **?**, `u16 class flags` |
 
+OpenOrpheus's Mandarin and Cantonese have a flag of its own on every Chinese character, 0x400, which no table of the original's uses: the engine puts a blank between one and a Latin letter beside it (`oo_rules_part_scripts`, `src/text/rules.c`).
+
 The class flags seen so far: `0x0100` for digits, `0x8200` for phrase-ending punctuation (CR, `!`), `0x0200` for space and tab, and `0x00C0`/`0x008C`/… for letters. The table sizes range from 173 entries (US English) to about 20,500 (Chinese, which accepts Chinese characters directly). Characters not in the table are read as spaces. Orpheus 3.06's Brazilian Portuguese table (00055) had no `í`, `ú`, `Í` or `Ú`, although its European Portuguese one (00351) had them; OpenOrpheus's has. `tools/corpus.py check-chars` uses this table.
 
 ## `.vcn`: the voice lists
