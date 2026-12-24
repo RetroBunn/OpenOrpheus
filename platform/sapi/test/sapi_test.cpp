@@ -289,7 +289,12 @@ static std::vector<short> engine_says(HMODULE e, const std::wstring &text, std::
 
 /* ---- the tests ---- */
 
-static const wchar_t *TEST_KEY = L"Software\\OpenOrpheusSapiTest";
+/* each width its own, so that both can run at once */
+#ifdef _WIN64
+static const wchar_t *TEST_KEY = L"Software\\OpenOrpheusSapiTest64";
+#else
+static const wchar_t *TEST_KEY = L"Software\\OpenOrpheusSapiTest32";
+#endif
 
 static ISpObjectToken *make_token(const std::wstring &name, const std::wstring &uid)
 {
