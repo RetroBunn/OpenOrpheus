@@ -14,7 +14,7 @@ The build does this for OpenOrpheus.dll (the target `OpenOrpheusData`, which run
 
 ## The files
 
-- `language.txt`: the language's name and number, the format's version and a word of the header whose use is not known.
+- `language.txt`: the language's name and number, the engine that reads it (3: the engine refuses a file with any other) and the language's own version, which the configuration program's Languages page shows. The 21 languages improved here are 4.00, the number Meridian One meant to give its next Croatian; Romanian, Malay, Lithuanian, Welsh and Cantonese, whose rules are the original's but for small corrections, keep its 3.02.
 - `chars.txt`: the four character tables (`DFTX` for the text, `DFPH` for phonemes, `DFPR` for prosody, `DFGR` for grammar). Each line is a character, the character it is read as, and its class flags in hex, which the classes below test. A character that is not printable is written `U+XXXX`, and so is `#`. A `tail` line keeps bytes that follow a table. A character the table lacks is read as a space: so was the curly apostrophe in every language (don’t as "don T", l’homme as "L homme"), until U+2018 and U+2019 were given the straight one's line.
 - Eight rule tables, one a file. The engine runs them in this order on each clause (`src/text/queue.c`):
 

@@ -74,8 +74,8 @@ static inline uint32_t oo_voice_entry_key(const oo_voice_entry *e)
 typedef struct oo_language_rec {
     int32_t id;         /* +0x00  its folder's number, e.g. 1 for 00001 */
     uint16_t name[64];  /* +0x04  the header's description */
-    int16_t version[2]; /* +0x84  the header's version, 3.3 */
-    int16_t f88;        /* +0x88  the low word of the header's +0x78 */
+    int16_t version[2]; /* +0x84  the engine's, 3, and the language's major part */
+    int16_t f88;        /* +0x88  the language's minor part (the header's +0x78) */
     uint8_t unk8A[2];
 } oo_language_rec;
 

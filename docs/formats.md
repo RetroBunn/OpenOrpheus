@@ -12,8 +12,9 @@ All integers are little-endian. Strings are UTF-16LE, NUL-padded.
 | 0x04   | wchar[16]   | Format name: `OrpheusUnit` (`.vcx`) or `Orpheus` (`.tts`)      |
 | 0x24   | wchar[8]    | Language code, e.g. `00001`                                    |
 | 0x34   | wchar[32]   | Description: `udb` in every `.vcx`, language name in `.tts`    |
-| 0x74   | u16, u16    | Format version, 3.3 in every file seen so far                  |
-| 0x78   | u32         | **?** 1 in `.vcx`; 3 in 00001.tts, 2 in 00086.tts               |
+| 0x74   | u16         | The engine's major version, 3: a file with another is refused  |
+| 0x76   | u16         | The file's own version, its major part: 3 in every original file |
+| 0x78   | u32         | Its minor part: 1 in every `.vcx`; in a `.tts` 3 for the Englishes, 2 for the others. The configuration program shows a language's as 3.03 or 3.02; OpenOrpheus's improved languages are 4.00 |
 | 0x7C   | u32         | Count: units (`.vcx`) or chunks (`.tts`), see below            |
 
 A directory entry is 12 bytes: `char tag[4]`, `u32 offset`, `u32 size`.

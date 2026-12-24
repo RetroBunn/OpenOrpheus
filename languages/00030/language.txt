@@ -1,6 +1,6 @@
 # Greek (00030): its rule file, 00030.tts, as source; tools/langsrc.py builds it (docs/languages.md).
 name Greek
 code 00030
-version 3.3
-# the header's word at 0x78: 3 in the English files, 2 in the others; what it is for is not known
-field78 2
+# the engine that reads it: 3, or the engine refuses the file
+engine 3
+version 4.00

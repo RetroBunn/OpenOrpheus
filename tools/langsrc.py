@@ -111,8 +111,8 @@ def read_tts(d):
     lang = {
         'name': wstr(d, 0x34, 0x74),
         'code': wstr(d, 0x24, 0x34),
-        'version': struct.unpack_from('<HH', d, 0x74),
-        'field78': u32(d, 0x78),
+        'engine': struct.unpack_from('<H', d, 0x74)[0],
+        'version': (struct.unpack_from('<H', d, 0x76)[0], u32(d, 0x78)),
     }
     n = u32(d, 0x7C)
     dirs = {}
@@ -309,7 +309,7 @@ def write_tts(lang):
     put_wstr(4, 0x20, 'Orpheus')
     put_wstr(0x24, 0x10, lang['code'])
     put_wstr(0x34, 0x40, lang['name'])
-    struct.pack_into('<HHII', b, 0x74, lang['version'][0], lang['version'][1], lang['field78'], len(DIRECTORY))
+    struct.pack_into('<HHII', b, 0x74, lang['engine'], *lang['version'], len(DIRECTORY))
     for i, tag in enumerate(DIRECTORY):
         struct.pack_into('<4sII', b, 0x80 + 12 * i, tag.encode('latin-1'), *where[tag])
     return bytes(b)
@@ -527,9 +527,9 @@ def write_source(lang, folder):
             lang['name'], lang['code'], lang['code']),
         'name %s' % lang['name'],
         'code %s' % lang['code'],
-        'version %d.%d' % lang['version'],
-        '# the header\'s word at 0x78: 3 in the English files, 2 in the others; what it is for is not known',
-        'field78 %d' % lang['field78'],
+        '# the engine that reads it: 3, or the engine refuses the file',
+        'engine %d' % lang['engine'],
+        'version %d.%02d' % lang['version'],
     ])
     lines = ['# %s: the character tables, a character a line: the character, what it maps to, its class flags.'
              % lang['name']]
@@ -575,11 +575,13 @@ def read_source(folder):
             lang['name'] = rest
         elif word == 'code':
             lang['code'] = rest.strip()
+        elif word == 'engine':
+            lang['engine'] = int(rest)
         elif word == 'version':
             a, b = rest.split('.')
+            if len(b) != 2:
+                raise SourceError('%s: a version has two digits after its point' % where)
             lang['version'] = (int(a), int(b))
-        elif word == 'field78':
-            lang['field78'] = int(rest)
         else:
             raise SourceError('%s: unknown %r' % (where, word))
     lang['chars'] = {}

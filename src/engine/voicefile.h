@@ -28,8 +28,8 @@ typedef struct oo_file_header {
     uint16_t format[16];      /* +0x04  "OrpheusUnit", "Orpheus" or "OrpheusExns" */
     uint16_t code[8];         /* +0x24  the language, e.g. "00001" */
     uint16_t description[32]; /* +0x34 */
-    uint16_t version[2];      /* +0x74  3.3 in every file seen */
-    uint32_t f78;             /* +0x78 */
+    uint16_t version[2];      /* +0x74  the engine's, 3, then the file's own major part */
+    uint32_t f78;             /* +0x78  and its minor part (docs/formats.md) */
 } oo_file_header;
 
 /* A character table of a .tts file (12 bytes on x86): 6-byte entries. */

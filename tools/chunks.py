@@ -25,9 +25,9 @@ def dump(path):
     d = open(path, 'rb').read()
     total, = struct.unpack_from('<I', d, 0)
     fmt, lang, desc = wstr(d, 0x04, 0x24), wstr(d, 0x24, 0x34), wstr(d, 0x34, 0x74)
-    vmaj, vmin, kind, count = struct.unpack_from('<HHII', d, 0x74)
+    engine, major, minor, count = struct.unpack_from('<HHII', d, 0x74)
     print(f"{path}: size field {total:#x} (file {len(d):#x}), format '{fmt}', "
-          f"lang '{lang}', desc '{desc}', ver {vmaj}.{vmin}, field78={kind}, count={count}")
+          f"lang '{lang}', desc '{desc}', engine {engine}, version {major}.{minor:02d}, count={count}")
     if fmt == 'OrpheusUnit':
         # count = number of units; u32 unit offsets follow; each unit has its own directory
         for u in range(count):
