@@ -2133,6 +2133,7 @@ static void tone_vectors(long rounds)
         oo_contour c[12];
         oo_tone_question q;
         const int32_t n = (int32_t)(rnd() % 13), percent = (int32_t)(rnd() % 101);
+        oo_tone_last last;
         int32_t k, j;
         memset(c, 0, sizeof c);
         for (k = 0; k < 11; ++k) q.raise[k] = (int16_t)(rnd() % 1201 - 200);
@@ -2151,6 +2152,11 @@ static void tone_vectors(long rounds)
             mix(&c[k].value0, sizeof c[k].value0);
             mix(c[k].value, sizeof c[k].value);
         }
+        memset(&last, 0, sizeof last);
+        last.high = (int16_t)(rnd() % 1001 - 200);
+        for (k = 0; k < 5; ++k) last.share[k] = (int16_t)(rnd() % 121 - 10);
+        oo_tone_raise_last(c, n, &last);
+        for (k = 0; k < n; ++k) mix(c[k].value, sizeof c[k].value);
     }
 }
 

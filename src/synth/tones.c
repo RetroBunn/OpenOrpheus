@@ -97,3 +97,16 @@ void oo_tone_raise(oo_contour *c, int32_t n, const oo_tone_question *q, int32_t 
         at = oo_add32(at, length);
     }
 }
+
+void oo_tone_raise_last(oo_contour *c, int32_t n, const oo_tone_last *q)
+{
+    int32_t k = n - 1, j;
+
+    while (k >= 0 && c[k].kind == -1 && c[k].count == 0) --k; /* the pauses after it */
+    if (k < 0 || c[k].kind != OO_TONE_TARGETS) return;
+    OO_COVER("tone_raise_last");
+    for (j = 0; j < c[k].count && j < 5; ++j) {
+        const int32_t way = oo_sub32(q->high, c[k].value[j]);
+        c[k].value[j] = oo_add32(c[k].value[j], oo_div_round(oo_imul32(way, q->share[j]), 100));
+    }
+}

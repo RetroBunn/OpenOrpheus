@@ -675,6 +675,8 @@ void oo_synth_build_positions(oo_synth *s, void *unit_synth)
         const oo_tone_question *q = (const oo_tone_question *)(const void *)s->voice->tton;
         if (q && q->mark == OO_TONE_QUESTION) {
             oo_tone_raise(s->contours, (int32_t)(c - s->contours), q, s->pitch.ending == 1 ? 100 : q->asked);
+        } else if (q && q->mark == OO_TONE_LAST && s->pitch.ending == 1) {
+            oo_tone_raise_last(s->contours, (int32_t)(c - s->contours), (const oo_tone_last *)(const void *)q);
         }
     }
     positions_pitch(s);

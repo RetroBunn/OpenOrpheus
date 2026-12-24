@@ -842,7 +842,7 @@ Mandarin (`00086`) was made again from measurements of native speakers and publi
 
 ## Cantonese
 
-Cantonese (`10086`) is being made again the same way: its sounds and the characters it reads are done, its tones, words and numbers are not. `tools/cantonese.py` writes it. Its English is UK English's, whole. `docs/cantonese.md` has its sources, what was measured and what is left.
+Cantonese (`10086`) is being made again the same way: its sounds, the characters it reads, its tones and its questions are done, its words and numbers are not. `tools/cantonese.py` writes it. Its English is UK English's, whole. `docs/cantonese.md` has its sources, what was measured and what is left.
 
 ## Hindi
 

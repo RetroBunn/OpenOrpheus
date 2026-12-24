@@ -30,7 +30,7 @@ OpenOrpheus carries them so that it works without an Orpheus installation, which
 
 * Mandarin's voices (Language/00086: Dave, Synth.vcx, and James, synth2.vcx): their Chinese sounds and tones, made by tools/mandarin.py from published measurements of native speakers (docs/mandarin.md), with its phoneme map. Their English sounds are as they were, with UK English's melody.
 
-* Cantonese's voices (Language/10086: John, Synth.vcx, and Andy, synth2.vcx): their Cantonese sounds, made by tools/cantonese.py from published measurements of Hong Kong speakers (docs/cantonese.md). Their English sounds and melody are UK English's (Language/00044).
+* Cantonese's voices (Language/10086: John, Synth.vcx, and Andy, synth2.vcx): their Cantonese sounds and tones, made by tools/cantonese.py from published measurements of Hong Kong speakers (docs/cantonese.md). Their English sounds and melody are UK English's (Language/00044).
 
 * The compact voices (Language/NNNNN/<voice>Compact.vcx: Brad Compact, Lucy Compact, Alan Compact, Carol Compact and Anders Compact): models of the natural voices' sounds, trained on their recordings here, and of their timing, learnt from their speech, made by tools/hmm/voice.py, with the formant voices' empty unit tables (docs/languages.md).
 

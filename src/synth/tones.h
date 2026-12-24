@@ -60,6 +60,23 @@ typedef struct oo_tone_question {
  * the record's: n contours, in order, with their final durations. */
 void oo_tone_raise(oo_contour *c, int32_t n, const oo_tone_question *q, int32_t percent);
 
+#define OO_TONE_LAST 0x7A04 /* the first word of the record below (0x7A03 is synth/accents.h's) */
+
+/* The question of a language that raises its last syllable alone, in the same
+ * place (Cantonese: docs/cantonese.md): the pitch it ends at, whatever its
+ * tone, and how far it is on its way there from the tone's own at each fifth
+ * of the word. A question with a word that asks has the tone's own. */
+typedef struct oo_tone_last {
+    int16_t mark;     /* OO_TONE_LAST */
+    int16_t high;     /* cents from the middle of the voice's range */
+    int16_t share[5]; /* percent */
+    int16_t unused[15];
+} oo_tone_last;
+
+/* Take the last of an utterance's words to the record's pitch, if it has a
+ * tone: n contours, in order, the pauses' among them. */
+void oo_tone_raise_last(oo_contour *c, int32_t n, const oo_tone_last *q);
+
 /* The word's contour from its tone's record, when its units have their final
  * durations (after oo_word_at_speed, at which point it must have no points):
  * five points, a fifth of the word each, so that the tones keep their shapes

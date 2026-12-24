@@ -3,6 +3,7 @@ languages/10086 and data/Language/10086 from the tables here
 (docs/cantonese.md).
 
     python tools/cantonese.py write FOLDER
+    python tools/cantonese.py tones
 
 Orpheus's Cantonese took its sounds from British English's, and had an old,
 shorter copy of its rules for words in Latin letters, with every word stressed
@@ -13,13 +14,14 @@ these phonemes, and no character one of English's.
 
 FOLDER has Unihan_Readings.txt, from Unicode's Unihan.zip
 (https://www.unicode.org/Public/UCD/latest/ucd/): the characters' readings
-(kCantonese, in Jyutping).
+(kCantonese, in Jyutping). `tones` compares the tones with a speaker's curves.
 
 A syllable is an initial, perhaps w, a nucleus with its tone and perhaps an
 ending: gwong2 is g w o2 ng. The engine takes a syllable's tone from the low
 four bits of its first phoneme flagged 0x800, so each nucleus is a phoneme for
 each tone, of the same sound.
 """
+import math
 import os
 import struct
 import sys
@@ -28,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import langsrc  # noqa: E402
 import mandarin as M  # noqa: E402
 import v2voices as V  # noqa: E402
+import vcx  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE, ENGLISH, MODELS = '10086', '00044', '00086'
@@ -50,7 +53,10 @@ CONSONANTS = [
 # a long vowel is a nucleus alone and another, shorter, before an ending
 NUCLEI = ['aa', 'aa-', 'aai', 'aau', 'a-', 'ai', 'au', 'e', 'e-', 'ei', 'eu', 'i', 'i-', 'iu', 'ik', 'o', 'o-', 'oi',
           'ou', 'u', 'u-', 'ui', 'uk', 'oe', 'oe-', 'eoi', 'eo-', 'yu', 'yu-', 'm', 'ng']
-TONES = range(1, 8)  # the six, and 7, the first of a syllable that ends in p, t or k (TTON's records)
+# the six tones, and the second, fourth and fifth of a syllable said alone, the
+# numbers of the voice's TTON's records (at most 15)
+TONES = range(1, 10)
+ALONE = {2: 7, 4: 8, 5: 9}
 CON = {n: chr(0x0400 + k) for k, (n, _, _) in enumerate(CONSONANTS)}
 
 
@@ -60,7 +66,7 @@ def nucleus(name, t):
 
 OURS = {ord(CON[n]): f for n, f, _ in CONSONANTS}
 OURS.update({ord(nucleus(n, t)): 0x0820 + t for n in NUCLEI for t in TONES})
-NAMES = [('Y' + n.upper().replace('-', 'Q') + str(t), nucleus(n, t), '%s, tone %d' % (n, t)) for n in NUCLEI for t in TONES] + \
+NAMES = [('Y' + n.upper().replace('-', 'Q') + str(t), nucleus(n, t), '%s, tone %s' % (n, {v: '%d alone' % k for k, v in ALONE.items()}.get(t, t))) for n in NUCLEI for t in TONES] + \
     [(n, CON[n], ex) for n, _, ex in CONSONANTS]
 
 # ---- the sounds ----
@@ -98,6 +104,111 @@ STOP_ENDING_MS = 50
 # s is between English's and Mandarin's (Zheng, University College London,
 # Table 2-4: 8041 Hz against 7321 and 8594); f is Mandarin's (7035 and 7140).
 HISS = {'YS': (1700, 2600, (34, 30, 46, 32, 42, 53)), 'YF': M.FRICATIVES['XF']}
+
+# ---- the tones ----
+# Each is a target the voice moves towards through the whole syllable from
+# wherever the one before left it, as Mandarin's (tools/mandarin.py): its rise
+# in cents a syllable, its height at the syllable's start in cents, and the
+# rate of the approach, a syllable. These are the ones that best fit, all
+# together, the curves of Li, Lee and Qian 2004 (a woman of Hong Kong, 1,200
+# sentences of newspapers): MEANS, each tone wherever it stands; FIRSTS, a
+# phrase's first; PAIRS, two together. Each is five sections of the voiced
+# part, taken as the last 85% of the syllable, as parts of the phrase's own
+# line. The third tone's rate is kept from falling below the sixth's: alone the
+# best is 4.2, no nearer (36.3 cents against 36.4), and after a fourth tone the
+# third would not come out of the sixth. MIDDLE is how far under that line the mean of her speech is (cents),
+# which is the voice's own pitch.
+TARGETS = {1: (0, 372, 11.9), 2: (1678, -1532, 6.5), 3: (0, -85, 7.4), 4: (0, -580, 8.2), 5: (876, -1053, 6.1), 6: (0, -282, 7.5)}
+STARTS = {1: 199, 2: -180, 3: 75, 4: -259, 5: -146, 6: -71}
+MIDDLE, VOICED = -77, 0.15
+OFTEN = {1: 0.253, 2: 0.126, 3: 0.161, 4: 0.171, 5: 0.064, 6: 0.226}  # their Table 1
+MEANS = {1: (1.152, 1.219, 1.242, 1.242, 1.232), 2: (0.918, 0.857, 0.867, 0.948, 1.028), 3: (1.019, 0.990, 0.957, 0.939, 0.939),
+         4: (0.910, 0.810, 0.738, 0.719, 0.728), 5: (0.929, 0.880, 0.848, 0.858, 0.900), 6: (0.957, 0.910, 0.868, 0.848, 0.848)}
+FIRSTS = {1: (1.200, 1.180, 1.189, 1.189, 1.159), 2: (0.858, 0.818, 0.858, 0.928, 0.978), 3: (1.029, 0.978, 0.969, 0.958, 0.939),
+          4: (0.827, 0.747, 0.717, 0.717, 0.717), 5: (0.888, 0.827, 0.827, 0.858, 0.877), 6: (0.939, 0.877, 0.868, 0.868, 0.858)}
+PAIRS = {
+    (4, 1): ((0.853, 0.762, 0.724, 0.718, 0.724), (0.943, 1.105, 1.174, 1.226, 1.233)),
+    (1, 4): ((1.142, 1.213, 1.246, 1.253, 1.233), (1.085, 0.884, 0.756, 0.724, 0.724)),
+    (4, 4): ((0.897, 0.808, 0.745, 0.719, 0.708), (0.737, 0.726, 0.708, 0.719, 0.737)),
+    (4, 5): ((0.877, 0.790, 0.726, 0.708, 0.708), (0.739, 0.745, 0.745, 0.808, 0.885)),
+    (5, 4): ((0.915, 0.858, 0.826, 0.832, 0.865), (0.882, 0.813, 0.737, 0.718, 0.718)),
+}
+# The tones a syllable alone changes: the mean of two men (Lee 2007, Figures 1
+# and 2), at each tenth, in cents from the voice's pitch, where the men's level
+# tones are nearest to those above. The second goes up to the first's height.
+SAID_ALONE = {2: (4, -132, -181, -173, -154, -119, -15, 161, 371, 443, 451), 4: (15, -131, -202, -261, -311, -357, -400, -438, -475, -489, -497),
+              5: (23, -147, -218, -221, -214, -180, -133, -77, -30, 13, 17)}
+# A question with a statement's words: its last syllable goes from its own tone
+# up to the first tone's height, this much of the way at each fifth (Xu and Mok
+# 2011, Figure 1: six speakers, the means over tones 2 to 6; the first ends no
+# higher than in a statement). The rest of the sentence is a statement's.
+QUESTION = (0, 0, 21, 75, 100)
+# One with a word that asks (Chow 2006, in Chen and Mok 2015) or with a particle
+# at its end, whose own tone it is (Xu and Mok), is a statement's to the end.
+ASKING = ['邊個', '邊度', '邊位', '邊處', '邊間', '邊啲', '邊隻', '邊種', '邊本', '邊日', '邊年', '邊條', '邊邊', '乜', '咩事', '做咩', '咩嘢', '點解', '點樣',
+          '點算', '點做', '點先', '點可', '點會', '點知', '點去', '點搞', '點講', '點呀', '幾多', '幾時', '幾點', '幾耐', '幾錢', '幾歲', '幾個', '幾號', '幾遠', '幾大',
+          '幾高', '幾長', '誰', '谁', '什麼', '什么', '甚麼', '怎', '為何', '为何', '如何', '多少', '何時', '何时', '何處', '哪']
+PARTICLES = '呀啊嗎吗咩呢㗎架嘎吖喎啩咋喇啦嘞囉咯噃嘛'
+
+
+def tone_record(t, wider):
+    """A tone's record in TTON (src/synth/tones.h), at the voice's own
+    intonation setting."""
+    alone = {v: k for k, v in ALONE.items()}.get(t)
+    slope, height, rate = TARGETS[alone or t]
+    height -= MIDDLE
+    target, pitch, moving = [], [], []
+    for k in range(1, 6):
+        p, v = M.approach(k / 5, rate)
+        if alone:
+            curve = SAID_ALONE[alone]
+            at = curve[2 * k] - p * curve[0] - v * (curve[1] - curve[0]) * 10
+        else:
+            at = slope * k / 5 + height - p * height - v * slope
+        target.append(round(at / wider))
+        pitch.append(round(1000 * p))
+        moving.append(round(1000 * v))
+    start, speed = (SAID_ALONE[alone][0], (SAID_ALONE[alone][1] - SAID_ALONE[alone][0]) * 10) if alone else (STARTS[t] - MIDDLE, 0)
+    return [0x7A01, round(start / wider), round(speed / wider), 0] + target + pitch + moving + [0, 0, 0]
+
+
+def say(tones, start=None):
+    """The pitch and speed at the end of each syllable, and its pitch at each
+    fifth from its start (cents), as the engine makes them (oo_tone_contour)."""
+    r = tone_record(tones[0], 1)
+    at, speed = start or (r[1], r[2])
+    out = []
+    for t in tones:
+        r = tone_record(t, 1)
+        points = [at] + [r[4 + k] + round((at * r[9 + k] + speed * r[14 + k]) / 1000) for k in range(5)]
+        out.append(points)
+        at, speed = points[5], (points[5] - points[4]) * 5
+    return out, (at, speed)
+
+
+def compare_tones():
+    def sections(points):
+        at = [5 * (VOICED + (1 - VOICED) * (k + 0.5) / 5) for k in range(5)]
+        return [points[int(x)] + (x - int(x)) * (points[int(x) + 1] - points[int(x)]) for x in at]
+
+    def show(what, ours, hers):
+        hers = [1200 * math.log2(h) - MIDDLE for h in hers]
+        off.extend(o - h for o, h in zip(ours, hers))
+        print('%-14s hers %s\n%14s ours %s' % (what, ' '.join('%5d' % h for h in hers), '', ' '.join('%5d' % o for o in ours)))
+
+    off, usual = [], (0, 0)
+    for _ in range(12):  # what an average syllable leaves
+        ends = [(OFTEN[t], say([t], usual)[1]) for t in OFTEN]
+        usual = tuple(sum(w * e[k] for w, e in ends) for k in (0, 1))
+    for t in MEANS:
+        show('tone %d' % t, sections(say([t], usual)[0][0]), MEANS[t])
+    for t in FIRSTS:
+        show('first, %d' % t, sections(say([t])[0][0]), FIRSTS[t])
+    for (a, b), (one, two) in PAIRS.items():
+        said = say([a, b], usual)[0]
+        show('%d before %d' % (a, b), sections(said[0]), one)
+        show('%d after %d' % (b, a), sections(said[1]), two)
+    print('off by %.0f cents (the mean square\'s root)' % math.sqrt(sum(x * x for x in off) / len(off)))
 
 
 def build(name, english, model):
@@ -168,7 +279,11 @@ def build(name, english, model):
         new2 += units[c]
     words = [len(new1)] + new1 + [len(new2)] + [x for e in new2 for x in e] + [rest[0]] + [x for r in records for x in r] + \
         list(rest[1 + M.REC * count:])
-    made = {'SPKR': struct.pack('<%dh' % len(words), *words)}
+    # the tones: each one's record, after the questions' in the place of 0's
+    wider = struct.unpack_from('<I', dict(chunks)['VOHI'], vcx.FIELDS['intonation'][0])[0] / 50  # 50 is as written (oo_pitch_at)
+    question = struct.pack('<22h', 0x7A04, round((TARGETS[1][1] - MIDDLE) / wider), *QUESTION, *[0] * 15)
+    tton = question + b''.join(struct.pack('<22h', *tone_record(t, wider)) for t in TONES)
+    made = {'SPKR': struct.pack('<%dh' % len(words), *words), 'TTON': tton}
     made.update(M.latin_melody(chunks, english))
     with open(path, 'wb') as f:
         f.write(V.write_voice(header, [(t, made.get(t, c)) for t, c in chunks]))
@@ -199,8 +314,6 @@ def syllable(said):
         vowel = 'oe'
     if vowel not in NUCLEI:
         raise ValueError(said)
-    if ending in ('p', 't', 'k') and tone == 1:
-        tone = 7
     first = {'gw': ['YG', 'YW'], 'kw': ['YK', 'YW'], '': []}.get(start, ['Y' + start.upper()])
     last = {'': '', 'm': 'YMM', 'n': 'YNN', 'ng': 'YGG', 'p': 'YPP', 't': 'YTT', 'k': 'YKK'}[ending]
     return '+' + ''.join(CON[c] for c in first) + nucleus(vowel, tone) + (CON[last] if last else '')
@@ -245,6 +358,22 @@ def write_language(read):
     for k, rules in groups:
         if k in ((ord('+'),), (ord('-'),)):
             rules[:0] = [M.rule('%s[%s] = "%s"' % (CON[e], chr(k[0]), chr(k[0])), k) for e in ('YMM', 'YNN', 'YGG', 'YPP', 'YTT', 'YKK')]
+    # a second, fourth or fifth tone alone: no syllable before it nor after
+    value, groups = lang['tables']['STPP']
+    for n in NUCLEI:
+        for t, to in ALONE.items():
+            c = nucleus(n, t)
+            key = (ord(c),)
+            rules = ['[%s]{:}%s{&} = "%s"' % (c, g, c) for g in ('',) + M.GAPS] + ['{#}{:}%s+{:}[%s] = "%s"' % (g, c, c) for g in M.GAPS]
+            groups.append((key, [M.rule(r, key) for r in rules + ['[%s] = "%s"' % (c, nucleus(n, to))]]))
+    lang['tables']['STPP'] = (value, groups)
+    # the questions that are a statement's to the end
+    value, groups = lang['tables']['STGR']
+    asks = ASKING + [p + '?' for p in PARTICLES]
+    for c in sorted({w[0] for w in asks}):
+        words = sorted((w for w in asks if w[0] == c), key=lambda w: (-len(w), w))
+        groups.append(((ord(c),), [M.rule('[%s]%s = "q"' % (w.rstrip('?'), '?' if w.endswith('?') else ''), (ord(c),)) for w in words]))
+    lang['tables']['STGR'] = (value, groups)
     langsrc.write_source(lang, LANG)
     print('%d characters read' % len(read))
 
@@ -270,5 +399,7 @@ def write(folder):
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == 'write':
         write(sys.argv[2])
+    elif sys.argv[1:] == ['tones']:
+        compare_tones()
     else:
         raise SystemExit(__doc__)
