@@ -28,6 +28,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cantonese_numbers  # noqa: E402
 import cantonese_words as W  # noqa: E402
 import langsrc  # noqa: E402
 import mandarin as M  # noqa: E402
@@ -64,6 +65,8 @@ CON = {n: chr(0x0400 + k) for k, (n, _, _) in enumerate(CONSONANTS)}
 
 # A syllable's mark of stress, one that no rule of UK English's writes
 MARK = ')'
+
+N = cantonese_numbers.Numbers()
 
 
 def nucleus(name, t):
@@ -368,7 +371,18 @@ def asking(simple, often):
     return out
 
 
-def write_language(read, words, near, simple, often):
+def has_digits(r):
+    """Whether a rule is for numbers: a digit, or one of the classes of digits, in it."""
+    return any(chr(c).isdigit() or c - 0xE700 in map(ord, '?$*<^') for part in r[:3] for c in part)
+
+
+def spoken(text, words, usual, near):
+    """A name's phonemes, by words."""
+    said = W.read(text, words, usual, near)
+    return ' '.join(''.join(map(syllable, said[a:a + n])) for a, n in W.segment(text, words))
+
+
+def write_language(read, words, usual, near, simple, often):
     mine = langsrc.read_source(LANG)
     lang = langsrc.read_source(os.path.join(ROOT, 'languages', ENGLISH))
     for k in ('name', 'code', 'engine', 'version'):
@@ -381,7 +395,7 @@ def write_language(read, words, near, simple, often):
     entries = [(c, 0x002C, f) if c == 0xFF0C else (c, to, f) for c, to, f in entries]
     entries = [e for e in entries if e[0] not in read] + [(c, c, M.CHARACTER) for c in read]
     entries = [e for e in entries if chr(e[0]) not in ASKS] + [(ord(ASKS[0]), ord(ASKS[0]), 0), (ord(ASKS[1]), ord(ASKS[1]), 0x0080)]
-    lang['chars']['DFTX'] = (kind, sorted(entries), tail)
+    lang['chars']['DFTX'] = (kind, sorted(entries + M.sign_entries(entries, N)), tail)
     kind, entries, tail = lang['chars']['DFPH']
     lang['chars']['DFPH'] = (kind, sorted(entries + [(c, c, f) for c, f in OURS.items()]), tail)
     value, groups = lang['tables']['STTP']
@@ -405,12 +419,20 @@ def write_language(read, words, near, simple, often):
     groups += [((ord(c),), [M.rule('[%s] = ""' % c, (ord(c),))]) for c in ASKS]
     # the full stop, and the comma of a list
     groups += [((ord(c),), [M.rule('[%s] = "%s"' % (c, to), (ord(c),))]) for c, to in (('。', '.'), ('、', ','))]
-    lang['tables']['STTP'] = (value, groups)
-    # the marks before the words that ask
+    # the digits and the signs, but for English's ordinals; a sign that English reads is Cantonese's to read
+    english = [next(r[3] for r in dict(groups)[(ord(str(d)),)] if 0xE72F in r[0]) for d in range(10)]
+    english = [''.join(map(chr, r)).strip() for r in english]
+    groups = [(k, [r for r in rules if 0xE72F in r[0]] if k[0] in map(ord, N.READ + '$') and len(k) == 1 else rules) for k, rules in groups]
+    lang['tables']['STTP'] = (value, M.sign_groups(groups, N, lambda text: spoken(text, words, usual, near), english))
+    # the numbers, the dates, the units, in place of English's; and the marks before the words that ask
     value, groups = lang['tables']['STAN']
-    for c, rules in sorted(asking(simple, often).items()):
-        groups.append(((ord(c),), [M.rule(r, (ord(c),)) for r in rules]))
-    lang['tables']['STAN'] = (value, groups)
+    ours = {(ord(c),): [M.rule(r, (ord(c),)) for r in rules] for c, rules in N.groups().items()}
+    for c, rules in asking(simple, often).items():
+        ours.setdefault((ord(c),), []).extend(M.rule(r, (ord(c),)) for r in rules)
+    fractions = [(ord(c),) for c in '½¼¾']
+    groups = [(k, rules) for k, rules in groups if not chr(k[0]).isdigit() and k not in fractions]
+    groups = [(k, [r for r in rules if not has_digits(r)] + ours.pop(k, [])) for k, rules in groups]
+    lang['tables']['STAN'] = (value, [g for g in groups if g[1]] + sorted(ours.items()))
     # a second, fourth or fifth tone alone: no syllable before it nor after
     value, groups = lang['tables']['STPP']
     for n in NUCLEI:
@@ -451,7 +473,7 @@ def write(folder):
     W.measure(folder, words, usual, near)
     simple = W.simplified(folder)
     often = {v for c in W.often(folder) + list(OR_NOT) for v in (c, simple.get(c, c)) if ord(v) in read}
-    write_language(read, words, near, simple, often)
+    write_language(read, words, usual, near, simple, often)
     print('%d words' % len(words))
     for names in VOICES:
         build(*names)

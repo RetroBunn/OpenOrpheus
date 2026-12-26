@@ -397,7 +397,7 @@ The text classes' virtual methods, which the rule interpreter calls through the 
 | 0x23417F80 | `oo_isymbol_room`      | src/text/classes.c | verified | ISYMBOL's, PROSODY's |
 | 0x23417F10 | `oo_isymbol_terminate` | src/text/classes.c | verified | Method 5: a space and a boundary, uncounted |
 | 0x2341A730 | `oo_isymbol_add_chars` | src/text/classes.c | verified | Method 6: characters as symbols through the class's character table |
-| 0x23419630 | `oo_isymbol_take`      | src/text/classes.c | verified | Method 7 of TEXTS and PROSODY: 130856 times |
+| 0x23419630 | `oo_isymbol_take`      | src/text/classes.c | verified | Method 7 of TEXTS and PROSODY: 130856 times. The original's quirk, kept: what a symbol deleted just before carried (parameter changes, index marks) is not added to this one but left for the next symbol that a rule writes, so an index mark placed inside a number before a digit that says nothing ("It is 1,200 today." with a mark at every character) comes one place late, and the text's last mark may not come at all |
 | 0x23418970 | `oo_grammar_take`      | src/text/classes.c | verified | GRAMMAR's |
 | 0x23418EA0 | `oo_phoneme_take`      | src/text/classes.c | verified | PHONEME's: from TEXTS it gathers flags and counts into newline and phrase-end symbols; the phrase end only compared |
 | 0x234181A0 | `oo_symbol_copy`       | src/text/classes.c | verified | Also from the original (`0x2341EDB0`): 270482 times |
@@ -410,7 +410,7 @@ The rule interpreter, the stages it runs and the queue's pump (`docs/formats.md`
 |------------|------------------------|--------------------|----------|-------|
 | 0x2341F5C0 | `oo_text_queue_pump`   | src/text/queue.c   | verified | Every tick: 37428 times, 834 with text waiting. Also from `TTSTTP` (417 times) |
 | 0x23419A60 | `oo_text_scan_input`   | src/text/queue.c   | verified | The input's next clause, read again through the character table; a symbol that changes the voice selects it (586 times) |
-| 0x2341EEC0 | `oo_text_pipeline`     | src/text/queue.c   | verified | The 13 stages and their rule tables: 834 times. After the first, OpenOrpheus's own `oo_rules_part_scripts` (`src/text/rules.c`) puts a blank between a Chinese character and a Latin letter beside it, by a flag no character table of the original's has (`docs/formats.md`) |
+| 0x2341EEC0 | `oo_text_pipeline`     | src/text/queue.c   | verified | The 13 stages and their rule tables: 834 times. After the first, and again once numbers are written out, OpenOrpheus's own `oo_rules_part_scripts` (`src/text/rules.c`) puts a blank between a Chinese character and a Latin letter beside it, by a flag no character table of the original's has (`docs/formats.md`) |
 | 0x2341F080 | `oo_text_queue_output` | src/text/queue.c   | verified | The phonemes to the unit queue: 417 times. It takes as many as the last stage asked room for (+0x3C), not the count it wrote |
 | 0x2341ABA0 | `oo_rules_run`         | src/text/rules.c   | verified | A stage's rule table over its symbols: 15516 times. Parameter 2 (Spelling), 15 and 16 choose the indexes |
 | 0x2341AA50 | `oo_rules_try`         | src/text/rules.c   | verified | One rule at the cursor: 3.1 million times. It asks the skim before it resets the class tests' letter, so it sees the letter the last try left |

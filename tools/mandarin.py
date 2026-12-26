@@ -46,7 +46,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import langsrc  # noqa: E402
-import mandarin_numbers as N  # noqa: E402
+import mandarin_numbers  # noqa: E402
 import mandarin_words as W  # noqa: E402
 import v2voices as V  # noqa: E402
 import vcx  # noqa: E402
@@ -512,6 +512,7 @@ MARK = 'class {&} = + - *'
 # A character's flags: a letter, and one the engine parts from a Latin word
 # beside it (oo_rules_part_scripts, src/text/rules.c)
 CHARACTER = 0x0480
+N = mandarin_numbers.Numbers()
 GAPS = (r'\s', r'\s\s', r'\s\s\s')
 
 
@@ -567,32 +568,32 @@ def spoken(text, words, usual):
                    for a, n in W.segment(text, words))
 
 
-def sign_entries(entries):
+def sign_entries(entries, N):
     """The character table's entries for the signs and the letters and digits
     at full width that it lacks: as the same ones at half width, or as a blank
     that STTP's rules read."""
     have = {e[0]: e for e in entries}
     more = set(N.NAMES) | set(N.PAUSES) | set(N.RANGE) | {c for u, _ in N.UNITS for c in u} | \
-        {s for s, _ in N.BETWEEN} | {s for s, _ in N.MONEY} | {'−', '‰'}
+        {s for s, _ in N.BETWEEN} | {c for s, _ in N.MONEY for c in s} | {'−', '‰'}
     out = [(ord(c), ord(c), 0x0001) for c in sorted(more - set(N.FULL)) if ord(c) not in have]
     have.update({e[0]: e for e in out})
     return out + [(ord(c),) + tuple(have[ord(like)][1:]) for c, like in N.FULL.items()
                   if ord(c) not in have and ord(like) in have]
 
 
-def sign_groups(groups, words, usual):
+def sign_groups(groups, N, say, english):
     """STTP's groups for the digits, typed or left by STAN, after English's
     ordinals (21ST), and for the signs: their names alone, and in a text a
     comma's pause for a dash or dots and nothing for the others, but for those
-    that are read (≈, ℃)."""
+    that are read (≈, ℃). say: a text's phonemes; english: the digits' names."""
     have = dict(groups)
     for d in range(10):
         k = (ord(str(d)),)
         ordinals = [r for r in have.get(k, []) if any(chr(c).isalpha() for c in r[1] + r[2] if c < 0x100)]
         ordinals = [r for r in ordinals if len(r[2]) < 3 or r[0]]  # not those added below, by an earlier run
-        ordinals += [rule('[%d]%s%s{ } = "%s"' % (d, '{?}' * n, x, ENGLISH_DIGITS[d]), k)
+        ordinals += [rule('[%d]%s%s{ } = "%s"' % (d, '{?}' * n, x, english[d]), k)
                      for n in (3, 2, 1, 0) for x in ('ST', 'ND', 'RD', 'TH')]
-        have[k] = ordinals + [rule('[%d] = "%s"' % (d, phonemes(usual['零一二三四五六七八九'[d]])), k)]
+        have[k] = ordinals + [rule('[%d] = "%s"' % (d, say('零一二三四五六七八九'[d])), k)]
     for c, name in N.NAMES.items():
         k = (ord(c),)
         old = [r for r in have.get(k, []) if 0xE72F not in r[0]]
@@ -600,8 +601,8 @@ def sign_groups(groups, words, usual):
             if c in N.PAUSES:
                 old = [rule('%s[%s] = ""' % (c, c), k), rule('[%s] = ","' % c, k)]
             else:
-                old = [rule('[%s] = "%s"' % (c, spoken(name, words, usual) if c in N.READ else ' '), k)]
-        have[k] = [rule('{/}[%s] = "%s "' % (N.esc(c), spoken(name, words, usual)), k)] + old
+                old = [rule('[%s] = "%s"' % (c, say(name) if c in N.READ else ' '), k)]
+        have[k] = [rule('{/}[%s] = "%s "' % (N.esc(c), say(name)), k)] + old
     return list(have.items())
 
 
@@ -616,7 +617,7 @@ def write_language(read, words, cut, usual, beside):
     entries = [e for e in entries if e[0] not in chars] + [(c, c, CHARACTER) for c in chars]
     # the comma at full width is a comma, not the 、 of a list, whose name it had
     entries = [(c, 0x002C, f) if c == 0xFF0C else (c, to, f) for c, to, f in entries]
-    entries = sorted(entries + sign_entries(entries))
+    entries = sorted(entries + sign_entries(entries, N))
     lang['chars']['DFTX'] = (kind, entries, tail)
     kind, entries, tail = lang['chars']['DFPH']
     entries = [e for e in entries if e[0] not in gone and e[0] not in ours] + [(c, c, f) for c, f in ours.items()]
@@ -664,7 +665,7 @@ def write_language(read, words, cut, usual, beside):
         groups.append((k, rules + [rule('[%s] = "%s"' % (ch, said), k)]))
     if starting:
         raise SystemExit('words that start with characters not read: %s' % ' '.join(sorted(starting)))
-    lang['tables']['STTP'] = (value, sign_groups(groups, words, usual))
+    lang['tables']['STTP'] = (value, sign_groups(groups, N, lambda text: spoken(text, words, usual), ENGLISH_DIGITS))
     # the numbers, the dates, the units
     value, groups = lang['tables']['STAN']
     ours_too = N.groups()

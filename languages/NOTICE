@@ -45,7 +45,7 @@ The words in Cantonese's rule file (10086/sttp.rules), and most of its character
 Unicode's data
 --------------
 
-Each character's reading in 00086/sttp.rules and 10086/sttp.rules is from Unicode's Unihan database. How Mandarin's and Hindi's rules (00086/stan.rules, 00091/stan.rules) write out numbers, dates, units, currencies and signs follows its Common Locale Data Repository (CLDR), whose names they have. Both are under this licence:
+Each character's reading in 00086/sttp.rules and 10086/sttp.rules is from Unicode's Unihan database. How Mandarin's, Cantonese's and Hindi's rules (00086/stan.rules, 10086/stan.rules, 00091/stan.rules) write out numbers, dates, units, currencies and signs follows its Common Locale Data Repository (CLDR), whose names they have. Both are under this licence:
 
   UNICODE LICENSE V3
 

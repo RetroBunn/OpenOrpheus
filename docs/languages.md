@@ -14,7 +14,7 @@ The build does this for OpenOrpheus.dll (the target `OpenOrpheusData`, which run
 
 ## The files
 
-- `language.txt`: the language's name and number, the engine that reads it (3: the engine refuses a file with any other) and the language's own version, which the configuration program's Languages page shows. The 21 languages improved here are 4.00, the number Meridian One meant to give its next Croatian; Romanian, Malay, Lithuanian, Welsh and Cantonese, whose rules are the original's but for small corrections, keep its 3.02.
+- `language.txt`: the language's name and number, the engine that reads it (3: the engine refuses a file with any other) and the language's own version, which the configuration program's Languages page shows. The 22 languages improved here are 4.00, the number Meridian One meant to give its next Croatian; Romanian, Malay, Lithuanian and Welsh, whose rules are the original's but for small corrections, keep its 3.02.
 - `chars.txt`: the four character tables (`DFTX` for the text, `DFPH` for phonemes, `DFPR` for prosody, `DFGR` for grammar). Each line is a character, the character it is read as, and its class flags in hex, which the classes below test. A character that is not printable is written `U+XXXX`, and so is `#`. A `tail` line keeps bytes that follow a table. A character the table lacks is read as a space: so was the curly apostrophe in every language (don’t as "don T", l’homme as "L homme"), until U+2018 and U+2019 were given the straight one's line.
 - Eight rule tables, one a file. The engine runs them in this order on each clause (`src/text/queue.c`):
 
@@ -842,7 +842,7 @@ Mandarin (`00086`) was made again from measurements of native speakers and publi
 
 ## Cantonese
 
-Cantonese (`10086`) is being made again the same way: its sounds, the characters it reads, its tones, its questions and its words are done, its numbers are not. `tools/cantonese.py` writes it, with `tools/cantonese_words.py`. Its English is UK English's, whole. `docs/cantonese.md` has its sources, what was measured and what is left.
+Cantonese (`10086`) was made again the same way, from measurements of Hong Kong speakers: its sounds, the characters it reads, its tones, its questions, its words and its numbers. `tools/cantonese.py` writes it, with `tools/cantonese_words.py` and `tools/cantonese_numbers.py`. Its English is UK English's, whole. `docs/cantonese.md` has its sources, what was measured and what is left.
 
 ## Hindi
 

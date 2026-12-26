@@ -87,6 +87,7 @@ void oo_text_pipeline(oo_text_queue *q, int32_t n)
     oo_rules_word_classes(st[11], st[1]);
     st[1]->rules = lang_rules(st[1], 0);
     oo_rules_stage(st[1], st[2], 0x201);
+    oo_rules_part_scripts(st[2]); /* the same, for the numbers written out (5G) */
     st[2]->rules = &(*st[2]->header)->stva;
     oo_rules_stage(st[2], st[3], 1);
     st[3]->rules = lang_rules(st[3], 2);

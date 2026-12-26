@@ -38,6 +38,15 @@ PARTICLES = '呀啊嘅咋㗎呢嗎吗喎喇啦'
 NO_PARTICLE = '哎呀 騎呢 骑呢 升呢 哈喇 卡喇 大喇喇 誇喇喇 夸喇喇 唿喇喇 离离喇喇 離離喇喇 格子呢 臺面呢 台面呢 斜紋軟呢 斜纹软呢 飛哩啡呢 飞哩啡呢'.split()
 # Tenths (八成) are sing4, a whole one (成個) is seng4
 TENTHS = '一二兩两三四五六七八九十幾几'
+# 零 is ling4, the digit, but leng4 in 百零蚊, a hundred dollars odd: between
+# these; and 分 is fan6 in a fraction (四分之三), before 之 and these
+ODD = ('十百千萬万個个', '蚊鐘钟月日度歲岁線线囖萬万人年'), ('點点', '鐘钟囖')
+PARTS = '一二三四五六七八九十百千零兩两幾几'
+# 呢 is ne1, a particle, but ni1, this, before a measure word or a number (the
+# corpus writes it 哩, and its speakers say ni1 in 973 of 975)
+THIS = '個啲樣度份件隻張種本套間句科部條排下招段行類方支架粒團邊餅項筆班疊課位場次首封對雙把杯棟期層區所片批輪屆世處頭便陣' \
+    '年日晚刻座台臺檯枱塊頁盒箱包袋樽瓶碗碟煲鍋盆餐頓節堂集齣幅幢棵朵枝群組隊代回番鋪味道面裏裡輩戶家名單宗款系級號站' \
+    '一二兩三四五六七八九十百千幾'
 # Words it lacks
 AS_SAID = {'卡拉': 'kaa1 laa1'}  # OK
 # Words the list writes one way and people another: the character of the list,
@@ -223,6 +232,8 @@ def load(folder, can_say):
         if n >= ENOUGH and n / sum(v.values()) >= AGREED and not SPELT & set(w) and all(map(can_say, said)):
             words[w] = list(said)
     words.update((w, said.split()) for w, said in AS_SAID.items())
+    for w, said in words.items():
+        words[w] = ['ni1' if c == '呢' and p == 'nei1' else p for c, p in zip(w, said)]
     count = counts(folder)
     # the same words as people write them, and in simplified characters
     for w in sorted(words, key=lambda w: (-count.get(w, 0), w)):
@@ -241,6 +252,9 @@ def load(folder, can_say):
     def characters():
         usual, rules = alone(folder, words, single)
         rules['成'] = [((1, 0, n), 'sing4') for n in TENTHS] + rules.get('成', [])
+        usual['零'], rules['零'] = 'ling4', [((1, 1, a + b), 'leng4') for before, after in ODD for a in before for b in after]
+        rules['呢'] = [((0, 1, n), 'ni1') for c in THIS for n in dict.fromkeys((c, simple.get(c, c)))] + rules.get('呢', [])
+        rules['分'] = [((0, 2, '之' + n), 'fan6') for n in PARTS] + rules.get('分', [])
         for c, to in list(simple.items()) + list(WRITTEN.items()):
             if to not in best and c in usual:
                 usual[to] = usual[c]

@@ -152,7 +152,7 @@ Measured on g2pM's test sentences, which the tool does not learn from and which 
 
 g2pM's own neural network has 97.3%, by its paper.
 
-A word in Latin letters beside a character, without a space, is read as it is alone: the engine puts a blank between the two (`docs/cantonese.md`, "Latin text").
+A word in Latin letters beside a character, without a space, is read as it is alone: the engine puts a blank between the two (`docs/cantonese.md`, "Latin text"), and again once numbers are written out, so that the letters of 5G and 128GB are read by name.
 
 ## Questions
 

@@ -1,15 +1,15 @@
 # Cantonese
 
-Orpheus 3.06's Cantonese (`10086`) was built on British English, and sounds like it. OpenOrpheus is making it again from published measurements of Hong Kong speakers, a step at a time, as it did Mandarin (`docs/mandarin.md`):
+Orpheus 3.06's Cantonese (`10086`) was built on British English, and sounds like it. OpenOrpheus has made it again from published measurements of Hong Kong speakers, a step at a time, as it did Mandarin (`docs/mandarin.md`):
 
 1. the sounds, the characters it reads, and its Latin text (done);
 2. the tones, how they change beside each other, and questions (done);
 3. readings by word (done);
-4. numbers, dates, times, money and signs.
+4. numbers, dates, times, money, units and signs (done).
 
     python tools/cantonese.py write FOLDER
 
-writes the readings and Cantonese's sounds into `languages/10086` and `data/Language/10086`, from the tables in the tool and from UK English's rules and voices (`languages/00044`, `data/Language/00044`), and can be run again after a change to any of them. The folder has `Unihan_Readings.txt` and `Unihan_Variants.txt`, from Unicode's [Unihan.zip](https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip), the three files of rime-cantonese and the corpus that `tools/cantonese_words.py` names. Run `tools/langsrc.py check` after it. `python tools/cantonese.py tones` compares the tones with a speaker's curves.
+writes the readings and Cantonese's sounds into `languages/10086` and `data/Language/10086`, from the tables in the tool, in `tools/cantonese_words.py` and in `tools/cantonese_numbers.py`, and from UK English's rules and voices (`languages/00044`, `data/Language/00044`), and can be run again after a change to any of them. The folder has `Unihan_Readings.txt` and `Unihan_Variants.txt`, from Unicode's [Unihan.zip](https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip), the three files of rime-cantonese and the corpus that `tools/cantonese_words.py` names. Run `tools/langsrc.py check` after it. `python tools/cantonese.py tones` compares the tones with a speaker's curves.
 
 No native speaker has checked any of it yet.
 
@@ -18,6 +18,7 @@ No native speaker has checked any of it yet.
 - Its sounds were British English's or close to them.
 - It read 8,510 of the 25,392 characters that Unihan gives a Cantonese reading in Unicode's first plane. The others were skipped without a sound: among them 嘅, 咗, 嚟, 冇, 喺, 哋, 啲, 嘢, 乜 and 嗰, some of the commonest of written Cantonese, and simplified characters.
 - 行 was the same in 銀行 and 行路: a character had one reading.
+- Digits were read in English in the middle of a sentence: 205個人 began "two hundred five", and 31/12/2026 was "thirty one twelve twenty twenty six".
 - The comma at full width had the name of the list's comma (、) in place of a pause.
 - The tones were nearly flat. The fifth and the sixth were the same, and the second, third and fourth differed by a few hertz at their ends.
 - Words in Latin letters were read by an old, shorter copy of British English's rules, which stressed every word alike ("my" and "is" as strongly as "name" and "John"), and with almost no melody.
@@ -37,6 +38,9 @@ No native speaker has checked any of it yet.
 | | Unicode's Unihan database, `kCantonese` and `kSimplifiedVariant` | the characters rime-cantonese has no reading of, and the simplified forms |
 | How speakers read them | the [Hong Kong Cantonese Corpus](https://github.com/fcbond/hkcancor): Luke, K. K. and Wong, M. L. Y. (2015). "The Hong Kong Cantonese Corpus: design and uses", Journal of Chinese Linguistics (CC BY 4.0) | conversations and radio of 1997 and 1998, some 230,000 words, each with its reading as it was said: which reading a character with several has, the particles, and the measurements below, on a third of its files that the tool does not learn from |
 | A word's lengths | Chow, I. (2008). "Quantitative analysis of preboundary lengthening in Cantonese", Speech Prosody 2008 | how much longer a word's last syllable is than the same one inside a word: seven speakers |
+
+| Numbers, dates, units, money, the signs' names | Unicode's [CLDR](https://cldr.unicode.org) for Cantonese (`yue`) and for the Chinese of Hong Kong (`zh_Hant_HK`): its spell-out rules, date pattern, parts of the day, unit, currency and character names; the Hong Kong Cantonese Corpus for what its speakers say (below) | the rules of `stan.rules` and the names of typed signs |
+| Money and telephone numbers | [the Education University of Hong Kong's Cantonese lessons](https://www.eduhk.hk/cle/resources/cep/cantonese-survival-package/unit5.html); [CantoneseClass101's lesson on the Hong Kong dollar](https://www.cantoneseclass101.com/lesson/survival-phrases-20-hong-kong-currency) | a telephone number's eight digits said one by one; an amount's 蚊 and 毫 ($78.39 is 七十八蚊三毫九) |
 
 What has no source: the quality of the long vowels before an ending, which Zee's figures show somewhat nearer the middle (they have the open vowels' here); the vowel of 信 and 出, which the tables leave out (that of 靴 here); how long a p, t or k at a syllable's end is held (50 ms); the releases of b, g, p and k; the closures of the stops, which are Mandarin's, chosen by ear; m, n, ng, l, w, j and h.
 
@@ -94,9 +98,9 @@ A question's last syllable that ends in p, t or k is over before its rise is, si
 
 ## The words
 
-The engine reads the longest word that starts at each character, from 106,826 that the tool makes of rime-cantonese's 100,565: with the forms people write beside the list's (裡 and 裏, 俾 and 畀) and the simplified ones; without its phrases that end in a particle (返工啊), those of four characters or more that their parts already read alike, those of three that its counts do not have, and those that take the first part of the next word (你去邊 in 你去邊度), by the corpus's own words. Where the corpus's speakers agree on another reading of a word (six times or more, three quarters of them the same), it is theirs.
+The engine reads the longest word that starts at each character, from 106,739 that the tool makes of rime-cantonese's 100,565: with the forms people write beside the list's (裡 and 裏, 俾 and 畀) and the simplified ones; without its phrases that end in a particle (返工啊), those of four characters or more that their parts already read alike, those of three that its counts do not have, and those that take the first part of the next word (你去邊 in 你去邊度), by the corpus's own words. Where the corpus's speakers agree on another reading of a word (six times or more, three quarters of them the same), it is theirs.
 
-A character that no word takes has the reading the speakers give it most when it stands alone, or the one its neighbours give it (嗰邊 bin1, 邊度 bin1, 裏邊 bin6), and rime-cantonese's or Unihan's where the corpus does not have it. The corpus writes a few words as nobody does now (喇 for 啦, 來 for 嚟, 哩 for 呢), so for nineteen characters its readings are not used.
+A character that no word takes has the reading the speakers give it most when it stands alone, or the one its neighbours give it (嗰邊 bin1, 邊度 bin1, 裏邊 bin6), and rime-cantonese's or Unihan's where the corpus does not have it. The corpus writes a few words as nobody does now (喇 for 啦, 來 for 嚟, 哩 for 呢), so for nineteen characters its readings are not used. 哩 there is 呢 where it means this, and its speakers say ni1 in 973 of 975: 呢 is ni1 before a measure word or a number (呢本書, 呢3個), and ne1, the particle, elsewhere.
 
 Through the engine, on the corpus's files kept for it (55,285 syllables, without those nineteen characters):
 
@@ -119,6 +123,38 @@ On the corpus's 1,124 questions that end in 啊 (aa3) or 呀 (aa4), all written 
 
 These marks change the particle only. A question like 你去唔去? without a particle still rises on its last syllable, as the yes-no questions of Chen and Mok's nineteen speakers do.
 
+## Numbers, dates and signs
+
+The rules for anomalies (`stan.rules`, made by `tools/cantonese_numbers.py`, on Mandarin's where the two agree) write numbers in characters, which are then read by words as any text is. Digits are Cantonese everywhere, beside English words too (Windows 11 is Windows 十一), but for English's own ordinals to 99 (21st; 121st is 第一百二十一). Some 28,000 rules, by the number of digits after each one:
+
+| Written | Read |
+|---------|------|
+| 1,234,567 | 一百二十三萬四千五百六十七 |
+| 2個, 12個; 200, 2萬; 2月, 第2座 | 兩個, 十二個; 二百, 二萬; 二月, 第二座 |
+| 3.14, 50%, 3/4, 2½, -5℃ | 三點一四, 百分之五十, 四分之三, 二又二分之一, 攝氏負五度 |
+| 2026年12月24日, 24/12/2026, 2026-12-24 | 二零二六年十二月二十四日 |
+| 10:30, 2:05, 7:30pm, 9am | 十點三十分, 兩點零五分, 夜晚七點三十分, 朝早九點 |
+| $78.39, $0.50, $2,000 | 七十八蚊三毫九, 五毫子, 二千蚊 |
+| HK$150, US$15.50, ¥3.5億 | 一百五十港元, 十五點五零美元, 三點五億元 |
+| 2345 6789, 23456789, 電話:999 | digit by digit |
+| 5km, 60km/h, 500 sq ft, 5G | 五公里, 每小時六十公里, 五百平方呎, 五G |
+| 18-22℃, 2-3個, 5-3=2, 3:2 | 攝氏十八至二十二度, 兩至三個, 五減三等於二, 三比二 |
+
+Where there was a choice:
+
+- $ is 蚊, with 毫 for ten cents. The corpus's speakers say 蚊 70 times after a number and 元 never. HK$, US$ and the others have their names from CLDR, 港元 and 美元.
+- 200 and 2,000 are 二百 and 二千, as the corpus's speakers say them (16 and 18 times, 兩百 and 兩千 never) and CLDR writes them. 兩 stands before a measure word or a unit.
+- 25 is 二十五 and 10:30 is 十點三十分, as they are read aloud from a page. In conversation the corpus's speakers often shorten them (before another digit they say 廿 72 times and 二十 7 times; for the half hour, 點半 17 times and 三十分 never).
+- A date written with lines or dots is day, month, year, Hong Kong's order in CLDR, unless it starts with the year. 12/25/2026, which can only be American, is read as three numbers.
+- A range is 至. The corpus has 至 four times between numbers and 到 once.
+- Zero inside a number is said wherever a place is skipped, 一億零一萬, as in Mandarin. CLDR's Cantonese rules leave it out after 億 when a 萬 follows, where its Chinese ones have it.
+
+Numbers go up to sixteen digits. Longer ones are read digit by digit, as are eight digits without commas that start as Hong Kong's telephone numbers do, 2 to 9 (unless they end in four zeros or have a $), and eleven that start as the mainland's mobile numbers do. A typed digit or sign, which these rules do not see, is read by its name.
+
+22,901 numbers of one to twelve digits, with commas and without, are read as they should be (19,784 of the 23,020 tried are written the same by CLDR's rules and by the ordinary one, the rest being the zero above; the other 119 were mobile numbers), and 178 dates, times, amounts and the rest as expected, alone and inside a sentence, with both voices and at both widths. On 6,000 lines of random digits and signs no number was left unsaid.
+
+The unit's letters after a number are read by name (5G, 128GB): the blank that the engine puts between the two scripts (below) is put again after the numbers are written out. Mandarin has the same change.
+
 ## Latin text
 
 People write them without a space around them (我用Windows電腦). The rules look for a word's ends, so there they read Windows as "windoss" and without its stress. Now the engine puts a blank between a Chinese character and a Latin letter (`oo_rules_part_scripts`, `src/text/rules.c`), and they are read as they are alone. Mandarin has the same change.
@@ -126,3 +162,9 @@ People write them without a space around them (我用Windows電腦). The rules l
 Words in Latin letters are British English's, by its rules and voices as they are today: the whole of `languages/00044`, its phonemes and its first and second voices' sounds, whose timing tables John and Andy share. So Cantonese gets whatever is improved in UK English when the tool is run again.
 
 The original's Chinese voices have no melody for them: the table of the pitch's moves by a word's stress (`TSTR`, `docs/formats.md`) is empty, and the distance between their low and high levels (`TPIT`) is shorter: 480 cents in a statement, at the voice's own intonation setting, where UK English's is 800. They now have UK English's table and distance, divided by what the voice's own intonation setting (80) multiplies them by. "Good morning, my name is John, and I live in a small house near the river." goes from 89 to 103 Hz in the original's, from 80 to 119 now, and from 80 to 120 in UK English, and a question rises at its end. Mandarin has the same change.
+
+## What it does not do yet
+
+- The longest word is not always the right one, and a character whose reading depends on the sentence has one (到, 成 and 上, above).
+- A long sentence without a comma has no breaks.
+- A number's meaning is not always in its form: 3-1 is 三至一 in a score too, and 12/25 is two numbers, whether a date or a fraction.

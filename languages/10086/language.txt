@@ -3,4 +3,4 @@ name Cantonese
 code 10086
 # the engine that reads it: 3, or the engine refuses the file
 engine 3
-version 3.02
+version 4.00

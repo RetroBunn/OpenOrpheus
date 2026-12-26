@@ -58,7 +58,7 @@ The words in Cantonese's rule file (Language/10086/10086.tts), and most of its c
 Unicode's data
 --------------
 
-The Chinese characters' readings in Mandarin's and Cantonese's rule files (Language/00086/00086.tts, Language/10086/10086.tts) are from Unicode's Unihan database. How Mandarin's and Hindi's rule files (Language/00086/00086.tts, Language/00091/00091.tts) write out numbers, dates, units, currencies and signs follows its Common Locale Data Repository (CLDR), whose names they have. Both are under this licence:
+The Chinese characters' readings in Mandarin's and Cantonese's rule files (Language/00086/00086.tts, Language/10086/10086.tts) are from Unicode's Unihan database. How Mandarin's, Cantonese's and Hindi's rule files (Language/00086/00086.tts, Language/10086/10086.tts, Language/00091/00091.tts) write out numbers, dates, units, currencies and signs follows its Common Locale Data Repository (CLDR), whose names they have. Both are under this licence:
 
   UNICODE LICENSE V3
 
