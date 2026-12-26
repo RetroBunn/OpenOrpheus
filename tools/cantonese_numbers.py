@@ -329,15 +329,16 @@ class Numbers(mandarin_numbers.Numbers):
             if n > 7:
                 rules += self.first_rules(d, n)
         rules += self.telephone(d, 0) + self.eight(d, 0) + self.amount_ends(d, False) + self.later_rules(d, 0) + self.percentages(d)
-        if d == 2:
-            rules += ['%s[2]%s = "二"' % (x, y) for x, y in (('第', ''), ('初', ''), ('月', '日'), ('月', '至'), ('月', '-'), ('月', '~'))]
+        for n in range(7, 0, -1):
+            rules += self.first_rules(d, n)
+        if d == 2:  # by itself: after the rules of 20, 200 and the rest, or 第20個 is 第二個
+            rules += ['%s[2] = "二"' % x for x in self.ORDINAL + ['初']]
+            rules += ['%s[2]%s = "二"' % (x, y) for x, y in (('月', '日'), ('月', '至'), ('月', '-'), ('月', '~'))]
             rules += ['[2]%s = "二"' % x for x in self.NOT_COUNTED]
             measures = sorted(self.MEASURES, key=len, reverse=True)
             rules += ['[2]%s%s = "兩"' % (gap, x) for x in measures for gap in ('', '\\s')]
             rules += ['[2]%s%s%s = "兩"' % (s, ANY, x) for x in measures for s in '-~至']
             rules += ['[2]%s%s%s = "兩"' % (gap, esc(u.upper()), '{ }' if u[-1].isascii() else '') for u, _ in self.UNITS for gap in ('', '\\s')]
-        for n in range(7, 0, -1):
-            rules += self.first_rules(d, n)
         return rules + self.amount_ends(d, True) + self.first_rules(d, 0)
 
     def groups(self):

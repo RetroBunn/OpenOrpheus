@@ -130,7 +130,7 @@ The rules for anomalies (`stan.rules`, made by `tools/cantonese_numbers.py`, on 
 | Written | Read |
 |---------|------|
 | 1,234,567 | 一百二十三萬四千五百六十七 |
-| 2個, 12個; 200, 2萬; 2月, 第2座 | 兩個, 十二個; 二百, 二萬; 二月, 第二座 |
+| 2個, 12個; 200, 2萬; 2月, 第2座, 第20個 | 兩個, 十二個; 二百, 二萬; 二月, 第二座, 第二十個 |
 | 3.14, 50%, 3/4, 2½, -5℃ | 三點一四, 百分之五十, 四分之三, 二又二分之一, 攝氏負五度 |
 | 2026年12月24日, 24/12/2026, 2026-12-24 | 二零二六年十二月二十四日 |
 | 10:30, 2:05, 7:30pm, 9am | 十點三十分, 兩點零五分, 夜晚七點三十分, 朝早九點 |
@@ -151,7 +151,7 @@ Where there was a choice:
 
 Numbers go up to sixteen digits. Longer ones are read digit by digit, as are eight digits without commas that start as Hong Kong's telephone numbers do, 2 to 9 (unless they end in four zeros or have a $), and eleven that start as the mainland's mobile numbers do. A typed digit or sign, which these rules do not see, is read by its name.
 
-22,901 numbers of one to twelve digits, with commas and without, are read as they should be (19,784 of the 23,020 tried are written the same by CLDR's rules and by the ordinary one, the rest being the zero above; the other 119 were mobile numbers), and 178 dates, times, amounts and the rest as expected, alone and inside a sentence, with both voices and at both widths. On 6,000 lines of random digits and signs no number was left unsaid.
+22,901 numbers of one to twelve digits, with commas and without, are read as they should be (19,784 of the 23,020 tried are written the same by CLDR's rules and by the ordinary one, the rest being the zero above; the other 119 were mobile numbers), and 178 dates, times, amounts and the rest as expected, alone and inside a sentence, with both voices and at both widths. So are 18,396 texts with a number after 第, 約, 有, 共 or # and before 個, 次, 頁, 樓, 人 or nothing. On 6,000 lines of random digits and signs no number was left unsaid.
 
 The unit's letters after a number are read by name (5G, 128GB): the blank that the engine puts between the two scripts (below) is put again after the numbers are written out. Mandarin has the same change.
 

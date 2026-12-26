@@ -70,6 +70,9 @@ class Numbers:
     # ... but not here
     NOT_COUNTED = ['年级', '年級', '年代', '点钟方向', '百分', '元旦']
 
+    # ... nor after these: the second, not two
+    ORDINAL = ['第', '第\\s', '\\#']
+
     # a 1 before these names one and does not count it
     NAMED = ['月', '号', '號', '日', '楼', '樓', '层', '層', '级', '級', '班', '等', '路', '年级', '年級', '线', '線', '区', '區']
 
@@ -310,11 +313,12 @@ class Numbers:
         rules += self.telephone(d, 0) + self.amount_ends(d, False) + self.later_rules(d, 0) + self.percentages(d)
         if d == 1:
             rules += ['[1]%s = "壹"' % x for x in self.NAMED]
-        if d == 2:
-            rules += ['[2]%s = "二"' % x for x in self.NOT_COUNTED]
-            rules += ['[2]%s%s = "两"' % (gap, x) for x in sorted(self.MEASURES, key=len, reverse=True) for gap in ('', '\\s')]
         for n in range(10, 0, -1):
             rules += self.first_rules(d, n)
+        if d == 2:  # by itself: after the rules of 20, 200 and the rest, or 第20个 is 第二个
+            rules += ['%s[2] = "二"' % x for x in self.ORDINAL]
+            rules += ['[2]%s = "二"' % x for x in self.NOT_COUNTED]
+            rules += ['[2]%s%s = "两"' % (gap, x) for x in sorted(self.MEASURES, key=len, reverse=True) for gap in ('', '\\s')]
         rules += self.amount_ends(d, True)
         if d == 1:  # alone, as in 1 2 3, it is a name too, but for 1 个
             rules += ['[1]\\s%s = "一"' % x for x in sorted(self.MEASURES, key=len, reverse=True)] + ['[1]{ } = "壹"']
